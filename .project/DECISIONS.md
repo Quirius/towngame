@@ -96,25 +96,31 @@ decisions:
         ref: "f63e24b9fafe0bd52788beaf3790bc90bae4d3c5"
         note: "Decision 019C is mostly settled at the principle level."
   - id: "towngame-decision-010"
-    title: "Final collapse trigger"
+    title: "Monthly political overthrow"
     context: "The immediate Game Over rule at 100% Unrest was reopened after System 18; an imminent overthrow state is a direction to explore."
-    state: "open"
-    resolution: null
+    state: "resolved"
+    resolution: "One political overthrow roll after monthly effects resolve; maximum 50%; predicted risk accessible; survival permits recovery. Main-town military defeat is separate."
     decided_at: null
     evidence:
       - path: "docs/TOWNGAME_DESIGN.md"
         ref: "f63e24b9fafe0bd52788beaf3790bc90bae4d3c5"
         note: "System 07 marks the final trigger and recovery rules unresolved."
+      - path: "docs/TOWNGAME_DESIGN.md"
+        ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
+        note: "Accepted revision supersedes historical proposal."
   - id: "towngame-decision-011"
     title: "Church–Lord control and legitimacy"
     context: "System 18 presents independent, controlled, and co-opted Church possibilities, but defers the political balance."
-    state: "open"
-    resolution: null
+    state: "resolved"
+    resolution: "Independent tithes; Lord-funded normal religious projects; independent, open or covert control; withholding services may damage Church credibility; pilgrimage exclusive to Religious Centers."
     decided_at: null
     evidence:
       - path: "docs/TOWNGAME_DESIGN.md"
         ref: "f63e24b9fafe0bd52788beaf3790bc90bae4d3c5"
         note: "System 18 explicitly needs revisit later."
+      - path: "docs/TOWNGAME_DESIGN.md"
+        ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
+        note: "Accepted revision supersedes historical proposal."
   - id: "towngame-decision-012"
     title: "System 19A navigation domains"
     context: "Previously proposed top-level domains and monthly planning workflow were consolidated by final System 19."
@@ -158,15 +164,38 @@ decisions:
   - id: "towngame-decision-016"
     title: "System 22 warfare and territorial scope"
     context: "System 22A proposes but does not approve strategic warfare and optional limited territorial holdings."
-    state: "open"
+    state: "resolved"
     decided_at: null
     evidence:
       - path: "docs/TOWNGAME_DESIGN.md"
         ref: "c05fd8a853baa56dd9c6902ef0a5df67cba51159"
         note: "The System 22A continuation leaves warfare and territory scope open."
-
+      - path: "docs/TOWNGAME_DESIGN.md"
+        ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
+        note: "Accepted revision supersedes historical proposal."
+    resolution: "Strategic non-tactical warfare; basic tributaries, no additional town administration or permanent occupation requirement; main-town loss ends the run; peace offers always possible."
+  - id: "towngame-decision-017"
+    title: "Household and project resource priority"
+    context: "Shared resource shortages compete with household consumption and projects."
+    state: "resolved"
+    resolution: "Default household needs take priority; deliberate override allowed. Separate persistent High / Normal / Low material priority per project, independent of labor allocation."
+    decided_at: null
+    evidence:
+      - path: "docs/TOWNGAME_DESIGN.md"
+        ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
+        note: "Owner choices dated 2026-12-21."
+  - id: "towngame-decision-018"
+    title: "Timed Mode deferred"
+    context: "System 23 is an optional future concept."
+    state: "resolved"
+    resolution: "Re-evaluate near completion; inclusion in the base game, an optional mode, or omission remains undecided."
+    decided_at: null
+    evidence:
+      - path: "docs/TOWNGAME_DESIGN.md"
+        ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
+        note: "Owner explicitly deferred evaluation."
 ---
 
 # TownGame decisions
 
-The front matter summarizes selected project-level choices. [The living design](../docs/TOWNGAME_DESIGN.md) retains the full reasoning, finer decisions, proposals, and superseding revisions; [the design index](../docs/DESIGN_INDEX.md) locates them. A resolved entry here means the design principle is documented, not implemented or playtested. Decision dates are unknown in the available records.
+The front matter summarizes selected project-level choices. [The living design](../docs/TOWNGAME_DESIGN.md) retains the full rules, proposals and superseding revisions; [the design index](../docs/DESIGN_INDEX.md) locates them. Resolution means documented at design-principle level, not implemented or playtested. Unverified decision timestamps remain null.
