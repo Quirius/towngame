@@ -1,0 +1,96 @@
+# TownGame development roadmap
+
+**Draft for owner review — 2026-12-21.** The 22 base systems are mostly settled at
+design-principle level; this is a proposed sequence, not a feature lock, deadline
+or claim of implementation. The [living design](TOWNGAME_DESIGN.md) remains
+authoritative, including the accepted revisions and its unresolved detail. No
+application or technology stack exists yet.
+
+## How to develop and detail features
+
+The design is intentionally richer than the first playable game needs. Treat it
+as a pool of candidate mechanics, not a checklist to implement wholesale. Finish
+a thin, playable milestone before opening the next one.
+
+For each selected feature:
+
+1. **Select the purpose.** Identify the meaningful player choice or problem and
+   the smallest version that makes it playable. Link the relevant design sections
+   using the [index](DESIGN_INDEX.md). Decide whether the feature belongs now,
+   later or not at all. Do not revive decisions already accepted.
+2. **Detail only this slice.** Define its inputs, outputs, dependencies, monthly
+   resolution behavior, UI information/controls, failure and recovery behavior,
+   provisional values and acceptance scenarios. Separate fixed rules from knobs
+   that can be tuned. Bring unresolved design tradeoffs to the owner in chat.
+3. **Implement and verify.** Choose technology only after the owner has agreed
+   the initial delivery target. Preserve separation of simulation and presentation.
+   Check the actual playable entry point, plus repeatable scenario tests for
+   determinism, conservation, boundaries and persistence as relevant.
+4. **Review against purpose.** Test meaningful decisions, clarity and workload.
+   Keep the minimum satisfying implementation; rework or remove features that
+   add complexity without improving play. Record evidence, known limitations
+   and deferred items; decide the next slice with the owner.
+
+Approval is for a milestone's scope, not an instruction to implement all future
+features. Do not impose calendar dates or percentages without a basis. Do not
+equate a design section marked settled with completed software.
+
+## Proposed milestone sequence
+
+| Milestone | What to detail and develop next | Exit gate | Leave for later |
+| --- | --- | --- | --- |
+| M0 — Design and development setup | Reconcile accepted designs; select first playable target; compare suitable engine/stack, data/save approach and testing method. | Owner agrees the first playable milestone and technology direction. Current documentation is internally consistent. | Full engine architecture, artwork, comprehensive feature specs. |
+| M1 — Core monthly settlement | 01–06; minimum of 19. One starting settlement; Food, Wood, Stone, Coin; aggregate population and jobs; existing production and upkeep; one non-carryover AP; multi-month projects; household and material priorities; provisional plan, forecast, commit, save/reload; minimal usable Overview and management UI. | Play multiple monthly turns, including a shortage, project stall and recovery. No resources/workers are double-spent. Forecast matches known effects, staff can be reassigned, a zero-worker project pauses, and reload cannot reroll committed outcomes. | Full resource catalogue, specialist professions, complex construction, full chamber, all UI customization. |
+| M2 — Survival and complete run | 07–11, 16, minimum 09/13. Seasons and a small set of crises; Unrest and Legitimacy; political overthrow; simple governing policies; difficulty progression; readable outcomes, Chronicle, scoring and a minimal Legacy loop. | A complete run can succeed through recovery or end fairly. Warnings are readable; one political roll per resolved month; maximum 50%; no planning-phase reroll. Score and new-run persistence work. | Large event library, advanced crisis chains, full Legacy tree, complete Ambitions list, final death cinematics. |
+| M3 — Development and distinct settlements | 12–17 with supporting 04–06/19. Add a small number of mutually meaningful developments, a basic market/trade constraint, contextual research projects, a geography variation and early specialization. | Different starting conditions and decisions yield meaningfully different viable settlements. Research and trade reuse project/forecast systems, and moving beyond survival creates real choices. | Complete trade network, advanced research catalogue and unlocks, every geography and specialization variant. |
+| M4 — Advanced institutions and regional strategy | 18, 21, 22. Split into independently playable feature packets, introduced only when dependencies mature: Church and institutional credibility; optional credit; lightweight regional politics/defense; strategic armies and tributaries. | Each packet adds a distinct strategic tradeoff without becoming mandatory micromanagement. Keep peaceful play viable. Military defeat is distinct from political overthrow. No second town, tactical mode, or full bank simulation. | Advanced missions, detailed loan catalogues, full army/unit content, complex regional simulation; include only if needed. |
+| M5 — Presentation, integration and balance | 02, 19, 20 plus all accepted simulation boundaries. Iterate prototype UI throughout earlier milestones; now evaluate first-person chamber and modular representative town, animation, accessibility, content and pacing. | Usable monthly decisions with clear Attention/Forecast, Overview-only Seal, natural town updates and no required repetitive walking. Complete-run playtesting validates balance, recovery, readability, and performance. | Additional content, ambitious rendering, cosmetic variants unless proven worthwhile. |
+
+M0–M5 describe dependencies rather than rigid release dates. UI, testing and
+feedback begin in M1; final chamber and visual assets need not hold up the
+simulation. Aggregate early game values and fixtures are provisional until
+playtested; no numerical formula is being approved here. The accepted
+long-term design is not reduced to the M1 scope.
+
+## First feature packets (proposed, not implementation authorization)
+
+Order within M1:
+
+- **P1: Monthly transaction and saved state.** Month-start snapshot, provisional
+  decisions, one Seal commit, resolved outcome and atomic next-month save with
+  random state; no manual save and no rewind.
+- **P2: Resources and households.** Early four resources, stocks/flows,
+  existing net household-economic abstraction, basic needs protected by default,
+  deliberate override with consequences; organic housing consumes real materials
+  and labor once. Specify forecast and stock accounting before choosing numbers.
+- **P3: Workforce and production.** Shared labor pool, allocation and capacity,
+  ordinary production/consumption, with aggregate population and housing
+  feedback. Defer detailed specialist training and exact cohort parameters.
+- **P4: Projects and AP.** Initial resource commitment plus progressive
+  work/materials; individual labor assignment; persistent High/Normal/Low
+  material priority; predictable stalls and zero-worker pause. Choose simple
+  real examples to test the mechanism rather than a full building catalogue.
+- **P5: Playable loop and feedback.** Minimal management interface, Overview-only
+  Seal, contextual forecasts and outcomes, meaningful shortage scenario and
+  save/load checks. Start with conventional presentation; retain simulation/
+  presentation separability.
+
+Design packets are small enough to discuss in chat before changing the code.
+Exact difficulty, resource costs, production ratios, workforce efficiency and
+tie-breaking should be specified when a packet needs them and tuned in play.
+
+## Deferred by explicit decision
+
+- System 23 — Timed/Pressure Mode: evaluate near completion; may be optional,
+  part of the base game, or omitted. Not part of this development sequence.
+- No second managed settlement or tactical battles; no independent religious
+  placement subsystem; no generic Faith/Piety currency; no mandatory loans or
+  full currency simulator. These are scope boundaries, not missing tickets.
+- No complete feature catalogue, final rendering technology or exhaustive rules
+  required to approve M1.
+
+## Next review
+
+Decide whether this milestone order and first playable scope are right. Then
+choose M0's technology and feature-detail approach. Keep the report and Notion
+dashboard synchronized only with verified, authorized repository publication.

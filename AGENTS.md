@@ -14,7 +14,7 @@ product scope unless the user asks, and do not infer a stack from sibling projec
 
 ## Design documents
 
-- [docs/TOWNGAME_DESIGN.md](docs/TOWNGAME_DESIGN.md) (about 3,350 lines) is the single
+- [docs/TOWNGAME_DESIGN.md](docs/TOWNGAME_DESIGN.md) (rolling document) is the single
   authoritative design. **Never load it whole.**
 - [docs/DESIGN_INDEX.md](docs/DESIGN_INDEX.md) is its locator: topic map with line
   numbers, per-system status, supersede log and known numbering hazards. Find the
@@ -27,8 +27,8 @@ product scope unless the user asks, and do not infer a stack from sibling projec
 | Any design topic | [Topic map](docs/DESIGN_INDEX.md#topic-map) |
 | Settled vs open vs parked systems | [System table](docs/DESIGN_INDEX.md#system-table) |
 | Before changing any existing rule | [Supersede log](docs/DESIGN_INDEX.md#supersede-log), then the section |
-| Where design work resumes | [Current work](docs/DESIGN_INDEX.md#current-work) (System 22A) |
-| Collapse, unrest, ending a run | Decision 007 **and** "Final collapse trigger — reopened after System 18" |
+| Where design work resumes | [Current work](docs/DESIGN_INDEX.md#current-work) (development roadmap) |
+| Collapse, unrest, ending a run | Decision 007 **and** "Final collapse trigger — accepted monthly political overthrow" |
 | Score, Legacy Points, progression curve | Decision 010, "Legacy Point score conversion — revised by System 16", Decision 016 |
 | Interface, map table, forecasts, inspector | System 19, then subsections 19A-19E |
 | Settlement development, housing, buildings | Decisions 005 and 006 |

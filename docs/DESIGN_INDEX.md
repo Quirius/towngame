@@ -2,7 +2,7 @@
 
 Locator for [TOWNGAME_DESIGN.md](TOWNGAME_DESIGN.md). **This index holds no design
 facts and no status promises.** It maps section names to line numbers so a task can
-open the few sections it needs instead of reading the 3,350-line document.
+open the few sections it needs instead of reading the design document.
 
 Read it under the task routes in [AGENTS.md](../AGENTS.md) and the project rules in
 [agent-project-rules.md](agent-project-rules.md).
@@ -21,84 +21,90 @@ listed under [Known numbering hazards](#known-numbering-hazards).
 
 ## Current work
 
-Resume at **System 22A — Warfare / Territorial Expansion choices** (the
-Continuation Point at the end of the design document). Systems 19–21 are mostly
-settled at design-principle level. System 22 is currently being designed;
-strategic warfare and limited expansion are proposals, not accepted choices.
+Resume at [the proposed development roadmap](DEVELOPMENT_ROADMAP.md). Systems 01–22 are mostly settled at principle level; exact feature detailing and balancing remain open. System 23 is deferred.
 
 ## Topic map
 
 | Topic | Section | Line |
 | --- | --- | --- |
-| Time, turns, seasons, run structure | Decision 001 — Time and Run Structure | 75 |
-| Player role, Lord, ruling chamber | Decision 002 — Player Role and Presentation Frame | 97 |
-| Action Points, monthly planning | Decision 003 — Monthly Planning and Action Points | 117 |
-| Population, workforce, aging, specialists | Decision 004 — Population and Workforce | 269 |
-| Resources, economy, food, stockpiles, trade | Decision 005 — Resources and Economy | 228 |
-| Buildings, housing, infrastructure, maintenance | Decision 006 — Buildings and Infrastructure | 367 |
-| Unrest, legitimacy, collapse, political state | Decision 007 — Unrest, Legitimacy, and Collapse Pressure | 435 |
-| Difficulty tiers, world pressure, expectations | Decision 008 — Difficulty Escalation and Expectations | 617 |
-| Events, crises, event memory, event pacing | Decision 009 — Events and Persistent Crises | 729 |
-| Score, milestones, legacy points, records | Decision 010 — Run Objectives, Milestones, Scoring, and Meta Rewards | 1084 |
-| Legacy talent tree, meta progression | Decision 011 — Meta Progression Structure | 1267 |
-| Specialization and run identity | Decision 012 — Specialization & Run Identity | 1354 |
-| Policies, laws, reforms, decrees | Decision 013 — Policies, Laws & Ongoing Management | 1436 |
-| Research, knowledge, technology | Decision 014 — Research, Knowledge & Technology | 1499 |
-| Trade, regional economy, contracts | Decision 015 — Trade, External Economy & Regional World | 1571 |
-| Run setup, ambitions, difficulty selection | Decision 016 — Ambitions, Difficulty & Run Setup | 1646 |
-| Geography, regions, starting conditions | Decision 017 — Starting Geography, Regions & Settlement Conditions | 1718 |
-| Religion, church, cultural life | System 18 — Religion, Social Institutions & Cultural Life | 1790 |
-| Map table, UI, information architecture | System 19 — Map Table, UI & Information Architecture | 1869 |
-| Navigation domains, planning workflow | System 19A — Navigation Domains & Core Planning Workflow | 2043 |
-| Tooltips, transparency, commitment safety | System 19B — Tooltips, Information Transparency & Commitment Safety | 2087 |
-| UI customization, guidance, confirmations | System 19C — UI Customization, Guidance & Confirmations | 2287 |
-| Right inspector, forecast, events, decisions | System 19D — Right Inspector, Forecasts, Events & Decision Presentation | 2580 |
-| Central workspace, deep management views | System 19E — Central Workspace, Navigation & Deep Management Views | 2899 |
-| Settlement visual presentation | System 20 — Town Visualization & Modular Presentation | 3161 |
-| Lenders, loans, banking, default | System 21 — Banking, Credit & Monetary Control | 3242 |
-| Armies, warfare, territorial expansion | System 22 — Warfare, Armies & Regional Politics | 3320 |
+| Time, turns, seasons, run structure | Decision 001 — Time and Run Structure | 77 |
+| Player role, Lord, ruling chamber | Decision 002 — Player Role and Presentation Frame | 99 |
+| Action Points, monthly planning | Decision 003 — Monthly Planning and Action Points | 119 |
+| Population, workforce, aging, specialists | Decision 004 — Population and Workforce | 271 |
+| Resources, economy, food, stockpiles, trade | Decision 005 — Resources and Economy | 230 |
+| Buildings, housing, infrastructure, maintenance | Decision 006 — Buildings and Infrastructure | 369 |
+| Unrest, legitimacy, collapse, political state | Decision 007 — Unrest, Legitimacy, and Collapse Pressure | 437 |
+| Difficulty tiers, world pressure, expectations | Decision 008 — Difficulty Escalation and Expectations | 634 |
+| Events, crises, event memory, event pacing | Decision 009 — Events and Persistent Crises | 746 |
+| Score, milestones, legacy points, records | Decision 010 — Run Objectives, Milestones, Scoring, and Meta Rewards | 1101 |
+| Legacy talent tree, meta progression | Decision 011 — Meta Progression Structure | 1284 |
+| Specialization and run identity | Decision 012 — Specialization & Run Identity | 1371 |
+| Policies, laws, reforms, decrees | Decision 013 — Policies, Laws & Ongoing Management | 1453 |
+| Research, knowledge, technology | Decision 014 — Research, Knowledge & Technology | 1516 |
+| Trade, regional economy, contracts | Decision 015 — Trade, External Economy & Regional World | 1588 |
+| Run setup, ambitions, difficulty selection | Decision 016 — Ambitions, Difficulty & Run Setup | 1663 |
+| Geography, regions, starting conditions | Decision 017 — Starting Geography, Regions & Settlement Conditions | 1735 |
+| Religion, church, cultural life | System 18 — Religion, Social Institutions & Cultural Life | 1807 |
+| Map table, UI, information architecture | System 19 — Map Table, UI & Information Architecture | 1895 |
+| Navigation domains, planning workflow | System 19A — Navigation Domains & Core Planning Workflow | 2069 |
+| Tooltips, transparency, commitment safety | System 19B — Tooltips, Information Transparency & Commitment Safety | 2113 |
+| UI customization, guidance, confirmations | System 19C — UI Customization, Guidance & Confirmations | 2313 |
+| Right inspector, forecast, events, decisions | System 19D — Right Inspector, Forecasts, Events & Decision Presentation | 2606 |
+| Central workspace, deep management views | System 19E — Central Workspace, Navigation & Deep Management Views | 2925 |
+| Settlement visual presentation | System 20 — Town Visualization & Modular Presentation | 3187 |
+| Lenders, loans, banking, default | System 21 — Banking, Credit & Monetary Control | 3268 |
+| Armies, warfare, territorial expansion | System 22 — Warfare, Armies & Regional Politics | 3346 |
 
 Sections that carry real content but are not a numbered Decision or System:
 
 | Topic | Section | Line |
 | --- | --- | --- |
-| Concept and core design principles | 1. Game Concept | 52 |
-| Projects, construction, worker allocation | 3. Projects, Construction, and Development | 141 |
+| Concept and core design principles | 1. Game Concept | 54 |
+| Projects, construction, worker allocation | 3. Projects, Construction, and Development | 143 |
 | Ideas explicitly not yet accepted | 4. Important Design Ideas — Not Yet Accepted | 189 |
 | Unresolved questions carried from early systems | 5. Open Questions | 211 |
-| Parked and open future systems | Parked Future Systems (System 22 proposed, System 23 parked) | 3316 |
-| Where to resume design discussion | Continuation Point | 3335 |
+| Parked and open future systems | Parked Future Systems (System 22 settled at principle level, System 23 deferred) | 3342 |
+| Where to resume design discussion | Continuation Point | 3376 |
+
+## Accepted revisions
+
+| Topic | Section | Line |
+| --- | --- | --- |
+| Political overthrow | Final collapse trigger — accepted monthly political overthrow | 486 |
+| Church–Lord relationship and pilgrimage | Accepted System 18A–18E consolidation | 1876 |
+| Military and tributary rules | Accepted System 22A–22K consolidation | 3350 |
+| Household and material allocation | Resource shortages and project priority | 181 |
 
 ## System table
 
-Status values reflect the authoritative design snapshot through System 21 at the
+Status values reflect the authoritative design snapshot through System 22 at the
 top of TOWNGAME_DESIGN.md. These are design statuses, not working software.
 
 | System | Section line | Status | Notes |
 | --- | --- | --- | --- |
-| 01 | 75 | Mostly settled | — |
-| 02 | 97 | Mostly settled | — |
-| 03 | 117 | Mostly settled | — |
-| 04 | 269 | Mostly settled | Exact balance open |
-| 05 | 228 | Mostly settled | Detailed economy balancing open |
-| 06 | 367 | Mostly settled | — |
-| 07 | 435 | **Needs revisit** | Final collapse trigger reopened |
-| 08 | 617 | Mostly settled | Detailed thresholds open |
-| 09 | 729 | Mostly settled | Event probabilities and content open |
-| 10 | 1084 | Mostly settled | Formula balance open |
-| 11 | 1267 | Mostly settled | — |
-| 12 | 1354 | Mostly settled | Thresholds and content open |
-| 13 | 1436 | Mostly settled | Formula balance open |
-| 14 | 1499 | Mostly settled | Catalogue and costs open |
-| 15 | 1571 | Mostly settled | Price model open |
-| 16 | 1646 | Mostly settled | Multipliers and pacing open |
-| 17 | 1718 | Mostly settled | Archetypes and scaling open |
-| 18 | 1790 | **Needs revisit later** | Church–Lord political balance open |
-| 19 | 1869 | **Mostly settled** | Systems 19A–19E and structural UI decisions accepted at principle level |
-| 20 | 3161 | **Mostly settled** | Passive representative town visualization |
-| 21 | 3242 | **Mostly settled** | Optional loans, banking and monetary control |
-| 22 | 3320 | **Currently designing** | Initial warfare and territorial options only; not accepted |
-| 23 | 3326 | Parked | Optional timed / pressure mode |
+| 01 | 77 | Mostly settled | — |
+| 02 | 99 | Mostly settled | — |
+| 03 | 119 | Mostly settled | — |
+| 04 | 271 | Mostly settled | Exact balance open |
+| 05 | 230 | Mostly settled | Detailed economy balancing open |
+| 06 | 369 | Mostly settled | — |
+| 07 | 437 | Mostly settled | Monthly political-overthrow roll; exact curve open |
+| 08 | 634 | Mostly settled | Detailed thresholds open |
+| 09 | 746 | Mostly settled | Event probabilities and content open |
+| 10 | 1101 | Mostly settled | Formula balance open |
+| 11 | 1284 | Mostly settled | — |
+| 12 | 1371 | Mostly settled | Thresholds and content open |
+| 13 | 1453 | Mostly settled | Formula balance open |
+| 14 | 1516 | Mostly settled | Catalogue and costs open |
+| 15 | 1588 | Mostly settled | Price model open |
+| 16 | 1663 | Mostly settled | Multipliers and pacing open |
+| 17 | 1735 | Mostly settled | Archetypes and scaling open |
+| 18 | 1807 | Mostly settled | Independent tithes, control, religious construction and pilgrimage boundary |
+| 19 | 1895 | **Mostly settled** | Systems 19A–19E and structural UI decisions accepted at principle level |
+| 20 | 3187 | **Mostly settled** | Passive representative town visualization |
+| 21 | 3268 | **Mostly settled** | Optional loans, banking and monetary control |
+| 22 | 3346 | Mostly settled | Strategic warfare and tributaries; detailed mechanics open |
+| 23 | 3365 | Deferred | Evaluate near completion; inclusion not decided |
 
 ## Supersede log
 
@@ -107,9 +113,12 @@ later section explicitly overrides an earlier rule.
 
 | Older rule | Superseded by | Effect |
 | --- | --- | --- |
-| `100% Unrest = immediate Game Over on month resolution` (System 07 prototype rule) | Reopened in System 07, "Final collapse trigger — reopened after System 18" (line 466) | Direction is now an imminent/probabilistic overthrow state that may interrupt the following planning phase |
-| Systems 10–11 diminishing LP-conversion direction | System 16; see "Legacy Point score conversion — revised by System 16" (line 1167) and "Legacy Point economy — revised by System 16" (line 1338) | Score → Legacy Points is now linear or near-linear; pacing comes from talent cost escalation |
+| `100% Unrest = immediate Game Over on month resolution` (System 07 prototype rule) | Decision 007, "Final collapse trigger — accepted monthly political overthrow" | One roll after monthly effects resolve; maximum 50%; no roll during planning |
+| Systems 10–11 diminishing LP-conversion direction | System 16; see "Legacy Point score conversion — revised by System 16" (line 1184) and "Legacy Point economy — revised by System 16" (line 1355) | Score → Legacy Points is now linear or near-linear; pacing comes from talent cost escalation |
 | Early settlement-development proposals in Systems 1–3 | Decision 005 and Decision 006 | Organic housing, layered resources, and map-table forecasting replaced earlier development detail |
+| Earlier Church control possibilities | Accepted System 18A–18E consolidation | Autonomy, independent tithes, Lord-funded buildings, service leverage and exclusive Religious Center pilgrimage are settled |
+| Initial warfare/territory proposal (22A) | Accepted System 22A–22K consolidation | Strategic warfare; basic tributaries; no second town |
+| Early tentative material-priority concept | Resource shortages and project priority | Default household priority with override; persistent per-project material priority |
 
 ## Known numbering hazards
 
@@ -117,26 +126,25 @@ These are documentation defects, not design decisions. This index works around t
 by using section names. They are recorded here so a reader is not misled by the
 numbers in the design document.
 
-- **Duplicate `## 5`.** Line 211 is `5. Open Questions`; line 228 is
+- **Duplicate `## 5`.** Line 211 is `5. Open Questions`; line 230 is
   `5. Decision 005 - Resources and Economy`.
-- **Out-of-order Decision numbering.** `5. Decision 005` (228) precedes
-  `6. Decision 004` (269).
+- **Out-of-order Decision numbering.** `5. Decision 005` (230) precedes
+  `6. Decision 004` (271).
 - **System 11 appears three times.** `### System 11 - Meta Progression Structure`
-  (line 1232, under `## Next Design System`) and `## System 11 - Meta Progression
-  Structure` (line 1249) are topic lists; line 1267 is `Decision 011` with the real
-  content. Line 1251 states the Decision is authoritative.
+  (line 1249, under `## Next Design System`) and `## System 11 - Meta Progression
+  Structure` (line 1266) are topic lists; line 1284 is `Decision 011` with the real
+  content. Line 1268 states the Decision is authoritative.
 - **Several unnumbered `##` sections.** Decisions 006–017 and Systems 18–19 carry no
   number in their heading, while Decisions 001–005 do.
 - **Heading levels migrate within one family.** The Decision/System family is nested
   at `##`, then System 19's subsections at `###`, then System 19's decisions at `####`.
   `## Decision 019B`-style content sits inside `## System 19` rather than beside it.
-- **`19B` is ambiguous.** `### System 19B` (line 2087) and `#### Decision 019B`
-  (line 2269) both exist. `19A` has no `#### Decision 019A` counterpart.
-- **`# Later Design Systems` (line 1352)** is an unnumbered top-level tier between
+- **`19B` is ambiguous.** `### System 19B` (line 2113) and `#### Decision 019B`
+  (line 2295) both exist. `19A` has no `#### Decision 019A` counterpart.
+- **`# Later Design Systems` (line 1369)** is an unnumbered top-level tier between
   `##` sections and is not in the status snapshot.
-- **System 23 is parked and absent from the top status snapshot**; System 22 is
-  the active proposal and Systems 20-21 have settled design principles.
-- **Resolved:** the `#### Decision 019D` heading (line 2871) used to wrap across two
+- **System 23 is deferred and absent from the numbered top status snapshot**; Systems 01–22 have settled design principles.
+- **Resolved:** the `#### Decision 019D` heading (line 2897) used to wrap across two
   source lines; it is now a single line.
 
 ## Maintenance

@@ -13,6 +13,7 @@ linked document.
 | [Targeted checks](checks.md) | What to verify for a given change |
 | [Status](status.md) | Recorded baseline and current design state |
 | [Initial setup](INITIAL_SETUP.md) | Why the documentation is structured this way |
+| [Development roadmap](DEVELOPMENT_ROADMAP.md) | Proposed milestones, feature detailing workflow and acceptance gates |
 | [The design](TOWNGAME_DESIGN.md) | The authoritative Towngame design itself |
 | [../README.md](../README.md) | What the project is, at a glance |
 

@@ -1,7 +1,7 @@
 # Towngame — Game Design
 
 
-> **AUTHORITATIVE CURRENT SNAPSHOT — through System 21**
+> **AUTHORITATIVE CURRENT SNAPSHOT — through System 22; base-design review 2026-12-21**
 >
 > This file supersedes earlier Towngame rolling design snapshots.
 > When older sections conflict with a later explicitly marked revision, the later revision wins.
@@ -16,7 +16,7 @@
 > | 04 | Population & Workforce | Mostly settled |
 > | 05 | Resources & Economy | Mostly settled |
 > | 06 | Buildings & Infrastructure | Mostly settled |
-> | 07 | Unrest, Legitimacy & Collapse | **Needs revisit — final collapse trigger reopened** |
+> | 07 | Unrest, Legitimacy & Collapse | **Mostly settled — monthly political overthrow** |
 > | 08 | Expectations, Difficulty & World Pressure | Mostly settled |
 > | 09 | Events, Crises & Event Memory | Mostly settled |
 > | 10 | Scoring, Milestones & Run Rewards | Mostly settled |
@@ -27,15 +27,15 @@
 > | 15 | Trade, External Economy & Regional World | Mostly settled |
 > | 16 | Ambitions, Difficulty & Run Setup | Mostly settled |
 > | 17 | Starting Geography, Regions & Settlement Conditions | Mostly settled |
-> | 18 | Religion, Social Institutions & Cultural Life | **Needs revisit later** |
+> | 18 | Religion, Social Institutions & Cultural Life | **Mostly settled — autonomy, tithes and specialization** |
 > | 19 | Map Table, UI & Information Architecture | **Mostly settled — structural UI decisions accepted** |
 > | 20 | Town Visualization & Modular Presentation | **Mostly settled — passive, representative visual system** |
 > | 21 | Banking, Credit & Monetary Control | **Mostly settled — optional strategic finance and institutions** |
-> | 22 | Warfare, Armies & Regional Politics | **Currently designing — only initial options proposed** |
+> | 22 | Warfare, Armies & Regional Politics | **Mostly settled — strategic warfare and tributaries** |
 >
 > **Important superseding revisions**
 >
-> - System 07: the old prototype rule `100% Unrest = immediate Game Over on month resolution` is **reopened**. The current direction is to explore an imminent/probabilistic overthrow state that may interrupt the following planning phase.
+> - System 07: the former instant-loss rule and intermediate planning-interruption proposal are superseded. Political overthrow resolves once on month commitment, after other effects; probability is capped at 50%. See the accepted revision in Decision 007.
 > - System 16 supersedes the older Systems 10–11 LP-conversion direction: **Score → Legacy Points is now linear or near-linear**, while escalating challenge and increasingly expensive Legacy talents provide the long-term progression curve.
 > - Full permanent meta progression is provisionally aimed at roughly **30–50 runs**, subject to actual run length and playtesting.
 > - **System 19 final clarification (supersedes all earlier Seal placements):** the Global Header stays fixed throughout Map Table navigation; the **Lord's Seal is visible and usable ONLY on Overview's main town/map view**, where it is always displayed. Never show the Seal on deep management views; return to Overview to commit the month.
@@ -44,7 +44,9 @@
 > - System 19E-4 supersedes earlier example steppers: numerical management uses **one slider with an exact number field**; unassignable capacity is a red section of the same slider track.
 > - System 20A–20H supersede the former System 20 placeholder: the town on Overview is a **passive, non-interactive, regionally varied, representative-scale visualization**, showing the **entire town** plus immediate countryside. It grows with the simulation, displays natural changes only at month boundaries, has subtle ambient animation and no artificial highlights or cinematics. Its exact 2D/3D rendering technology remains open.
 > - System 21A–21F supersede the former System 21 placeholder: **credit is optional**, loans and political contracts have enforceable consequences but are **always breakable**, routine repayments are automatic with manual prioritization during shortages, bank independence/control can vary, and financial institutions may **fail completely**. No full currency-issuance/inflation simulator is accepted.
-> - System 22 is **not settled**. Strategic warfare and limited territorial expansion were presented as options, not approved directions.
+> - System 18: independent tithes, Lord-funded religious construction, open/covert control, political service withdrawal and Religious Center-exclusive pilgrimage are settled at principle level.
+> - System 22: strategic, non-tactical warfare; regional influence through tributaries, not additional managed towns. Main-town loss ends the run. System 23 is deferred until the game is nearly finished.
+> - Resource shortages: household needs have default priority with a deliberate override; projects have separate persistent material priorities.
 
 
 > Living design document. This file records accepted design decisions and important unresolved ideas.
@@ -168,7 +170,7 @@ Specialization should provide benefits while reducing flexibility and potentiall
 
 ### Project resource model
 
-Current preferred model: **hybrid progressive consumption**.
+Accepted model: **hybrid progressive consumption** (exact initial payment and consumption formula remain open).
 
 A project requires:
 1. an initial resource commitment to begin;
@@ -180,11 +182,9 @@ Before advancing the month, the player should be able to see total project cost,
 
 Worker allocation determines desired project progress.
 
-A separate priority system may determine which projects receive scarce materials when the settlement cannot supply all planned work.
+A separate priority system determines which projects receive scarce materials when the settlement cannot supply all planned work.
 
-Potential levels: High, Normal, Low.
-
-The exact allocation algorithm is unresolved.
+**Accepted 2026-12-21:** Each project has a persistent High / Normal / Low material priority independent of worker assignment. Basic household needs take priority by default; the Lord can deliberately override that priority, accepting the resulting hardship and political consequences. Remaining materials are allocated according to project priority. Forecasts should expose predictable shortages and stalls before commitment. Exact allocation and tie-breaking rules remain for feature detailing.
 
 ## 4. Important Design Ideas — Not Yet Accepted
 
@@ -210,6 +210,8 @@ The city should visually communicate more than population size. Possible visual 
 
 ## 5. Open Questions
 
+**Historical checklist, reviewed 2026-12-21.** The base principles are mostly settled. Remaining entries below are feature-detail or balancing work, not blockers to sequencing development. The hybrid payment model, direct worker assignment, resource-priority policy, layered early resources, research project structure, monthly collapse rule and passive town visualization are now established; do not reopen those choices.
+
 - Exact number and progression of Action Points beyond the base 1 AP/month.
 - Exact AP meta-progression structure.
 - Exact project resource-payment formula.
@@ -220,7 +222,7 @@ The city should visually communicate more than population size. Possible visual 
 - Exact construction categories.
 - Exact research system.
 - Exact event system.
-- Exact collapse mechanics and final scene.
+- Exact overthrow probability formula and ending presentation (the monthly timing, 50% cap and recoverability are settled).
 - Exact ruling chamber layout.
 - Exact town visual-stage system.
 
@@ -465,6 +467,8 @@ A town at 98% Unrest may remain in severe danger even after a major problem is s
 
 ### Final collapse trigger — reopened after System 18
 
+**Historical proposal, superseded by the accepted revision immediately below.**
+
 The earlier prototype rule that **100% Unrest immediately ends the run on month resolution is no longer locked**.
 
 Current direction to explore:
@@ -477,7 +481,20 @@ Current direction to explore:
 
 The core rule still stands: **Unrest is the main measure of collapse risk, and Legitimacy remains a separate long-term political variable.**
 
-This point belongs in **Needs Revisit** and must be resolved before final collapse implementation.
+This point belonged to Needs Revisit at the time.
+
+### Final collapse trigger — accepted monthly political overthrow
+
+**Status: Mostly settled at principle level.** Owner decisions of October 2026 replace the automatic loss at 100% Unrest and the proposed unresolved mid-planning interruption.
+
+- Unrest and Legitimacy remain separate, independently varying political conditions. Suppression can reduce visible Unrest without solving its causes; the pressure may undermine Legitimacy.
+- At the Lord's Seal, commit the plan and resolve the month, then calculate political-overthrow probability from the resulting conditions. Perform **one** political overthrow roll, capped at **50% per month**, even at extreme conditions.
+- The intended steep, nonlinear curve has illustrative balancing anchors: roughly 0.5% at 80% Unrest / 20% Legitimacy, roughly 30% at 99% Unrest / 0% Legitimacy, and at most 50% at 100% Unrest / 0% Legitimacy. These are targets, not a settled equation; neither measure is the inverse of the other.
+- Numerical risk is accessible in detailed Governance/forecast information; the global header need not show it permanently. Predicted risk updates with the plan. Unforeseen consequences may change the resolved risk.
+- Survival always permits another month and potential recovery. A roll resulting in overthrow schedules the scripted chamber ending for the next sequence; no unresolved roll or surprise defeat while the player is still planning. Save resolved outcomes and random state under the existing autosave rules.
+- Popular revolt, military coup and institutional overthrow are possible political causes, not separate mandatory meters. Loss of the main town through military conquest is a distinct, definitive defeat (System 22); it is not subject to the 50% cap.
+
+Exact risk calculation, cause selection and presentation assets remain later feature-detail work.
 
 ### Legitimacy
 
@@ -1789,7 +1806,7 @@ Ambitions that conflict with geography may grant additional Challenge Bonuses.
 
 ## System 18 — Religion, Social Institutions & Cultural Life
 
-**Status: Needs revisit later. The core identity is established, but the Church–Lord control and legitimacy model is deliberately unresolved.**
+**Status: Mostly settled at principle level (18A–18E).** The accepted revision below supersedes the older control possibilities; implementation details and balance remain open.
 
 Religion exists in every settlement through:
 
@@ -1834,7 +1851,7 @@ Holy warfare is deferred to the future Warfare / Regional Politics system.
 
 ### Church control possibilities
 
-Several political relationships are plausible and intentionally remain unresolved:
+Historical possibilities, subsequently accepted at principle level as detailed in the revision below:
 
 **Independent Church**
 - maintains autonomy;
@@ -1855,6 +1872,15 @@ Under deep control, tithes may effectively become Lord-controlled revenue.
 However, corruption, religious failure, or unpopular Church policy may increasingly rebound onto the Lord as control becomes obvious.
 
 The exact balance between control, blame absorption, Church legitimacy, and Lord Legitimacy must be designed later.
+
+### Accepted System 18A–18E consolidation
+
+- A Church may be genuinely independent, openly controlled, or covertly controlled. Its support, opposition and credibility matter politically; covert control can be exposed. Exact control mechanics and effects are not fixed.
+- The Church collects tithes independently; its income is distinct from the Lord's strategic treasury. Access to Church funds depends on cooperation or control, not automatic treasury ownership.
+- The Lord commissions and pays for religious buildings using ordinary projects, workers, resources and maintenance. Political demands from the Church may motivate development; ordinary Church construction is not an autonomous placement subsystem.
+- The Church can withhold services or cooperation as political leverage at a possible cost to its own credibility. Religious opposition feeds existing political systems rather than requiring a separate rebellion mechanic.
+- **Accepted 2026-12-21:** pilgrimage is exclusive to settlements whose primary identity is Religious Center. Other towns retain normal religious institutions and services without a pilgrimage economy. This is a specific specialization boundary; it does not abolish secondary affinities in System 12.
+- No generic Faith/Piety resource. Missionary activity, institution catalogues, thresholds, fiscal amounts, pilgrimage economics and other advanced details remain for later design. They are not required early features.
 
 ### Later social/cultural mechanics
 
@@ -3153,7 +3179,7 @@ The Attention Strip, hybrid forecast, detailed Full Forecast and Pending Changes
 
 > **Header = current state. Forecast = next-month predicted state. Consequences = why predictions changed. Central workspace = management. Attention = risk triage and unresolved governance. Overview's Lord's Seal = irreversible month commitment.**
 
-**Still open only for prototype/tuning:** exact layout and spacing, accessibility, font/tooltip/animation treatment, forecast promotion/severity criteria, domain subpage naming, UI resolutions and performance. System 07's collapse trigger and System 18's institutional relationship remain deliberately unresolved; System 20 visual principles are settled, but the exact rendering technology remains open.
+**Still open only for prototype/tuning:** exact layout and spacing, accessibility, font/tooltip/animation treatment, forecast promotion/severity criteria, domain subpage naming, UI resolutions and performance. Systems 07 and 18 have since been settled at principle level (see their accepted revisions); System 20 visual principles are settled, but the exact rendering technology remains open.
 
 ---
 
@@ -3315,15 +3341,30 @@ Possible Lord responses include **financial support/bailout**, **guarantees** (p
 
 # Parked Future Systems
 
-Systems 20 and 21 have been designed and settled above. Remaining entries are roadmap placeholders or currently open proposals.
+Systems 20 and 21 have been designed and settled above. System 22 is mostly settled at principle level; System 23 remains deferred.
 
 ## System 22 — Warfare, Armies & Regional Politics
 
-**Status: CURRENTLY DESIGNING — no direction accepted yet.** The first conversation (22A) compared abstract warfare, strategic warfare (recruitment, supply, defense, diplomacy and automatic battle resolution), and tactical warfare. **Strategic warfare was recommended, not yet approved**. Likewise, settlement-focused defense/expeditions versus optional limited territorial expansion with abstractly administered holdings was presented as a choice, **not yet decided**.
+**Status: MOSTLY SETTLED at principle level (22A–22K).** The initial 22A alternatives are historical; the following records the later owner-approved boundaries. This does not commit every detailed proposal to implementation.
+
+### Accepted System 22A–22K consolidation
+
+- **22A — Scope:** Warfare is strategic, resolved in the monthly simulation rather than tactical battles. Peaceful development remains possible. Losing external influence is a setback; losing control of the main town definitively ends the run, with the defeat presented in the next chamber sequence.
+- **22B — Workforce:** Two military categories: professional soldiers are trained specialists, more expensive, and cannot work other professions without retraining; militia are normal workers or other specialists assigned to combat, not a separate levy category. Both can participate in offensive and defensive operations; mobilized workers are unavailable for civilian work.
+- **22C–D — Internal security and loyalty:** Military numbers matter during peace: continuous presence indirectly reduces crime/unrest and can provide emergency-response capacity. Active event responses may provide further outcomes without tactical micromanagement. Force does not solve underlying grievances; repression can undermine Legitimacy. Militia share public Unrest and are more susceptible to coups; professionals are more susceptible to desertion tied to pay and potentially Legitimacy.
+- **22E–F — Armies and orders:** Multiple armies may operate concurrently. Assign objectives, not monthly movement steps; the simulation handles travel and logistics. Persistent retreat orders (cautious, balanced, hold at all costs) avoid micromanagement. Battle outcome, intelligence and exact logistics rules are development details.
+- **22G — Defense:** Loss of the main town is absolute defeat. Fortifications reuse normal development projects; sieges may persist across months and interact with existing economy and supply. No forced minimum siege duration or tactical layer is established.
+- **22H — Regional actors:** Neighboring powers may pursue wars, alliances and territorial changes independently through lightweight background politics, rather than individually simulated economies and armies.
+- **22I–J — Tributaries:** Basic tributary relationships are sufficient; no additional managed town, annexation/vassal administration system or permanent occupation requirement. Lack of military presence increases rebellion risk. Tribute demands are adjustable and can trade income for loyalty; lower tribute demands can reduce incentives to rebel without guaranteeing obedience. Routine enforcement is abstract.
+- **22K — Peace:** The Lord may propose peace at any point in war; acceptance is not guaranteed. Tribute, reparations, concessions or withdrawal of regional influence can preserve the main town. Losing the main town itself ends the run.
+
+Exact unit catalogue, recruitment costs, combat and siege calculations, diplomatic simulation, tribute amounts and other detailed rules remain for later feature packets.
 
 Potential topics include levies/professional forces, military upkeep, fortifications, raids, terrain, logistics, alliances, neighboring powers, tribute, sanctions and politically consequential warfare. Keep the Lord focused on governing a settlement; do not silently add a full tactical game or mandatory grand-strategy conquest.
 
 ## System 23 — Timed / Pressure Mode
+
+**Status: DEFERRED.** The owner explicitly postponed evaluation until the game is nearly finished, when inclusion in the base game, an optional mode, or omission can be decided.
 
 Optional future mode where months may advance automatically after a limited real-time planning window.
 
@@ -3334,9 +3375,9 @@ Potentially supports separate scoring, achievements, and records.
 
 # Continuation Point
 
-**Resume at System 22A — The Role of Warfare / Territorial Expansion.** Systems 19, 20 (A–H) and 21 (A–F) are **MOSTLY SETTLED at design-principle level**. Systems 07 (final collapse) and 18 (Church–Lord relationship) remain deliberately Needs Revisit. Exact numeric balance and implementation technology stay open.
+**Base-decision review complete at principle level through System 22.** The original 22A checkpoint is superseded by the accepted 22A–22K decisions, the later System 07 and 18 reviews, and the December 21 resource-allocation and pilgrimage choices. No playable build exists. System 23 is deferred.
 
-The next substantive question asked was whether warfare should stay **settlement-focused** (defense, alliances, limited expeditions) or support **optional limited territorial conquest/holdings managed abstractly through Region**, not an additional city-building simulation. The assistant recommended strategic warfare with abstract battle resolution and optional limited territorial expansion, but **the user has not chosen either option yet**. Do not promote these recommendations to accepted design without approval.
+Resume with [the proposed development roadmap](DEVELOPMENT_ROADMAP.md). Detail only the features needed for the next approved milestone; treat all other catalogues, formulas, presentation assets and optional examples as backlog, not promises. Do not infer a technology stack or begin implementation without the appropriate scope decision.
 
 Preserve final System 19 rules: fixed header with current state only; attention/forecast accessible in deep pages; **Lord's Seal only on Overview main map view**; hierarchical Escape; one slider with green available/red unavailable track and exact number input; Undo/Reset controls; no Review Month or manual Save; autosave next-month state after irreversible Seal and reload saved current-month beginning on quitting planning.
 
