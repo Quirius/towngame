@@ -194,6 +194,17 @@ decisions:
       - path: "docs/TOWNGAME_DESIGN.md"
         ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
         note: "Owner explicitly deferred evaluation."
+  - id: "towngame-decision-019"
+    title: "Milestone sequence and incremental feature workflow"
+    context: "Owner reviewed the six-milestone draft and selected four sequencing boundaries."
+    state: "resolved"
+    resolution: "Conventional UI first; separate monthly sandbox M1 and complete-run M2; economic development M3 before advanced systems M4; detail, implement and test one feature packet at a time after a small shared technical plan. No engine or code scope approved."
+    decided_at: "2026-12-21T17:52:50Z"
+    evidence:
+      - path: "docs/DEVELOPMENT_ROADMAP.md"
+        ref: "5b59eeae4611d3d018a952e3478d2e87150d7633"
+        note: "Owner-approved roadmap boundaries."
+
 ---
 
 # TownGame decisions

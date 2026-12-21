@@ -103,23 +103,42 @@ plans:
         note: "Updated system status and revision locator."
   - id: "towngame-plan-006"
     title: "Review the proposed development milestone roadmap"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
+    completed_at: "2026-12-21T17:52:50Z"
     details: "Review M0–M5, first playable scope and feature-packet workflow; select technology and initial delivery scope before implementation. This is a draft sequence, not a feature lock."
     acceptance_criteria:
       - "Owner reviews and approves or revises the milestone sequence and first playable scope."
-      - "Technology and initial implementation scope are selected before building software."
+      - "Owner agrees the incremental feature-packet workflow; technology selection moves to M0."
     blocked_by: []
     evidence:
       - path: "docs/DEVELOPMENT_ROADMAP.md"
         ref: "ff1acfcab909ca12fddd8fd72ecffa98c34e8613"
         note: "Draft milestone and feature-detailing roadmap."
+      - path: "docs/DEVELOPMENT_ROADMAP.md"
+        ref: "5b59eeae4611d3d018a952e3478d2e87150d7633"
+        note: "Four roadmap boundaries explicitly approved."
+  - id: "towngame-plan-007"
+    title: "Choose M0 technology and initial shared technical plan"
+    state: "planned"
+    window: "Backlog"
+    priority: "medium"
+    due_date: null
+    completed_at: null
+    details: "Choose the platform and technology for a conventional management interface with a separable simulation and later 3D presentation; outline the minimal shared architecture and test/save approach. No software implementation authorized yet."
+    acceptance_criteria:
+      - "Owner approves target platform and technology direction."
+      - "Initial technical plan defines simulation/presentation boundaries and first feature-packet dependencies."
+    blocked_by: []
+    evidence:
+      - path: "docs/DEVELOPMENT_ROADMAP.md"
+        ref: "5b59eeae4611d3d018a952e3478d2e87150d7633"
+        note: "Approved roadmap leaves M0 technical choices open."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the proposed development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the draft milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. No software is implemented and no milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. No software is implemented and no milestone schedule or deadline is implied.
