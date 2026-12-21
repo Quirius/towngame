@@ -108,7 +108,7 @@ plans:
     priority: "medium"
     due_date: null
     completed_at: "2026-12-21T17:52:50Z"
-    details: "Review M0–M5, first playable scope and feature-packet workflow; select technology and initial delivery scope before implementation. This is a draft sequence, not a feature lock."
+    details: "Owner approved the six-milestone sequence, conventional UI first, separate M1/M2, economic development first, and one feature packet at a time. Technology selection remains M0."
     acceptance_criteria:
       - "Owner reviews and approves or revises the milestone sequence and first playable scope."
       - "Owner agrees the incremental feature-packet workflow; technology selection moves to M0."
