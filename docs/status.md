@@ -12,7 +12,7 @@ the repository; per-system design status lives only in the
 - Design progress: Systems 01–22 are mostly settled at design-principle level. Exact
   feature details, balancing and implementation technology remain open. System 23
   is explicitly deferred until near completion. Next step:
-  [Development roadmap](DEVELOPMENT_ROADMAP.md), draft for owner review.
+  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 technology decision remains open.
 
 - Documentation set: root `AGENTS.md` (shared agent instructions; `CLAUDE.md` imports
   it), `README.md`, `docs/README.md` (documentation map), `docs/agent-project-rules.md`

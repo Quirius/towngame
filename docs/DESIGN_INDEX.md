@@ -21,7 +21,7 @@ listed under [Known numbering hazards](#known-numbering-hazards).
 
 ## Current work
 
-Resume at [the proposed development roadmap](DEVELOPMENT_ROADMAP.md). Systems 01–22 are mostly settled at principle level; exact feature detailing and balancing remain open. System 23 is deferred.
+Resume at [the approved development roadmap](DEVELOPMENT_ROADMAP.md). Systems 01–22 are mostly settled at principle level; exact feature detailing and balancing remain open. System 23 is deferred.
 
 ## Topic map
 

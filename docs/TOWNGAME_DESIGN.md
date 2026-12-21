@@ -3377,7 +3377,7 @@ Potentially supports separate scoring, achievements, and records.
 
 **Base-decision review complete at principle level through System 22.** The original 22A checkpoint is superseded by the accepted 22A–22K decisions, the later System 07 and 18 reviews, and the December 21 resource-allocation and pilgrimage choices. No playable build exists. System 23 is deferred.
 
-Resume with [the proposed development roadmap](DEVELOPMENT_ROADMAP.md). Detail only the features needed for the next approved milestone; treat all other catalogues, formulas, presentation assets and optional examples as backlog, not promises. Do not infer a technology stack or begin implementation without the appropriate scope decision.
+Resume with [the approved development roadmap](DEVELOPMENT_ROADMAP.md). Detail only the features needed for the next approved milestone; treat all other catalogues, formulas, presentation assets and optional examples as backlog, not promises. Do not infer a technology stack or begin implementation without the appropriate scope decision.
 
 Preserve final System 19 rules: fixed header with current state only; attention/forecast accessible in deep pages; **Lord's Seal only on Overview main map view**; hierarchical Escape; one slider with green available/red unavailable track and exact number input; Undo/Reset controls; no Review Month or manual Save; autosave next-month state after irreversible Seal and reload saved current-month beginning on quitting planning.
 

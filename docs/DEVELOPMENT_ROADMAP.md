@@ -1,10 +1,17 @@
 # TownGame development roadmap
 
-**Draft for owner review — 2026-12-21.** The 22 base systems are mostly settled at
-design-principle level; this is a proposed sequence, not a feature lock, deadline
-or claim of implementation. The [living design](TOWNGAME_DESIGN.md) remains
+**Roadmap reviewed and approved at principle level - 2026-12-21.** The 22 base systems are mostly settled. The milestone order is accepted, not a feature lock, deadline or implementation claim. The [living design](TOWNGAME_DESIGN.md) remains
 authoritative, including the accepted revisions and its unresolved detail. No
 application or technology stack exists yet.
+
+## Owner-approved roadmap boundaries
+
+- M1 uses a conventional management interface first. The first-person ruling chamber and representative town visualization come later; keep simulation and presentation separable.
+- M1 is a monthly settlement sandbox. M2 is a separate complete-run survival and progression milestone.
+- M3 develops economic depth before M4 introduces advanced institutions and regional strategy individually.
+- After a small shared technical plan, detail, build and test one feature packet at a time; do not specify all M1 features before implementation. Revisit only when testing identifies a real problem.
+
+These choices approve the roadmap sequence, not an engine, detailed feature specification or instruction to start coding.
 
 ## How to develop and detail features
 
@@ -35,7 +42,7 @@ Approval is for a milestone's scope, not an instruction to implement all future
 features. Do not impose calendar dates or percentages without a basis. Do not
 equate a design section marked settled with completed software.
 
-## Proposed milestone sequence
+## Approved milestone sequence
 
 | Milestone | What to detail and develop next | Exit gate | Leave for later |
 | --- | --- | --- | --- |
@@ -91,6 +98,4 @@ tie-breaking should be specified when a packet needs them and tuned in play.
 
 ## Next review
 
-Decide whether this milestone order and first playable scope are right. Then
-choose M0's technology and feature-detail approach. Keep the report and Notion
-dashboard synchronized only with verified, authorized repository publication.
+M0 remains open: choose the technology and initial shared technical plan for M1, then detail P1 before implementation. The first five packets remain proposed in dependency order; no feature has been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.
