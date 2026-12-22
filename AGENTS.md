@@ -8,9 +8,7 @@ them; never preload the design document or sibling repositories.
 ## Project
 
 Roguelite medieval settlement strategy game in which the player is a Lord making
-monthly decisions. **Design only:** there is no source, build, dependency manifest or
-application test suite. Do not introduce implementation, scaffolding, tooling or
-product scope unless the user asks, and do not infer a stack from sibling projects.
+monthly decisions. **P1 implementation:** Godot 4.8 typed GDScript in [game/](game/README.md). The fixture validates monthly transactions and saves, not approved gameplay mechanics. Follow [P1 scope](docs/P1_MONTHLY_TRANSACTION.md) and its acceptance gate; do not introduce new packet scope without owner review.
 
 ## Design documents
 

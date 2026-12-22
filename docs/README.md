@@ -14,6 +14,7 @@ linked document.
 | [Status](status.md) | Recorded baseline and current design state |
 | [Initial setup](INITIAL_SETUP.md) | Why the documentation is structured this way |
 | [Development roadmap](DEVELOPMENT_ROADMAP.md) | Proposed milestones, feature detailing workflow and acceptance gates |
+| [P1 implementation](../game/README.md) | Build, tests, validation evidence and known limits |
 | [P1 technical plan](P1_MONTHLY_TRANSACTION.md) | Approved M0 stack and monthly transaction packet |
 | [The design](TOWNGAME_DESIGN.md) | The authoritative Towngame design itself |
 | [../README.md](../README.md) | What the project is, at a glance |

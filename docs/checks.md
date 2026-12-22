@@ -1,7 +1,6 @@
 # Targeted checks
 
-Run from the repository root. There is no build, dependency install or application
-suite; this is a design-documentation project. Choose the affected row; these are
+Run documentation checks from the repository root. For the Godot P1 build and four headless test suites see [game README](../game/README.md). Choose the affected row; these are
 starting points, not a mandatory checklist.
 
 A check that does not run, or that matches nothing, is not a pass. Do not repeat
@@ -14,7 +13,8 @@ passing checks without a relevant change.
 | `DESIGN_INDEX.md` | Re-verify every cited line number against a real heading, and refresh stale line numbers |
 | Supersede log | Confirm each logged supersession matches the marked revision in the design document |
 | `AGENTS.md` task routes | Confirm each route and section name points at the intended section |
-| Documentation only (default) | The three checks above; there is no application suite |
+| Documentation only | The documentation checks above |
+| P1 application code | Godot headless import and four suites from game/README.md; native entry points for export or UI changes |
 
 ```sh
 # every relative markdown link resolves

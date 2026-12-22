@@ -4,8 +4,7 @@ A town game.
 
 ## Status
 
-Early stage: design only. There is no source, build, or tooling configuration,
-and none should be assumed.
+P1 monthly transaction fixture is implemented in [game/](game/README.md) (Godot 4.8 typed GDScript). Windows and Android development builds were verified; physical Android save/update confirmation remains pending. No P2 or real economic rules implemented.
 
 The authoritative design context is
 [docs/TOWNGAME_DESIGN.md](docs/TOWNGAME_DESIGN.md). Do not read it whole —

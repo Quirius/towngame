@@ -1,7 +1,7 @@
 # TownGame development roadmap
 
 **Roadmap reviewed and approved at principle level - 2026-12-21.** The 22 base systems are mostly settled. The milestone order is accepted, not a feature lock, deadline or implementation claim. The [living design](TOWNGAME_DESIGN.md) remains
-authoritative, including the accepted revisions and its unresolved detail. No production application exists yet. Godot 4.8 with typed GDScript was approved on 2026-12-22 following M0 validation; see [P1 technical plan](P1_MONTHLY_TRANSACTION.md).
+authoritative, including the accepted revisions and its unresolved detail. Godot 4.8 with typed GDScript was approved on 2026-12-22 following M0 validation. P1 transaction fixture is implemented; physical Android validation remains pending. See [P1 technical plan](P1_MONTHLY_TRANSACTION.md) and [implementation evidence](../game/README.md).
 
 ## Owner-approved roadmap boundaries
 
@@ -97,4 +97,4 @@ tie-breaking should be specified when a packet needs them and tuned in play.
 
 ## Next review
 
-M0 engine validation and selection are complete. The [P1 monthly transaction and saved state plan](P1_MONTHLY_TRANSACTION.md) is approved for implementation. The five packets remain in dependency order; no production game feature has been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.
+M0 engine validation and selection are complete. The [P1 monthly transaction and saved state plan](P1_MONTHLY_TRANSACTION.md) is approved for implementation. The P1 fixture has been implemented and desktop/export checks passed; physical Android save/reopen and signed-update validation remain pending. The five packets remain in dependency order; no real economic game features have been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.

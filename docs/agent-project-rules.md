@@ -1,6 +1,6 @@
 # Project rules (load relevant sections only)
 
-Applies to design work and design documentation. User instructions take precedence.
+Applies to design work, implementation and design documentation. User instructions take precedence.
 
 ## Read only what the task needs
 
@@ -17,8 +17,7 @@ supersession in the index rather than deleting the older text.
 ## Project direction
 
 Towngame is a medieval settlement strategy/roguelite design in which the player is a
-Lord managing monthly turns. It is currently a design-document project: there is no
-source, build, dependency manifest or test suite.
+Lord managing monthly turns. The approved Godot 4.8 typed GDScript P1 fixture and tests reside in game/.
 
 Do not introduce implementation, scaffolding or product scope unless the user asks.
 Do not pull parked systems (design document, "Parked Future Systems") into active
@@ -37,8 +36,7 @@ design work merely because a section exists for them.
 
 ## Testing
 
-- There is no application suite. Documentation changes are verified by checking links,
-  content and the diff; see `checks.md`.
+- P1 headless suites and build checks are documented in game/README.md. Documentation changes are verified by checking links, content and the diff; see `checks.md`.
 - A check that does not run, or that matches nothing, is not a pass.
 - Report what was checked and what remains unverified.
 
@@ -90,7 +88,7 @@ not a per-request setting.
   Conventional Commit subjects (`docs:`, `chore:`, `feat(scope):`, `fix(scope):`,
   `refactor(scope):`, `test(scope):`).
 - Design-only changes are documentation changes. Validate links, index line numbers
-  and `git diff --check` before committing; there is no application suite to gate on.
+  and `git diff --check` before committing. For P1 source changes, run the application suites and relevant native build checks.
 - This repository has no release gates and no versioning convention yet. A tag would
   be premature. Create and push an annotated semantic-version tag only when the user
   explicitly asks, or once real scope, implementation or a release process exists.

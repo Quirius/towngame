@@ -4,15 +4,13 @@ Load when assessing current work or a matching problem. Reviewed 2026-12-22 agai
 the repository; per-system design status lives only in the
 [system table](DESIGN_INDEX.md#system-table) and is not repeated here.
 
-- Branch `main`, remote `origin`; no tags. The repository holds design documentation
-  only: no source, build, dependency manifest or application tests. The only
-  automation is the Project HQ freshness check (`scripts/check_project_hq_freshness.py`,
+- Branch `main`, remote `origin`; no tags. The repository holds the authoritative design and the P1 Godot source and four suites under [game/](../game/README.md). The existing CI automation is the Project HQ freshness check (`scripts/check_project_hq_freshness.py`,
   run by `.github/workflows/project-hq-freshness.yml`, tested in `.github/tests/`).
 
 - Design progress: Systems 01–22 are mostly settled at design-principle level. Exact
   feature details and balancing remain open; Godot 4.8 with typed GDScript is approved. System 23
   is explicitly deferred until near completion. Next step:
-  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 passed. Implement [approved P1](P1_MONTHLY_TRANSACTION.md), then verify the acceptance gate.
+  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 passed and P1 code/test/export gates verified. Physical Android save/reopen and signed-update check awaits owner; do not begin P2.
 
 - Documentation set: root `AGENTS.md` (shared agent instructions; `CLAUDE.md` imports
   it), `README.md`, `docs/README.md` (documentation map), `docs/agent-project-rules.md`
