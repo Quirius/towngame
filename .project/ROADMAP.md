@@ -143,7 +143,7 @@ plans:
     priority: "medium"
     due_date: null
     completed_at: null
-    details: "P1 fixture implemented and published: 819 checks pass, independent replay matches, exported Windows startup/reopen verified, signed ARM64 APKs exported. Physical Android replay/Seal/reopen/update remains pending; no economy/workforce rules."
+    details: "P1 implemented and published. Phone v0.1.0 had touch-scroll blocker; v0.1.2 fixes reproduced swipe issue and pins navigation. 899 checks pass, Windows startup/replay and same-signer APK verified; physical touch/replay/Seal/reopen/update retest pending."
     acceptance_criteria:
       - "P1 test and recovery scenarios pass; exported Windows runs/reopens; signed ARM64 Android APKs verified."
       - "Owner confirms physical Android save/reopen and signed update; no P2 until packet review."
@@ -155,6 +155,9 @@ plans:
       - path: "game/README.md"
         ref: "84628dc1f25eac5c5c5cc4adbb4341c99fb277d4"
         note: "Test/desktop/export evidence verified; Android device acceptance pending."
+      - path: "game/README.md"
+        ref: "da4613e9fa26e3e36adcaa7c6a33162378499079"
+        note: "Touch regression and signed v0.1.2 update verified locally."
 milestones: []
 ---
 

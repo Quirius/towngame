@@ -10,22 +10,22 @@ progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Owner tests Android P1 v0.1.0, replay MATCH, Seal, cold reopen, then signed v0.1.1 update preserving committed values; no P2 until review."
-updated_at: "2026-12-22T17:16:04Z"
+next_action: "Owner installs signed v0.1.2 update over v0.1.0, retests touch scrolling and management, replay MATCH, Seal and cold reopen; no P2 until review."
+updated_at: "2026-12-22T20:25:57Z"
 source:
   branch: "main"
-  commit: "84628dc1f25eac5c5c5cc4adbb4341c99fb277d4"
-  verified_at: "2026-12-22T17:16:04Z"
+  commit: "da4613e9fa26e3e36adcaa7c6a33162378499079"
+  verified_at: "2026-12-22T20:25:57Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
     - "Owner approved six-milestone sequence, conventional UI first, separate M1/M2, economic development before advanced systems, and incremental feature packets."
     - "M0 validation passed; owner approved Godot 4.8 typed GDScript and Windows/Android targets. P1 production fixture now published."
   in_progress:
-    - "P1 source, 819/819 tests, independent replay, Windows native startup/reopen, GPU-rendered conventional layouts and signed Android ARM64 exports verified. Physical Android gate remains open."
+    - "Physical v0.1.0 touch-scroll blocker reproduced; v0.1.2 fixes routing and fixed navigation, 899/899 tests pass, independent swipe moves 171px; Windows replay/startup and signed ARM64 update verified. Physical retest remains open."
   blockers: []
   open_questions:
-    - "Physical Android replay, month Seal, cold reopen and in-place signed update remain pending."
+    - "Physical Android v0.1.2 touch/management retest, replay, month Seal, cold reopen and in-place update remain pending."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -47,3 +47,6 @@ evidence:
   - path: "game/README.md"
     ref: "84628dc1f25eac5c5c5cc4adbb4341c99fb277d4"
     note: "P1 implemented and verified locally; Android device gate outstanding."
+  - path: "game/README.md"
+    ref: "da4613e9fa26e3e36adcaa7c6a33162378499079"
+    note: "Touch-scroll blocker reproduced, v0.1.2 corrected and 899 tests verified; device retest pending."
