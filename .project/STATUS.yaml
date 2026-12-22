@@ -2,30 +2,30 @@ schema_version: 1
 project_id: "towngame"
 name: "TownGame"
 repository: "Quirius/towngame"
-status: "Planning"
+status: "In Progress"
 description: "Design-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "Roadmap approved - M0 technical planning"
+phase: "M1 - P1 monthly transaction implementation"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Select technology and the shared technical plan for M1, then detail P1 before implementation."
-updated_at: "2026-12-21T17:52:50Z"
+next_action: "Build and verify approved P1 monthly transaction, save recovery and cross-platform fixture; no P2 until review."
+updated_at: "2026-12-22T16:04:20Z"
 source:
   branch: "main"
-  commit: "5b59eeae4611d3d018a952e3478d2e87150d7633"
-  verified_at: "2026-12-21T17:52:50Z"
+  commit: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
+  verified_at: "2026-12-22T16:04:20Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
     - "Owner approved six-milestone sequence, conventional UI first, separate M1/M2, economic development before advanced systems, and incremental feature packets."
-    - "No game code is implemented or playtested."
+    - "M0 validation passed; owner approved Godot 4.8 typed GDScript and Windows/Android targets. No production code is published yet."
   in_progress:
-    - "M0 technology and shared technical plan selection; no implementation started."
+    - "P1 scope approved; implementation underway in isolated staging."
   blockers: []
   open_questions:
-    - "Technology and initial technical plan are not approved."
+    - "P1 production verification, including physical Android testing, is pending."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -41,3 +41,6 @@ evidence:
   - path: "docs/DEVELOPMENT_ROADMAP.md"
     ref: "5b59eeae4611d3d018a952e3478d2e87150d7633"
     note: "Owner-approved milestone sequence and workflow; M0 technical choice remains open."
+  - path: "docs/P1_MONTHLY_TRANSACTION.md"
+    ref: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
+    note: "Owner-approved stack and P1 scope; includes M0 evidence and acceptance gates."

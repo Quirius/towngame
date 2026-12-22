@@ -204,6 +204,16 @@ decisions:
       - path: "docs/DEVELOPMENT_ROADMAP.md"
         ref: "5b59eeae4611d3d018a952e3478d2e87150d7633"
         note: "Owner-approved roadmap boundaries."
+  - id: "towngame-decision-020"
+    title: "TownGame engine and P1 transaction scope"
+    context: "M0 isolated technical validation demonstrated Windows and Android feasibility."
+    state: "resolved"
+    resolution: "Godot 4.8 stable, typed GDScript, one shared deterministic simulation with desktop and Android presentation adapters. Build approved P1 only."
+    decided_at: "2026-12-22T15:42:50Z"
+    evidence:
+      - path: "docs/P1_MONTHLY_TRANSACTION.md"
+        ref: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
+        note: "M0 owner approval and P1 implementation approval recorded."
 
 ---
 

@@ -122,20 +122,36 @@ plans:
         note: "Four roadmap boundaries explicitly approved."
   - id: "towngame-plan-007"
     title: "Choose M0 technology and initial shared technical plan"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "Choose the platform and technology for a conventional management interface with a separable simulation and later 3D presentation; outline the minimal shared architecture and test/save approach. No software implementation authorized yet."
+    completed_at: "2026-12-22T15:42:50Z"
+    details: "Godot 4.8 typed GDScript approved after M0 Windows/Android fixture validation. Shared simulation and presentation boundaries specified."
     acceptance_criteria:
       - "Owner approves target platform and technology direction."
       - "Initial technical plan defines simulation/presentation boundaries and first feature-packet dependencies."
     blocked_by: []
     evidence:
-      - path: "docs/DEVELOPMENT_ROADMAP.md"
-        ref: "5b59eeae4611d3d018a952e3478d2e87150d7633"
-        note: "Approved roadmap leaves M0 technical choices open."
+      - path: "docs/P1_MONTHLY_TRANSACTION.md"
+        ref: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
+        note: "Approved technology direction, M0 validation and shared plan."
+  - id: "towngame-plan-008"
+    title: "Build and verify P1 monthly transaction and saved state"
+    state: "planned"
+    window: "Backlog"
+    priority: "medium"
+    due_date: null
+    completed_at: null
+    details: "Approved implementation packet: immutable month-start state, provisional plan, forecast purity, deterministic resolution and validated save generations, minimal PC/Android views. No real economy or workforce rules."
+    acceptance_criteria:
+      - "P1 test and recovery scenarios pass; Windows and Android native builds verified."
+      - "Owner confirms physical Android save/reopen and signed update; no P2 until packet review."
+    blocked_by: []
+    evidence:
+      - path: "docs/P1_MONTHLY_TRANSACTION.md"
+        ref: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
+        note: "Owner approved scope and implementation on 2026-12-22."
 milestones: []
 ---
 
