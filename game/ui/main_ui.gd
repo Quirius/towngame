@@ -4,9 +4,14 @@ extends Control
 ## and state; only the layout adapts to the available width.
 ##
 ## Header      committed baseline only (month, generation, committed values)
+## Nav bar     fixed Overview / Manage samples buttons, never scrolled away
 ## Overview    status/errors/recovery, known forecast, uncertain ids, net
 ##             pending changes, last outcome, the only Seal button
 ## Management  sample A/B/C edits, group resets, Undo, Reset All (undoable)
+##
+## Touch: everything passive inside the scroll area passes input up (PASS or
+## IGNORE) so a finger drag anywhere on cards/labels scrolls the page via
+## TouchScrollContainer; buttons and spin boxes keep STOP for taps.
 ##
 ## The UI never resolves a month itself: rendering only reads copies and the
 ## pure forecast; Seal goes through MonthController.seal() with the token that
@@ -21,6 +26,10 @@ const StoreScript := preload("res://persistence/generation_store.gd")
 const RulesScript := preload("res://domain/fixture_rules.gd")
 const UiThemeScript := preload("res://ui/ui_theme.gd")
 const ReplayDiagnosticScript := preload("res://app/replay_diagnostic.gd")
+const TouchScrollScript := preload("res://ui/touch_scroll_container.gd")
+
+## Finger travel (logical px, scaled) before a touch drag scrolls.
+const SCROLL_DEADZONE := 12.0
 
 ## Short deliberate pause after a successful commit so a physical double tap
 ## cannot seal the following month by accident.
@@ -222,18 +231,24 @@ func _build() -> void:
 	_margin.add_child(column)
 
 	column.add_child(_build_header())
-	_scroll = ScrollContainer.new()
+	column.add_child(_build_nav_bar())
+	var touch_scroll := TouchScrollScript.new()
+	touch_scroll.drag_deadzone = _px(SCROLL_DEADZONE)
+	_scroll = touch_scroll
 	_scroll.name = "Scroll"
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.scroll_deadzone = int(_px(SCROLL_DEADZONE))
 	column.add_child(_scroll)
 	var pages := VBoxContainer.new()
+	pages.name = "Pages"
 	pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(pages)
 	_overview = _build_overview()
 	pages.add_child(_overview)
 	_management = _build_management()
 	pages.add_child(_management)
+	_make_passive(pages)
 	_seal_bar = _build_seal_bar()
 	column.add_child(_seal_bar)
 
@@ -242,8 +257,23 @@ func _build() -> void:
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
+## Lets input on passive content reach the scroll container: containers and
+## panels PASS, labels IGNORE; interactive controls (and their internals) keep
+## their default STOP so taps are handled by the control itself.
+func _make_passive(node: Node) -> void:
+	if node is BaseButton or node is Range or node is LineEdit:
+		return
+	if node is Label:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	elif node is Control:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in node.get_children():
+		_make_passive(child)
+
+
 func _label(text: String, variation: String = "", node_name: String = "") -> Label:
 	var label := Label.new()
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -294,6 +324,21 @@ func _build_header() -> Control:
 	return panel
 
 
+## Fixed navigation between header and scroll area; the current page's button
+## is disabled so the other one is always the obvious target.
+func _build_nav_bar() -> Control:
+	var bar := HBoxContainer.new()
+	bar.name = "NavBar"
+	bar.add_theme_constant_override("separation", int(_px(8)))
+	_back_button = _button("Overview", "BackButton", show_overview)
+	_manage_button = _button("Manage samples", "ManageButton", show_management)
+	_back_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_manage_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(_back_button)
+	bar.add_child(_manage_button)
+	return bar
+
+
 func _build_overview() -> VBoxContainer:
 	var page := VBoxContainer.new()
 	page.name = "OverviewPage"
@@ -332,9 +377,6 @@ func _build_overview() -> VBoxContainer:
 	_pending_label = _add_section("Pending changes", "PendingLabel")
 	_outcome_label = _add_section("Last sealed month", "OutcomeLabel")
 	page.add_child(_overview_grid)
-
-	_manage_button = _button("Manage samples", "ManageButton", show_management)
-	page.add_child(_manage_button)
 	return page
 
 
@@ -362,8 +404,6 @@ func _build_management() -> VBoxContainer:
 	page.name = "ManagementPage"
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page.add_theme_constant_override("separation", int(_px(10)))
-	_back_button = _button("< Overview", "BackButton", show_overview)
-	page.add_child(_back_button)
 	page.add_child(_label("Changes stay provisional until you seal the month on the Overview.", "MutedLabel"))
 
 	for subpage in RulesScript.subpage_ids():
@@ -509,6 +549,8 @@ func _refresh() -> void:
 	else:
 		_seal_hint.text = "Seal month %d with %d pending change(s). Sealing saves automatically." % [baseline.month, changes.size()]
 	_seal_bar.visible = _page == Page.OVERVIEW
+	_back_button.disabled = _page == Page.OVERVIEW
+	_manage_button.disabled = _page == Page.MANAGEMENT or busy
 
 	_render_management(planning, busy, baseline, changes)
 	_overview.visible = _page == Page.OVERVIEW

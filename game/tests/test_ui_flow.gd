@@ -46,6 +46,10 @@ func _run() -> void:
 	await _test_reconcile_recovery()
 	await _test_failed_closed_and_diagnostics()
 	await _test_layouts()
+	await _test_passive_mouse_filters()
+	await _test_touch_and_pointer(PORTRAIT, 1.0)
+	await _test_touch_and_pointer(Vector2(1080, 2100), 2.5)
+	await _test_desktop_pointer()
 	await _test_replay_diagnostic_hidden()
 	_remove_tree(TEST_ROOT)
 	print("test_ui_flow: %d checks, %d failures" % [_checks, _failures])
@@ -108,14 +112,14 @@ func _frames(count: int) -> void:
 ## Instantiates the unmodified full-rect main scene with an injected controller
 ## on dir, inside a SubViewport of exactly view_size (the headless root window
 ## is too small to host it directly).
-func _mount(dir: String, io: FaultIOScript = null, view_size: Vector2 = DESKTOP):
+func _mount(dir: String, io: FaultIOScript = null, view_size: Vector2 = DESKTOP, ui_scale: float = 1.0):
 	var viewport := SubViewport.new()
 	viewport.name = "TestViewport"
 	viewport.size = Vector2i(view_size)
 	root.add_child(viewport)
 	var controller := ControllerScript.new(StoreScript.new(dir, io))
 	var ui = MainScene.instantiate()
-	ui.setup(controller, _on_quit_requested, 1.0)
+	ui.setup(controller, _on_quit_requested, ui_scale)
 	viewport.add_child(ui)
 	await _frames(3)
 	return ui
@@ -172,6 +176,72 @@ func _pure_month2(choices: Dictionary) -> MonthStateScript:
 	var plan := PlanScript.from_baseline(baseline, errors)
 	plan.apply_edits(choices, errors)
 	return ResolverScript.resolve(baseline, plan.freeze()).get_state()
+
+
+## Native touch swipe pushed into the test viewport (no mouse emulation).
+func _touch_swipe(ui, start: Vector2, step: Vector2, steps: int = 4) -> void:
+	var viewport: SubViewport = ui.get_parent()
+	var touch := InputEventScreenTouch.new()
+	touch.index = 0
+	touch.position = start
+	touch.pressed = true
+	viewport.push_input(touch)
+	var position := start
+	for i in steps:
+		position += step
+		var drag := InputEventScreenDrag.new()
+		drag.index = 0
+		drag.position = position
+		drag.relative = step
+		viewport.push_input(drag)
+	var release := InputEventScreenTouch.new()
+	release.index = 0
+	release.position = position
+	release.pressed = false
+	viewport.push_input(release)
+	await _frames(2)
+
+
+## Real left-click (motion, press, release) at the control's on-screen centre.
+func _click(ui, control: Control) -> void:
+	var viewport: SubViewport = ui.get_parent()
+	var point := control.get_global_rect().get_center()
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	motion.global_position = point
+	viewport.push_input(motion)
+	for pressed in [true, false]:
+		var button := InputEventMouseButton.new()
+		button.button_index = MOUSE_BUTTON_LEFT
+		button.pressed = pressed
+		button.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+		button.position = point
+		button.global_position = point
+		viewport.push_input(button)
+	await _frames(2)
+
+
+func _wheel_down(ui, point: Vector2) -> void:
+	var viewport: SubViewport = ui.get_parent()
+	for pressed in [true, false]:
+		var wheel := InputEventMouseButton.new()
+		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		wheel.pressed = pressed
+		wheel.factor = 1.0
+		wheel.position = point
+		wheel.global_position = point
+		viewport.push_input(wheel)
+	await _frames(2)
+
+
+## Centre of the part of control that is visible inside the scroll area.
+func _visible_point(ui, control: Control) -> Vector2:
+	var area := (_node(ui, "Scroll") as Control).get_global_rect()
+	return control.get_global_rect().intersection(area).get_center()
+
+
+func _on_screen(rect: Rect2, view_size: Vector2) -> bool:
+	return rect.position.x >= -0.5 and rect.position.y >= -0.5 and rect.end.x <= view_size.x + 0.5 and rect.end.y <= view_size.y + 0.5
 
 
 func _descendants(node: Node) -> Array:
@@ -438,7 +508,7 @@ func _test_failed_closed_and_diagnostics() -> void:
 	await _unmount(ui3)
 
 
-func _check_fit(ui, view_size: Vector2, label: String) -> void:
+func _check_fit(ui, view_size: Vector2, label: String, min_target: float = 48.0) -> void:
 	var margin := _node(ui, "Margin") as Control
 	_check(margin.get_combined_minimum_size().x <= view_size.x + 0.5, label + ": minimum width fits")
 	var clipped: Array[String] = []
@@ -452,10 +522,10 @@ func _check_fit(ui, view_size: Vector2, label: String) -> void:
 		var rect := control.get_global_rect()
 		if rect.position.x < -0.5 or rect.end.x > view_size.x + 0.5:
 			clipped.append(String(control.name))
-		if (node is Button or node is SpinBox) and (rect.size.y < 48.0 or rect.size.x < 48.0):
+		if (node is Button or node is SpinBox) and (rect.size.y < min_target or rect.size.x < min_target):
 			small.append(String(control.name))
 	_check(clipped.is_empty(), label + ": no horizontal clipping %s" % [clipped])
-	_check(small.is_empty(), label + ": touch targets at least 48 px %s" % [small])
+	_check(small.is_empty(), label + ": touch targets at least %d px %s" % [int(min_target), small])
 
 
 func _test_layouts() -> void:
@@ -473,6 +543,11 @@ func _test_layouts() -> void:
 		_check(seal.end.y <= view_size.y + 0.5 and seal.position.y >= 0.0, tag + ": seal button on screen without scrolling")
 		var header := (_node(ui, "Header") as Control).get_global_rect()
 		_check(header.position.y >= 0.0 and header.end.y < seal.position.y, tag + ": header fixed above content")
+		var nav := (_node(ui, "NavBar") as Control).get_global_rect()
+		var scroll_rect := (_node(ui, "Scroll") as Control).get_global_rect()
+		_check(_on_screen(nav, view_size) and nav.position.y >= header.end.y and nav.end.y <= scroll_rect.position.y, tag + ": nav bar fixed between header and scroll area")
+		_check(_on_screen((_node(ui, "ManageButton") as Control).get_global_rect(), view_size), tag + ": Manage fully on screen")
+		_check(_on_screen((_node(ui, "BackButton") as Control).get_global_rect(), view_size), tag + ": Overview fully on screen")
 		_press(ui, "ManageButton")
 		await _frames(3)
 		_check_fit(ui, view_size, tag + " management")
@@ -488,6 +563,136 @@ func _test_layouts() -> void:
 		_check(dialog.position.x >= 0.0 and dialog.end.x <= view_size.x + 0.5, tag + ": close warning fits")
 		_check_fit(ui, view_size, tag + " close warning")
 		await _unmount(ui)
+
+
+func _collect_filter_problems(node: Node, problems: Array[String]) -> void:
+	for child in node.get_children():
+		if not (child is Control):
+			continue
+		var control := child as Control
+		if child is BaseButton or child is Range or child is LineEdit:
+			if control.mouse_filter != Control.MOUSE_FILTER_STOP:
+				problems.append("%s should STOP" % control.name)
+			continue
+		var expected := Control.MOUSE_FILTER_IGNORE if child is Label else Control.MOUSE_FILTER_PASS
+		if control.mouse_filter != expected:
+			problems.append("%s (%s) filter %d" % [control.name, control.get_class(), control.mouse_filter])
+		_collect_filter_problems(child, problems)
+
+
+func _test_passive_mouse_filters() -> void:
+	var dir := _fresh_dir("mouse_filters")
+	var ui = await _mount(dir, null, PORTRAIT)
+	var problems: Array[String] = []
+	_collect_filter_problems(_node(ui, "Scroll"), problems)
+	_check(problems.is_empty(), "every passive control in the scroll area passes input %s" % [problems])
+	_check_eq((_node(ui, "ForecastCard") as Control).mouse_filter, Control.MOUSE_FILTER_PASS, "forecast card no longer stops input")
+	_check((_node(ui, "Scroll") as Control).mouse_filter != Control.MOUSE_FILTER_IGNORE, "scroll container receives input")
+	_check_eq((_node(ui, "Scroll") as ScrollContainer).scroll_deadzone, 12, "explicit scroll deadzone at scale 1")
+	await _unmount(ui)
+
+
+## Native touch drag over passive content scrolls; real clicks drive the fixed
+## navigation, group edits and Seal; swipes never edit or seal.
+func _test_touch_and_pointer(view_size: Vector2, ui_scale: float) -> void:
+	var tag := "%dx%d@%s" % [int(view_size.x), int(view_size.y), str(ui_scale)]
+	var dir := _fresh_dir("touch_%d_%d" % [int(view_size.x), int(ui_scale * 10)])
+	var ui = await _mount(dir, null, view_size, ui_scale)
+	var scroll := _node(ui, "Scroll") as ScrollContainer
+	var seal := _node(ui, "SealButton") as Control
+	var manage := _node(ui, "ManageButton") as Control
+	var back := _node(ui, "BackButton") as Control
+	_check(ui.is_narrow_layout(), tag + ": phone layout")
+	_check_eq(scroll.scroll_deadzone, int(12 * ui_scale), tag + ": scroll deadzone scaled")
+
+	# Real clicks on Seal: one month, the immediate second click is ignored.
+	await _click(ui, seal)
+	await _click(ui, seal)
+	_check(_text(ui, "HeaderMonth").contains("Month 2"), tag + ": clicked Seal advanced once")
+	_check_eq(_finals(dir), 2, tag + ": double click saved one generation")
+	ui.end_seal_debounce()
+	await _frames(2)
+
+	# Swipe over the passive forecast card.
+	var pages := _node(ui, "Pages") as Control
+	_check(pages.size.y > scroll.size.y, tag + ": overview taller than scroll area")
+	scroll.scroll_vertical = 0
+	await _frames(2)
+	var plan_before := _plan(ui)
+	await _touch_swipe(ui, _visible_point(ui, _node(ui, "ForecastCard") as Control), Vector2(0, -50 * ui_scale))
+	_check(scroll.scroll_vertical > 0, tag + ": touch drag over forecast card scrolls (now %d)" % scroll.scroll_vertical)
+	_check_eq(_plan(ui), plan_before, tag + ": swipe made no edit")
+	_check_eq(_finals(dir), 2, tag + ": swipe did not seal")
+	_check(_text(ui, "HeaderMonth").contains("Month 2"), tag + ": swipe did not advance")
+	var scroll_top := scroll.get_global_rect().position.y
+	_check(_on_screen(manage.get_global_rect(), view_size) and manage.get_global_rect().end.y <= scroll_top, tag + ": Manage stays reachable while scrolled")
+	_check(_on_screen(seal.get_global_rect(), view_size), tag + ": Seal stays reachable while scrolled")
+
+	var settled := scroll.scroll_vertical
+	await _touch_swipe(ui, scroll.get_global_rect().get_center(), Vector2(0, -2 * ui_scale), 2)
+	_check_eq(scroll.scroll_vertical, settled, tag + ": movement inside deadzone does not scroll")
+
+	# Fixed Manage by real click while the overview is scrolled.
+	await _click(ui, manage)
+	_check(_visible(ui, "ManagementPage") and not _visible(ui, "OverviewPage"), tag + ": clicked Manage opens management")
+	_check(not _visible(ui, "SealButton"), tag + ": no Seal on management")
+	_check_eq(scroll.scroll_vertical, 0, tag + ": management starts at top")
+
+	# Swipe over a management group panel (its title area is passive).
+	_check(pages.size.y > scroll.size.y, tag + ": management taller than scroll area")
+	var group := _node(ui, "Group_alpha") as Control
+	var title := (group.get_child(0) as Control).get_child(0) as Control
+	await _touch_swipe(ui, _visible_point(ui, title), Vector2(0, -50 * ui_scale))
+	_check(scroll.scroll_vertical > 0, tag + ": touch drag over group panel scrolls")
+	_check_eq(_plan(ui), plan_before, tag + ": management swipe made no edit")
+
+	# Real clicks on group edits, each scrolled into view first.
+	for edit in [["Plus_sample_c", "sample_c", 1], ["Minus_sample_a", "sample_a", -1], ["Plus_sample_b", "sample_b", 1]]:
+		var button := _node(ui, edit[0]) as Control
+		scroll.ensure_control_visible(button)
+		await _frames(2)
+		var rect := button.get_global_rect()
+		_check(scroll.get_global_rect().encloses(rect), tag + ": %s visible before tap" % edit[0])
+		var before: int = _plan(ui)[edit[1]]
+		await _click(ui, button)
+		_check_eq(_plan(ui)[edit[1]], before + edit[2], tag + ": tap on %s edits once" % edit[0])
+
+	# Fixed Overview button reachable at the bottom of the page.
+	scroll.scroll_vertical = 100000
+	await _frames(2)
+	_check(_on_screen(back.get_global_rect(), view_size) and back.get_global_rect().end.y <= scroll.get_global_rect().position.y, tag + ": Overview reachable while scrolled")
+	await _click(ui, back)
+	_check(_visible(ui, "OverviewPage") and _visible(ui, "SealButton"), tag + ": clicked Overview returns with Seal")
+	_check(_text(ui, "PendingLabel").contains("Sample C"), tag + ": tapped edits shown as pending")
+	_check_fit(ui, view_size, tag + " after interaction", 48.0 * ui_scale)
+
+	await _click(ui, seal)
+	await _click(ui, seal)
+	_check(_text(ui, "HeaderMonth").contains("Month 3"), tag + ": second sealed month by click")
+	_check_eq(_finals(dir), 3, tag + ": cooldown still blocks the double click")
+	await _unmount(ui)
+
+
+func _test_desktop_pointer() -> void:
+	var dir := _fresh_dir("desktop_pointer")
+	var ui = await _mount(dir, null, DESKTOP)
+	await _click(ui, _node(ui, "ManageButton") as Control)
+	_check(_visible(ui, "ManagementPage"), "desktop click opens management")
+	await _click(ui, _node(ui, "Plus_sample_b") as Control)
+	_check_eq(_plan(ui)["sample_b"], -2, "desktop click edits")
+	await _click(ui, _node(ui, "BackButton") as Control)
+	_check(_visible(ui, "OverviewPage"), "desktop click returns to overview")
+	await _unmount(ui)
+
+	# Mouse wheel over passive content in a narrow desktop window.
+	var dir2 := _fresh_dir("desktop_wheel")
+	var ui2 = await _mount(dir2, null, PORTRAIT)
+	var scroll := _node(ui2, "Scroll") as ScrollContainer
+	_check((_node(ui2, "Pages") as Control).size.y > scroll.size.y, "narrow window overview needs scrolling")
+	await _wheel_down(ui2, _visible_point(ui2, _node(ui2, "ForecastCard") as Control))
+	_check(scroll.scroll_vertical > 0, "mouse wheel over a card scrolls")
+	_check_eq(_finals(dir2), 1, "wheel did not seal")
+	await _unmount(ui2)
 
 
 func _test_replay_diagnostic_hidden() -> void:
