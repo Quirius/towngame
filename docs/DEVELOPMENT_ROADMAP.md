@@ -1,8 +1,7 @@
 # TownGame development roadmap
 
 **Roadmap reviewed and approved at principle level - 2026-12-21.** The 22 base systems are mostly settled. The milestone order is accepted, not a feature lock, deadline or implementation claim. The [living design](TOWNGAME_DESIGN.md) remains
-authoritative, including the accepted revisions and its unresolved detail. No
-application or technology stack exists yet.
+authoritative, including the accepted revisions and its unresolved detail. No production application exists yet. Godot 4.8 with typed GDScript was approved on 2026-12-22 following M0 validation; see [P1 technical plan](P1_MONTHLY_TRANSACTION.md).
 
 ## Owner-approved roadmap boundaries
 
@@ -11,7 +10,7 @@ application or technology stack exists yet.
 - M3 develops economic depth before M4 introduces advanced institutions and regional strategy individually.
 - After a small shared technical plan, detail, build and test one feature packet at a time; do not specify all M1 features before implementation. Revisit only when testing identifies a real problem.
 
-These choices approve the roadmap sequence, not an engine, detailed feature specification or instruction to start coding.
+The roadmap approval covered sequence; the engine was separately approved on 2026-12-22. Detailed packet scope still requires review before coding.
 
 ## How to develop and detail features
 
@@ -98,4 +97,4 @@ tie-breaking should be specified when a packet needs them and tuned in play.
 
 ## Next review
 
-M0 remains open: choose the technology and initial shared technical plan for M1, then detail P1 before implementation. The first five packets remain proposed in dependency order; no feature has been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.
+M0 engine validation and selection are complete. Review the [draft P1 monthly transaction and saved state plan](P1_MONTHLY_TRANSACTION.md) before implementation. The five packets remain in dependency order; no production game feature has been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.

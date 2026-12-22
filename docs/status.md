@@ -1,6 +1,6 @@
 # Current state
 
-Load when assessing current work or a matching problem. Reviewed 2026-12-21 against
+Load when assessing current work or a matching problem. Reviewed 2026-12-22 against
 the repository; per-system design status lives only in the
 [system table](DESIGN_INDEX.md#system-table) and is not repeated here.
 
@@ -10,9 +10,9 @@ the repository; per-system design status lives only in the
   run by `.github/workflows/project-hq-freshness.yml`, tested in `.github/tests/`).
 
 - Design progress: Systems 01–22 are mostly settled at design-principle level. Exact
-  feature details, balancing and implementation technology remain open. System 23
+  feature details and balancing remain open; Godot 4.8 with typed GDScript is approved. System 23
   is explicitly deferred until near completion. Next step:
-  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 technology decision remains open.
+  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 passed. Review [P1 draft](P1_MONTHLY_TRANSACTION.md) before production implementation.
 
 - Documentation set: root `AGENTS.md` (shared agent instructions; `CLAUDE.md` imports
   it), `README.md`, `docs/README.md` (documentation map), `docs/agent-project-rules.md`
