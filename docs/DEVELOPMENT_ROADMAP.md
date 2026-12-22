@@ -97,4 +97,4 @@ tie-breaking should be specified when a packet needs them and tuned in play.
 
 ## Next review
 
-M0 engine validation and selection are complete. Review the [draft P1 monthly transaction and saved state plan](P1_MONTHLY_TRANSACTION.md) before implementation. The five packets remain in dependency order; no production game feature has been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.
+M0 engine validation and selection are complete. The [P1 monthly transaction and saved state plan](P1_MONTHLY_TRANSACTION.md) is approved for implementation. The five packets remain in dependency order; no production game feature has been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.

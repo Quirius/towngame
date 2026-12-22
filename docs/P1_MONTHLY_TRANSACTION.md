@@ -1,6 +1,6 @@
 # P1 - Monthly transaction and saved state
 
-**DRAFT for owner review, 2026-12-22. No production implementation authorized.**
+**Approved for implementation, 2026-12-22. Scope is limited to P1.**
 
 ## M0 decision (approved 2026-12-22)
 
@@ -109,5 +109,4 @@ phone feedback. No P2 work until P1 gate is passed and owner reviews next packet
 Use Claude Pro subscription through the established OpenCode route when available,
 then GPT subscription if exhausted; no paid API or overflow.
 
-**Review decision:** Approve this packet's scope and transaction behavior, or
-adjust it before implementation. This does not approve any numerical game mechanics.
+**Review decision:** Owner approved P1 scope and implementation on 2026-12-22. This does not approve any numerical game mechanics.
