@@ -214,6 +214,9 @@ decisions:
       - path: "docs/P1_MONTHLY_TRANSACTION.md"
         ref: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
         note: "M0 owner approval and P1 implementation approval recorded."
+      - path: "game/README.md"
+        ref: "84628dc1f25eac5c5c5cc4adbb4341c99fb277d4"
+        note: "P1 implementation evidence, physical device gate remains open; no new game rules."
 
 ---
 

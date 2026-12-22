@@ -143,18 +143,21 @@ plans:
     priority: "medium"
     due_date: null
     completed_at: null
-    details: "Approved implementation packet: immutable month-start state, provisional plan, forecast purity, deterministic resolution and validated save generations, minimal PC/Android views. No real economy or workforce rules."
+    details: "P1 fixture implemented and published: 819 checks pass, independent replay matches, exported Windows startup/reopen verified, signed ARM64 APKs exported. Physical Android replay/Seal/reopen/update remains pending; no economy/workforce rules."
     acceptance_criteria:
-      - "P1 test and recovery scenarios pass; Windows and Android native builds verified."
+      - "P1 test and recovery scenarios pass; exported Windows runs/reopens; signed ARM64 Android APKs verified."
       - "Owner confirms physical Android save/reopen and signed update; no P2 until packet review."
     blocked_by: []
     evidence:
       - path: "docs/P1_MONTHLY_TRANSACTION.md"
         ref: "0f5f59c3a910073d5d16df41a03d6704e0d2a633"
         note: "Owner approved scope and implementation on 2026-12-22."
+      - path: "game/README.md"
+        ref: "84628dc1f25eac5c5c5cc4adbb4341c99fb277d4"
+        note: "Test/desktop/export evidence verified; Android device acceptance pending."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. No software is implemented and no milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction fixture is implemented; physical phone acceptance remains pending. No milestone schedule or deadline is implied.
