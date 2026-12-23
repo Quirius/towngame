@@ -1,6 +1,6 @@
 # Current state
 
-Load when assessing current work or a matching problem. Reviewed 2026-12-22 against
+Load when assessing current work or a matching problem. Reviewed 2026-12-23 against
 the repository; per-system design status lives only in the
 [system table](DESIGN_INDEX.md#system-table) and is not repeated here.
 
@@ -10,7 +10,7 @@ the repository; per-system design status lives only in the
 - Design progress: Systems 01–22 are mostly settled at design-principle level. Exact
   feature details and balancing remain open; Godot 4.8 with typed GDScript is approved. System 23
   is explicitly deferred until near completion. Next step:
-  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 passed and P1 code/test/export gates verified. Physical Android v0.1.0 had a touch-scroll blocker. v0.1.2 fixes the reproduced failure and awaits owner retest (swipe/navigation, save/reopen and signed update); do not begin P2.
+  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 and P1 acceptance passed; owner confirmed physical Android v0.1.2 controls, committed save/reopen and matching replay. Next: review the P2 resources and households packet with the owner before implementation.
 
 - Documentation set: root `AGENTS.md` (shared agent instructions; `CLAUDE.md` imports
   it), `README.md`, `docs/README.md` (documentation map), `docs/agent-project-rules.md`

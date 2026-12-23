@@ -51,9 +51,12 @@ plan changes disappear on quit; the latest validated generation is loaded.
   desktop/portrait layouts and Windows exported replay/startup verified.
   v0.1.2 code 3 APK is signed with the same cert/package, ARM64, no extra
   permissions; SHA256 63FEE4791D8F2ACE8A9DD5881CD09AE4CD4A3B8CE3CFD67FD68C89520F4A1D9B.
-- **Pending:** physical Android v0.1.2 update over v0.1.0 (skip v0.1.1),
-  swipe/management interaction, replay MATCH, Seal and cold reopen preserving the committed month. P1 is not finally
-  accepted until this gate passes. No P2 until the owner reviews next packet.
+- **Physical Android acceptance passed (2026-12-23):** owner tested the signed
+  v0.1.2 update over v0.1.0 and reported the controls working after the touch
+  fix (2026-12-22 22:34 UTC). After sealing and closing, the owner confirmed
+  everything was saved (2026-12-23 00:27 UTC), then confirmed the Overview
+  replay diagnostic MATCH (178d7ed9) at 00:50 UTC. This closes the physical
+  phone gate; separate review of P2 is required before implementation.
 - Not claimed: power-loss durability, concurrency, migration/backups or complete
   physical accessibility/performance.
 
