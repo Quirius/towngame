@@ -164,6 +164,7 @@ func show_overview() -> void:
 	_page = Page.OVERVIEW
 	_refresh()
 	if _scroll != null:
+		(_scroll as TouchScrollContainer).stop_inertia()
 		_scroll.scroll_vertical = 0
 
 
@@ -174,6 +175,7 @@ func show_management() -> void:
 	_notice = ""
 	_refresh()
 	if _scroll != null:
+		(_scroll as TouchScrollContainer).stop_inertia()
 		_scroll.scroll_vertical = 0
 
 

@@ -134,10 +134,34 @@ plan changes disappear on quit; the latest validated generation is loaded.
   engine-level input regressions. Future Android landscape requested, separate
   next-packet verification. No P3 before acceptance and review.
 
+## P2 inertial scrolling correction (2026-12-23)
+
+Owner reported v0.2.0/v0.2.1 controls working, but a finger swipe stopped
+immediately on release. The shared touch scroll container now uses bounded
+release velocity and frame-based deceleration, fractional pixel accumulation,
+and clamps at both scroll limits. Paused release, cancelled touch, a new tap,
+real mouse/wheel, navigation, external scroll reset and hiding stop momentum.
+No changes to save/schema or gameplay rules.
+
+```sh
+godot --headless --path . --script res://tests/test_touch_momentum.gd
+```
+
+- Independent native viewport reproduction: same 128px drag at -950px/s;
+  before release stopped at 128px, now 263px at 200ms and 380px at 800ms.
+  36 focused checks at 420x820 and 1080x2100 pass; all 1,869 checks pass
+  in staging and final checkout (including 1,833 prior checks).
+- Exported Windows v0.2.2 native startup and replay match; existing P1 and P2
+  generation hashes unchanged.
+- v0.2.2-p2 (code 6) signed ARM64 same signer and package, v2/v3 verified:
+  SHA256 78D3FF3524039672BF3ABE32A766DD22226FC4FD136D97D96276E2D6EEB3AE2D.
+  Install directly over the previous P2 version without uninstalling.
+  Physical scroll feel, saved month/claim and replay confirmation pending.
+
 ## Export
 
 The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.2.1-p2 (code 5).
+presets. The current Android preset is v0.2.2-p2 (code 6).
