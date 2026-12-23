@@ -163,12 +163,12 @@ plans:
         note: "Owner confirmed physical Android acceptance on 2026-12-23."
   - id: "towngame-plan-009"
     title: "Build and verify P2 resources and households"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "P2 fixture published; owner confirms controls and replay MATCH but v0.2.2 physical momentum failed. v0.2.3 measures timed finger positions; 1,897 checks pass, native Windows replay/startup and unchanged P1/P2 saves, same-signer signed APK verified and delivered. Physical retest pending."
+    completed_at: "2026-12-23T17:16:41Z"
+    details: "P2 fixture published and accepted. All 1,897 checks passed; native Windows replay/startup and unchanged P1/P2 saves verified, same-signer signed APK delivered. Owner confirmed physical v0.2.3 scroll momentum, replay MATCH and sealed month/claim retained after update. Scroll-speed tuning deferred to UI polish."
     acceptance_criteria:
       - "Resource stock ledger, shortages, explicit reserve override, housing debits and shared transaction/save tests pass."
       - "Owner confirms Android touch momentum, Seal/reopen and signed update preserves P2 state; replay MATCH already confirmed."
@@ -187,9 +187,12 @@ plans:
       - path: "game/README.md"
         ref: "1c06270e5843ab0a08f0abea61443ecee1c36d4f"
         note: "Measured finger correction verified locally; v0.2.3 delivered; owner replay MATCH confirmed."
+      - path: "game/README.md"
+        ref: "fc6a6a222a4f2f4063b4742fb4aa1c297ee63e85"
+        note: "Owner accepted physical Android build and saved-state update on 2026-12-23."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction fixture is accepted; P2 resources and households are implemented and signed builds delivered, pending physical Android acceptance. Next is P3 review; future Android releases target landscape. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. Next is P3 workforce and production review; future Android releases target landscape. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.

@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M1 - P2 physical Android validation"
+phase: "M1 - P3 workforce and production review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Retest v0.2.3 touch momentum and confirm P2 saved state after signed update; replay MATCH confirmed; then review P3, targeting Android landscape."
-updated_at: "2026-12-23T16:30:15Z"
+next_action: "Review P3 workforce and production scope with owner and validate Android landscape as part of the next approved packet; do not start implementation before approval."
+updated_at: "2026-12-23T17:17:41Z"
 source:
   branch: "main"
-  commit: "1c06270e5843ab0a08f0abea61443ecee1c36d4f"
-  verified_at: "2026-12-23T16:30:15Z"
+  commit: "fc6a6a222a4f2f4063b4742fb4aa1c297ee63e85"
+  verified_at: "2026-12-23T17:17:41Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -23,11 +23,12 @@ summary:
     - "M0 validation passed; owner approved Godot 4.8 typed GDScript and Windows/Android targets. P1 production fixture published and accepted."
     - "P1 899/899 checks, Windows replay/startup and signed ARM64 v0.1.2 update verified; owner confirmed physical phone controls, cold reopen and replay MATCH 178d7ed9."
     - "P2 scope approved: net stockpile/top-ups, default household protection, deliberate override, normal-priority housing and fresh isolated fixture."
+    - "P2 v0.2.3 accepted; all 1,897 checks pass, Windows replay/startup and signed Android export verified; owner confirmed controls, scroll momentum, replay MATCH and sealed month/claim retained across signed update."
   in_progress:
-    - "P2 implementation verified; owner confirmed replay MATCH and reported v0.2.2 physical scroll still stops instantly. v0.2.3 measures timed finger movement; 1,897/1,897 checks pass, native Windows replay/startup and signed ARM64 update verified and delivered. Physical retest remains."
+    - "Next: P3 workforce and production packet review; no implementation authorized yet."
   blockers: []
   open_questions:
-    - "P2 physical Android v0.2.3 scroll momentum and committed save/update confirmation remain; replay MATCH confirmed. Next packet Android landscape requested."
+    - "P3 workforce and production details and Android landscape layout are for owner review. Scroll-speed tuning deferred to later UI polish."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -67,3 +68,6 @@ evidence:
   - path: "game/README.md"
     ref: "1c06270e5843ab0a08f0abea61443ecee1c36d4f"
     note: "Owner confirmed replay MATCH; measured momentum correction and 1,897 checks verified, signed v0.2.3 delivered; phone retest pending."
+  - path: "game/README.md"
+    ref: "fc6a6a222a4f2f4063b4742fb4aa1c297ee63e85"
+    note: "Owner confirmed physical P2 acceptance on 2026-12-23; scroll speed tuning deferred."
