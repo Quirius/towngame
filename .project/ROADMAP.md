@@ -138,12 +138,12 @@ plans:
         note: "Approved technology direction, M0 validation and shared plan."
   - id: "towngame-plan-008"
     title: "Build and verify P1 monthly transaction and saved state"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "P1 implemented and published. Phone v0.1.0 had touch-scroll blocker; v0.1.2 fixes reproduced swipe issue and pins navigation. 899 checks pass, Windows startup/replay and same-signer APK verified; physical touch/replay/Seal/reopen/update retest pending."
+    completed_at: "2026-12-23T00:50:42Z"
+    details: "P1 implemented, published and accepted. All 899 checks pass; Windows startup/replay and signed v0.1.2 APK verified. Owner confirmed physical Android controls, committed save/reopen and matching replay. No P2 implementation before review."
     acceptance_criteria:
       - "P1 test and recovery scenarios pass; exported Windows runs/reopens; signed ARM64 Android APKs verified."
       - "Owner confirms physical Android save/reopen and signed update; no P2 until packet review."
@@ -158,9 +158,12 @@ plans:
       - path: "game/README.md"
         ref: "da4613e9fa26e3e36adcaa7c6a33162378499079"
         note: "Touch regression and signed v0.1.2 update verified locally."
+      - path: "game/README.md"
+        ref: "42073a8b69cb7656dc8fc97bc3e245d0c1cfbdc0"
+        note: "Owner confirmed physical Android acceptance on 2026-12-23."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction fixture is implemented; physical phone acceptance remains pending. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction fixture is implemented and accepted on Windows and Android; next is owner review of P2 resources and households. No milestone schedule or deadline is implied.
