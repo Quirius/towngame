@@ -186,5 +186,95 @@ func _run_size(size: Vector2, deadzone: float) -> void:
 	scroll.visible = false
 	_check(not scroll.is_inertia_active(), "hide stops" + tag)
 
+	scroll.visible = true
+	await process_frame
+	await process_frame
+	_run_measured(viewport, scroll, size, k, tag)
+
 	viewport.queue_free()
 	await process_frame
+
+
+var _t: int = 1000000  # fake monotonic clock, usec
+
+
+## Timed finger gesture with native velocity 0: n drags of dy px every step_ms,
+## then release after release_ms. Returns scroll at release.
+func _timed(viewport: SubViewport, scroll: TouchScrollContainer, y0: float, dy: float, step_ms: float, n: int, release_ms: float) -> int:
+	_touch(viewport, y0, true)
+	var y := y0
+	for i in n:
+		_t += int(step_ms * 1000.0)
+		y += dy
+		_drag(viewport, y, dy, 0.0)
+	var at_release := scroll.scroll_vertical
+	_t += int(release_ms * 1000.0)
+	_touch(viewport, y, false)
+	return at_release
+
+
+func _run_measured(viewport: SubViewport, scroll: TouchScrollContainer, size: Vector2, k: float, tag: String) -> void:
+	scroll.clock = func() -> int: return _t
+	var y0 := size.y * 0.7
+	scroll.scroll_vertical = 0
+	var at := _timed(viewport, scroll, y0, -40.0 * k, 16.0, 6, 5.0)
+	_check(at > 0 and scroll.is_inertia_active(), "timed positions fling with native velocity 0" + tag)
+	_check(scroll.debug_line().contains("start") and scroll.debug_line().contains("native 0"), "debug line reports start" + tag)
+	scroll.step_inertia(1.0 / 60.0)
+	var a := scroll.scroll_vertical
+	_advance(scroll, 0.3)
+	_check(a > at and scroll.scroll_vertical > a, "measured fling moves in swipe direction" + tag)
+	scroll.stop_inertia()
+
+	# Two display frames (~33 ms) between last move and release keeps momentum.
+	scroll.scroll_vertical = 0
+	_timed(viewport, scroll, y0, -40.0 * k, 16.0, 6, 33.0)
+	_check(scroll.is_inertia_active(), "short release delay keeps momentum" + tag)
+	scroll.stop_inertia()
+
+	# Paused past 130 ms: no fling, reason reported.
+	scroll.scroll_vertical = 0
+	var paused_at := _timed(viewport, scroll, y0, -40.0 * k, 16.0, 6, 200.0)
+	_check(paused_at > 0 and scroll.scroll_vertical == paused_at and not scroll.is_inertia_active(), "paused release keeps displacement, no fling" + tag)
+	_check(scroll.debug_line().contains("paused"), "debug line reports paused" + tag)
+
+	# Slow swipe: displacement only.
+	scroll.scroll_vertical = 0
+	var slow_at := _timed(viewport, scroll, y0, -4.0 * k, 100.0, 8, 10.0)
+	_check(slow_at > 0 and not scroll.is_inertia_active(), "slow swipe no fling" + tag)
+
+	# Tap / below deadzone with timed events and no native velocity.
+	scroll.scroll_vertical = 0
+	_timed(viewport, scroll, y0, -2.0 * k, 16.0, 3, 5.0)
+	_check(scroll.scroll_vertical == 0 and not scroll.is_inertia_active(), "tap does not fling" + tag)
+
+	# No elapsed time and native 0 never invents velocity; equal timestamps coalesce.
+	scroll.scroll_vertical = 0
+	_timed(viewport, scroll, y0, -40.0 * k, 0.0, 6, 0.0)
+	_check(not scroll.is_inertia_active(), "no elapsed time no fling" + tag)
+
+	# Out-of-order timestamp is ignored and does not corrupt velocity.
+	scroll.scroll_vertical = 0
+	_touch(viewport, y0, true)
+	for i in 4:
+		_t += 16000
+		_drag(viewport, y0 - 40.0 * k * (i + 1), -40.0 * k, 0.0)
+	_t -= 500000
+	_drag(viewport, y0 - 160.0 * k, 0.0, 0.0)
+	_t += 500000 + 5000
+	_touch(viewport, y0 - 160.0 * k, false)
+	_check(scroll.is_inertia_active(), "out-of-order sample ignored" + tag)
+	scroll.stop_inertia()
+
+	# Release clamp at the top and cancellation by external reset.
+	scroll.scroll_vertical = int(130.0 * k)
+	_timed(viewport, scroll, y0, 40.0 * k, 16.0, 6, 5.0)
+	_check(scroll.is_inertia_active(), "downward finger fling near top" + tag)
+	_advance(scroll, 3.0)
+	_check(scroll.scroll_vertical == 0 and not scroll.is_inertia_active(), "measured fling clamps at top" + tag)
+	scroll.scroll_vertical = 0
+	_timed(viewport, scroll, y0, -40.0 * k, 16.0, 6, 5.0)
+	scroll.scroll_vertical = 0
+	scroll.step_inertia(1.0 / 60.0)
+	_check(not scroll.is_inertia_active() and scroll.debug_line().contains("external"), "external reset cancels measured fling" + tag)
+	scroll.clock = Callable()

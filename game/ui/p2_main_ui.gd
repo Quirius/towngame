@@ -74,6 +74,7 @@ var _header_values: Label
 var _overview: VBoxContainer
 var _management: VBoxContainer
 var _status_label: Label
+var _scroll_debug_label: Label  # debug builds only: last fling diagnostic
 var _error_label: Label
 var _diagnostics_label: Label
 var _recovery_box: HFlowContainer
@@ -162,9 +163,10 @@ func _notification(what: int) -> void:
 
 func show_overview() -> void:
 	_page = Page.OVERVIEW
+	if _scroll != null:
+		(_scroll as TouchScrollContainer).stop_inertia("navigation")
 	_refresh()
 	if _scroll != null:
-		(_scroll as TouchScrollContainer).stop_inertia()
 		_scroll.scroll_vertical = 0
 
 
@@ -400,6 +402,11 @@ func _build_overview() -> VBoxContainer:
 	_error_label = _label("", "ErrorLabel", "ErrorLabel")
 	_diagnostics_label = _label("", "WarningLabel", "DiagnosticsLabel")
 	status_box.add_child(_status_label)
+	_scroll_debug_label = _label("", "", "ScrollDebugLabel")
+	_scroll_debug_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_scroll_debug_label.clip_text = false
+	_scroll_debug_label.visible = false
+	status_box.add_child(_scroll_debug_label)
 	status_box.add_child(_error_label)
 	status_box.add_child(_diagnostics_label)
 	_recovery_box = _flow()
@@ -502,7 +509,7 @@ func _build_claim_card(claim: String) -> Control:
 	var steps := {}
 	for step in [-10, -1]:
 		steps[step] = _button("%d" % step, "Minus%d_%s" % [-step, claim], _on_amount_pressed.bind(claim, step))
-		(steps[step] as Button).autowrap_mode = TextServer.AUTOWRAP_OFF
+		(steps[step] as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(steps[step])
 	var amount := _label("", "", "Amount_" + claim)
 	amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -510,7 +517,7 @@ func _build_claim_card(claim: String) -> Control:
 	row.add_child(amount)
 	for step in [1, 10]:
 		steps[step] = _button("+%d" % step, "Plus%d_%s" % [step, claim], _on_amount_pressed.bind(claim, step))
-		(steps[step] as Button).autowrap_mode = TextServer.AUTOWRAP_OFF
+		(steps[step] as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(steps[step])
 	box.add_child(row)
 	ui["amount"] = amount
@@ -619,6 +626,9 @@ func _refresh() -> void:
 		_set_text(_header_values, "Committed values are shown once saved data loads.")
 
 	_set_text(_status_label, _status_text(phase, baseline))
+	if _show_self_check and _scroll_debug_label != null and _scroll != null:
+		_scroll_debug_label.visible = true
+		_scroll_debug_label.text = (_scroll as TouchScrollContainer).debug_line()
 	var errors := _controller.get_errors()
 	_set_text(_error_label, "\n".join(errors))
 	_error_label.visible = not errors.is_empty()

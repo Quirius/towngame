@@ -156,7 +156,28 @@ godot --headless --path . --script res://tests/test_touch_momentum.gd
 - v0.2.2-p2 (code 6) signed ARM64 same signer and package, v2/v3 verified:
   SHA256 78D3FF3524039672BF3ABE32A766DD22226FC4FD136D97D96276E2D6EEB3AE2D.
   Install directly over the previous P2 version without uninstalling.
-  Physical scroll feel, saved month/claim and replay confirmation pending.
+  Owner confirmed replay MATCH (ef4ea62c), but reported physical scrolling still stops immediately.
+
+## P2 measured finger momentum correction (2026-12-23)
+
+The owner reported that v0.2.2 still stopped on release on the physical phone;
+P2 replay MATCH (ef4ea62c) was confirmed. A native viewport reproduction with
+zero reported velocity and timed finger movements also stopped at 128px in
+v0.2.2. v0.2.3 measures recent finger displacement and elapsed monotonic time,
+uses native velocity only if the sample span is insufficient, and rejects paused,
+slow or cancelled releases. A debug-only Overview status line reports native and
+measured velocity, move age and start/stop reason. It refreshes on navigation,
+not during coasting. Save format and simulation are unchanged.
+
+- Independent timed zero-velocity reproduction: 128px on release, 335px at
+  200ms and 513px at 800ms; explicit-velocity reproduction also coasts.
+- 62 focused momentum checks and 345 P2 UI checks, all 1,897 checks pass in
+  staging and final checkout. Native Windows startup and 100-month replay match; existing P1/P2
+  generation hashes unchanged. Rendered debug text at portrait phone sizes.
+- v0.2.3-p2 (code 7) signed ARM64 same signer and package, v2/v3 verified:
+  SHA256 26D66023E1C5C52B644C40B68F571D2654800843C654917CE1E02592B3DC7290.
+  Install over v0.2.2. Physical momentum and saved month/claim retest remain;
+  if momentum fails, capture the scroll diagnostic after returning to Overview.
 
 ## Export
 
@@ -164,4 +185,4 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.2.2-p2 (code 6).
+presets. The current Android preset is v0.2.3-p2 (code 7).

@@ -468,6 +468,24 @@ func _test_swipes(view_size: Vector2, ui_scale: float) -> void:
 	await _swipe(ui, _visible_point(ui, _node(ui, "CommittedCard") as Control), Vector2(0, -2.0 * ui_scale), 2)
 	_check_eq(scroll.scroll_vertical, 0, tag + ": movement inside the deadzone does not scroll")
 
+	# Timed finger path (native velocity 0) through the real P2 input path flings.
+	var touch_scroll := scroll as TouchScrollContainer
+	var fake_t := [1000000]
+	touch_scroll.clock = func() -> int: return fake_t[0]
+	scroll.scroll_vertical = 0
+	var timed_viewport: SubViewport = ui.get_parent()
+	var finger := _visible_point(ui, _node(ui, "CommittedCard") as Control)
+	_push_touch(timed_viewport, finger, true)
+	for i in 5:
+		fake_t[0] += 16000
+		finger += step * 0.5
+		_push_drag(timed_viewport, finger, step * 0.5)
+	fake_t[0] += 5000
+	_push_touch(timed_viewport, finger, false)
+	_check(touch_scroll.is_inertia_active(), tag + ": timed finger release starts a fling")
+	touch_scroll.stop_inertia()
+	touch_scroll.clock = Callable()
+
 	scroll.scroll_vertical = 0
 	await _frames(2)
 	var seal := _node(ui, "SealButton") as Control

@@ -25,10 +25,21 @@ const MIN_FLING_SPEED := 250.0  # px/s needed on release to start a fling
 const MAX_FLING_SPEED := 6000.0  # px/s cap
 const STOP_SPEED := 30.0  # px/s below which inertia ends
 const FRICTION := 3.5  # exponential decay rate per second
-const MAX_SAMPLE_AGE_MSEC := 80  # last drag older than this means a paused finger
+const MAX_RELEASE_AGE_USEC := 130000  # last finger movement older than this means a paused finger
+const VELOCITY_WINDOW_USEC := 100000  # recent finger history used for release velocity
+const MIN_SPAN_USEC := 12000  # shorter sample span falls back to native velocity
+const MAX_SAMPLES := 12
 
+## Optional monotonic clock in microseconds (tests inject a fake one).
+var clock: Callable = Callable()
+
+var _samples: Array = []  # Vector2(position.y, time_usec), strictly increasing time
 var _last_velocity_y: float = 0.0
-var _last_drag_msec: int = -1
+var _last_native_speed: float = 0.0
+var _last_measured_speed: float = 0.0
+var _last_release_age_msec: int = -1
+var _last_start: String = "none"
+var _last_stop: String = "none"
 var _inertia_velocity: float = 0.0  # scroll px/s (positive scrolls down)
 var _inertia_active: bool = false
 var _fraction: float = 0.0
@@ -63,18 +74,19 @@ func _input(event: InputEvent) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION:
-		stop_inertia()
+		stop_inertia("real mouse")
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
-			stop_inertia()
+			stop_inertia("new touch")
 			if _touch_index == -1:
 				_touch_index = touch.index
 				_touch_start = touch.position
 				_scroll_start = scroll_vertical
 				_dragging = false
 				_last_velocity_y = 0.0
-				_last_drag_msec = -1
+				_samples.clear()
+				_add_sample(touch.position.y)
 		elif touch.index == _touch_index:
 			if _dragging and not touch.canceled:
 				_start_inertia()
@@ -84,13 +96,13 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		if drag.index == _touch_index:
+			_add_sample(drag.position.y)
 			var dy := drag.position.y - _touch_start.y
 			if not _dragging and absf(dy) >= drag_deadzone:
 				_dragging = true
 			if _dragging:
 				scroll_vertical = _scroll_start - int(round(dy))
 				_last_velocity_y = drag.velocity.y
-				_last_drag_msec = Time.get_ticks_msec()
 		accept_event()
 	elif event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
 		accept_event()
@@ -108,7 +120,16 @@ func is_inertia_active() -> bool:
 	return _inertia_active
 
 
-func stop_inertia() -> void:
+## Read-only one-line diagnostic of the last release (debug display only).
+func debug_line() -> String:
+	return "fling native %d measured %d px/s, age %s ms, %s, stop: %s" % [
+		int(_last_native_speed), int(_last_measured_speed),
+		str(_last_release_age_msec) if _last_release_age_msec >= 0 else "-", _last_start, _last_stop]
+
+
+func stop_inertia(reason: String = "stopped") -> void:
+	if _inertia_active:
+		_last_stop = reason
 	_inertia_active = false
 	_inertia_velocity = 0.0
 	_fraction = 0.0
@@ -120,11 +141,11 @@ func step_inertia(delta: float) -> void:
 	if not _inertia_active:
 		return
 	if scroll_vertical != _expected_scroll:
-		stop_inertia()  # target was reset or moved externally
+		stop_inertia("external scroll change")  # target was reset or moved externally
 		return
 	_inertia_velocity *= exp(-FRICTION * delta)
 	if absf(_inertia_velocity) < STOP_SPEED * _scale():
-		stop_inertia()
+		stop_inertia("settled")
 		return
 	_fraction += _inertia_velocity * delta
 	var whole := int(_fraction)
@@ -137,19 +158,78 @@ func step_inertia(delta: float) -> void:
 	scroll_vertical = target
 	_expected_scroll = scroll_vertical
 	if target == 0 or target == max_scroll:
-		stop_inertia()
+		stop_inertia("clamped")
 
 
 func _scale() -> float:
 	return maxf(drag_deadzone, 1.0) / BASE_DEADZONE
 
 
+func _now_usec() -> int:
+	return int(clock.call()) if clock.is_valid() else Time.get_ticks_usec()
+
+
+## Records a finger position; coalesced (same time) events replace the last
+## sample and out-of-order timestamps are ignored.
+func _add_sample(y: float) -> void:
+	var t := _now_usec()
+	if not _samples.is_empty():
+		var last: Vector2 = _samples[-1]
+		if t < int(last.y):
+			return
+		if t == int(last.y):
+			_samples[-1] = Vector2(y, t)
+			return
+	_samples.append(Vector2(y, t))
+	if _samples.size() > MAX_SAMPLES:
+		_samples.pop_front()
+
+
+## Finger velocity (px/s, screen y) from recent samples, recency weighted by
+## real elapsed time; 0 when the usable span is too short.
+func _measured_velocity() -> float:
+	var end: Vector2 = _samples[-1]
+	var weighted := 0.0
+	var weights := 0.0
+	var span := 0
+	for i in range(_samples.size() - 1, 0, -1):
+		var a: Vector2 = _samples[i - 1]
+		var b: Vector2 = _samples[i]
+		if int(end.y) - int(a.y) > VELOCITY_WINDOW_USEC and i < _samples.size() - 1:
+			break
+		var dt := int(b.y) - int(a.y)
+		var w := float(dt) * (1.0 + float(i) / float(_samples.size()))
+		weighted += (b.x - a.x) / (dt / 1.0e6) * w
+		weights += w
+		span += dt
+	if span < MIN_SPAN_USEC or weights <= 0.0:
+		return 0.0
+	return weighted / weights
+
+
 func _start_inertia() -> void:
-	if _last_drag_msec < 0 or Time.get_ticks_msec() - _last_drag_msec > MAX_SAMPLE_AGE_MSEC:
+	_last_native_speed = -_last_velocity_y
+	_last_measured_speed = 0.0
+	_last_release_age_msec = -1
+	if _samples.is_empty():
+		_last_start = "no start: no samples"
 		return
-	var speed := clampf(-_last_velocity_y, -MAX_FLING_SPEED * _scale(), MAX_FLING_SPEED * _scale())
+	var age := _now_usec() - int((_samples[-1] as Vector2).y)
+	_last_release_age_msec = maxi(age, 0) / 1000
+	if age > MAX_RELEASE_AGE_USEC:
+		_last_start = "no start: paused"
+		return
+	var span := int((_samples[-1] as Vector2).y) - int((_samples[0] as Vector2).y)
+	var speed := -_measured_velocity()
+	_last_measured_speed = speed
+	if speed == 0.0 and span < MIN_SPAN_USEC:
+		speed = -_last_velocity_y  # too little history: native fallback
+	speed = clampf(speed, -MAX_FLING_SPEED * _scale(), MAX_FLING_SPEED * _scale())
 	if absf(speed) < MIN_FLING_SPEED * _scale():
+		_last_start = "no start: slow"
 		return
+	_last_start = "start"
+	_last_stop = "none"
 	_inertia_velocity = speed
 	_fraction = 0.0
 	_expected_scroll = scroll_vertical
