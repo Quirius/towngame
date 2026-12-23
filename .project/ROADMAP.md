@@ -161,9 +161,29 @@ plans:
       - path: "game/README.md"
         ref: "42073a8b69cb7656dc8fc97bc3e245d0c1cfbdc0"
         note: "Owner confirmed physical Android acceptance on 2026-12-23."
+  - id: "towngame-plan-009"
+    title: "Build and verify P2 resources and households"
+    state: "planned"
+    window: "Backlog"
+    priority: "medium"
+    due_date: null
+    completed_at: null
+    details: "Owner approved P2 accounting and normal-priority housing; shared resource fixture implemented and published. 1,833 checks pass, native Windows replay and save initialization/reopen verified, signed Android v0.2.0/v0.2.1 available. Physical Android acceptance pending."
+    acceptance_criteria:
+      - "Resource stock ledger, shortages, explicit reserve override, housing debits and shared transaction/save tests pass."
+      - "Owner confirms Android touch, replay, Seal/reopen and signed update preserves P2 state."
+      - "No P3 implementation before owner packet review; future Android presentation targets landscape."
+    blocked_by: []
+    evidence:
+      - path: "docs/P2_RESOURCES_HOUSEHOLDS.md"
+        ref: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
+        note: "Approved P2 scope and acceptance."
+      - path: "game/README.md"
+        ref: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
+        note: "Core, UI, Windows and signed Android export verification."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction fixture is implemented and accepted on Windows and Android; next is owner review of P2 resources and households. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction fixture is accepted; P2 resources and households are implemented and signed builds delivered, pending physical Android acceptance. Next is P3 review; future Android releases target landscape. No milestone schedule or deadline is implied.

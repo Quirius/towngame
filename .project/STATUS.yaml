@@ -5,27 +5,29 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M1 - P2 packet review"
+phase: "M1 - P2 physical Android validation"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Review P2 resources and households scope and accounting with the owner before implementation."
-updated_at: "2026-12-23T00:51:42Z"
+next_action: "Confirm P2 phone replay, committed save and signed in-place update; then review P3 workforce and production, targeting Android landscape."
+updated_at: "2026-12-23T16:10:35Z"
 source:
   branch: "main"
-  commit: "42073a8b69cb7656dc8fc97bc3e245d0c1cfbdc0"
-  verified_at: "2026-12-23T00:51:42Z"
+  commit: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
+  verified_at: "2026-12-23T16:10:35Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
     - "Owner approved six-milestone sequence, conventional UI first, separate M1/M2, economic development before advanced systems, and incremental feature packets."
     - "M0 validation passed; owner approved Godot 4.8 typed GDScript and Windows/Android targets. P1 production fixture published and accepted."
     - "P1 899/899 checks, Windows replay/startup and signed ARM64 v0.1.2 update verified; owner confirmed physical phone controls, cold reopen and replay MATCH 178d7ed9."
-  in_progress: []
+    - "P2 scope approved: net stockpile/top-ups, default household protection, deliberate override, normal-priority housing and fresh isolated fixture."
+  in_progress:
+    - "P2 implementation and 1,833/1,833 regression checks verified; native Windows replay/startup and signed ARM64 v0.2.0/v0.2.1 exported and delivered. Physical phone acceptance remains."
   blockers: []
   open_questions:
-    - "P2 packet scope and resource accounting require owner review; implementation not started."
+    - "P2 physical Android replay, committed save/reopen and signed update confirmation remains; next packet Android landscape requested."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -53,3 +55,9 @@ evidence:
   - path: "game/README.md"
     ref: "42073a8b69cb7656dc8fc97bc3e245d0c1cfbdc0"
     note: "Physical P1 acceptance passed; owner confirmed controls, saved state and replay hash."
+  - path: "docs/P2_RESOURCES_HOUSEHOLDS.md"
+    ref: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
+    note: "Owner-approved accounting, housing priority, acceptance and future Android landscape."
+  - path: "game/README.md"
+    ref: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
+    note: "P2 implementation, 1,833 checks, native render, replay and signed APKs verified; phone gate pending."
