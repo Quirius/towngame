@@ -10,7 +10,7 @@ the repository; per-system design status lives only in the
 - Design progress: Systems 01–22 are mostly settled at design-principle level. Exact
   feature details and balancing remain open; Godot 4.8 with typed GDScript is approved. System 23
   is explicitly deferred until near completion. Next step:
-  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 and P1 acceptance passed; owner confirmed physical Android v0.1.2 controls, committed save/reopen and matching replay. [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md) approved and implemented; local tests and exports passed; owner reported controls working but requested inertial scroll. Owner confirmed P2 replay MATCH but v0.2.2 still stopped scrolling immediately; v0.2.3 measures timed finger displacement and passes both native viewport reproductions. Awaiting physical scroll feel and committed save/update confirmation. No P3 until acceptance and packet review.
+  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 and P1 acceptance passed; owner confirmed physical Android v0.1.2 controls, committed save/reopen and matching replay. [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md) approved, implemented and accepted; all local checks and exports passed. Owner confirmed v0.2.3 physical swipe momentum, replay MATCH and sealed month/claim retained after signed update; scroll speed tuning deferred to later UI polish. Next is P3 workforce and production review, not implementation; Android landscape is the next-packet target.
 
 - Documentation set: root `AGENTS.md` (shared agent instructions; `CLAUDE.md` imports
   it), `README.md`, `docs/README.md` (documentation map), `docs/agent-project-rules.md`

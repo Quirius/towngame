@@ -70,6 +70,14 @@ cloud sync and save migration remain outside the verified contract.
   regressions at phone layouts, actual Windows render/start/reopen and signed
   ARM64 export; separately record physical Android confirmation and limits.
 
+## Owner acceptance (2026-12-23)
+
+P2 v0.2.3 was accepted on the physical POCO: controls, inertial touch scrolling,
+replay MATCH (ef4ea62c), and retention of the sealed month and saved claim across
+the signed update. All 1,897 automated checks passed. Scroll speed tuning is
+deferred to later UI polish; no additional P2 work is required. See the
+[verification record](../game/README.md#p2-measured-finger-momentum-correction-2026-12-23).
+
 ## Future Android presentation
 
 Owner requested landscape Android on 2026-12-23. P2's portrait builds remain the

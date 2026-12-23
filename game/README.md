@@ -1,7 +1,7 @@
 # TownGame development fixtures: P1 and P2
 
-P1 is the accepted monthly transaction and save/recovery foundation. P2 adds
-resources and households using provisional fixture quantities, not a fully balanced
+P1 is the accepted monthly transaction and save/recovery foundation. P2 is the accepted
+resources and households fixture using provisional quantities, not a fully balanced
 economy. P1 remains runnable for regression. [Approved P1 scope](../docs/P1_MONTHLY_TRANSACTION.md);
 [approved P2 scope](../docs/P2_RESOURCES_HOUSEHOLDS.md).
 
@@ -127,7 +127,7 @@ plan changes disappear on quit; the latest validated generation is loaded.
   version codes for in-packet signed update acceptance:
   - v0.2.0-p2 (code 4): SHA256 5784DC06B5C1E8A5CCFC8F3C9896734938591F6FA9ED3ABB9BEFF25ECCC3CB59.
   - v0.2.1-p2 (code 5): SHA256 FF6558146ADB95CB584B064481BA8EBAEC67C4C3497F9C5DFA926D45A2A3E0B2.
-- Physical phone gate pending: install v0.2.0 over P1 without uninstalling; new
+- Original physical phone gate: install v0.2.0 over P1 without uninstalling; new
   P2 run (old P1 data isolated), scroll, manage claims, override, replay MATCH,
   Seal and cold reopen, then install v0.2.1 and verify persistence. Actual
   Android device/emulator not available for unattended testing; tests above are
@@ -176,8 +176,11 @@ not during coasting. Save format and simulation are unchanged.
   generation hashes unchanged. Rendered debug text at portrait phone sizes.
 - v0.2.3-p2 (code 7) signed ARM64 same signer and package, v2/v3 verified:
   SHA256 26D66023E1C5C52B644C40B68F571D2654800843C654917CE1E02592B3DC7290.
-  Install over v0.2.2. Physical momentum and saved month/claim retest remain;
-  if momentum fails, capture the scroll diagnostic after returning to Overview.
+  Installed over v0.2.2. On 2026-12-23 the owner confirmed physical swipe
+  momentum works, replay MATCH (ef4ea62c), and the sealed month and saved claim
+  survived the signed update. Earlier controls were accepted as working.
+  P2 physical acceptance passed; scroll-speed tuning deferred to UI polish.
+  No P3 implementation before owner packet review; Android landscape next.
 
 ## Export
 
