@@ -49,6 +49,10 @@ func is_valid() -> bool:
 	return _status == Status.VALID
 
 
+func is_unsupported() -> bool:
+	return _status == Status.UNSUPPORTED
+
+
 func get_errors() -> Array[String]:
 	return _errors.duplicate()
 

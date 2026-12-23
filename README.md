@@ -4,7 +4,7 @@ A town game.
 
 ## Status
 
-P1 monthly transaction fixture is implemented in [game/](game/README.md) (Godot 4.8 typed GDScript). Windows and Android development builds were verified; physical Android save/update confirmation remains pending. No P2 or real economic rules implemented.
+P1 monthly transaction fixture accepted. P2 resource and household fixture is implemented in [game/](game/README.md) (Godot 4.8 typed GDScript). Windows and signed Android exports verified; physical Android P2 save/update acceptance pending. See [P2 scope](docs/P2_RESOURCES_HOUSEHOLDS.md).
 
 The authoritative design context is
 [docs/TOWNGAME_DESIGN.md](docs/TOWNGAME_DESIGN.md). Do not read it whole —

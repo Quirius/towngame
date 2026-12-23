@@ -97,4 +97,8 @@ tie-breaking should be specified when a packet needs them and tuned in play.
 
 ## Next review
 
-M0 engine validation and selection are complete. The [P1 monthly transaction and saved state plan](P1_MONTHLY_TRANSACTION.md) is approved for implementation. The P1 fixture has been implemented and desktop/export checks passed; physical Android save/reopen and signed-update validation remain pending. The five packets remain in dependency order; no real economic game features have been implemented. Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.
+M0 engine validation and selection and [P1 monthly transaction and saved state](P1_MONTHLY_TRANSACTION.md) are complete. Owner approved [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md); implementation and desktop/export checks passed, physical Android gate remains pending. Quantities remain provisional fixtures, not a balanced economy. P3 is not authorized before P2 acceptance and packet review.
+
+**Android presentation:** owner requested landscape for future releases on 2026-12-23; P2 keeps the verified portrait fixture, and the next packet must validate landscape layout and touch input. Keep Android text/UI only; future Windows 3D remains separate.
+
+Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.

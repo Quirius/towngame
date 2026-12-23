@@ -9,12 +9,12 @@ extends RefCounted
 ## FAILED  fail closed: storage error, unsupported version, conflicting
 ##         generations/runs, or no valid generation among existing files.
 
-const EnvelopeScript := preload("res://persistence/generation_envelope.gd")
-
 enum Status { EMPTY, LOADED, FAILED }
 
 var status: int = Status.FAILED
-var envelope: EnvelopeScript = null
+## Decoded envelope of the store's codec (GenerationEnvelope for P1,
+## P2GenerationEnvelope for P2); null unless LOADED.
+var envelope: Variant = null
 var path: String = ""
 var errors: Array[String] = []
 var diagnostics: Array[String] = []

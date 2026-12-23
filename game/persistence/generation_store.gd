@@ -24,8 +24,13 @@ extends RefCounted
 ## Guarantees cover process crashes/kills between any two steps. Power-loss
 ## durability is NOT guaranteed: FileAccess.flush() is not a durable sync and
 ## directory entries are not synced (see StorageIO). Single writer assumed.
+##
+## The file text belongs to a GenerationCodec (default: the P1 codec). Each run
+## kind has its own codec and directory; a codec reports files of any other
+## envelope version or run kind as unsupported, so recovery fails closed.
 
 const EnvelopeScript := preload("res://persistence/generation_envelope.gd")
+const CodecScript := preload("res://persistence/generation_codec.gd")
 const StorageIOScript := preload("res://persistence/storage_io.gd")
 const WriteResultScript := preload("res://persistence/write_result.gd")
 const RecoveryResultScript := preload("res://persistence/recovery_result.gd")
@@ -37,21 +42,28 @@ enum Lookup { ABSENT, MATCH, CONFLICT, ERROR }
 
 var _directory: String
 var _io: StorageIOScript
+var _codec: CodecScript
 var _temp_counter: int = 0
 var _final_pattern := RegEx.new()
 var _temp_pattern := RegEx.new()
 
 
-## directory is injectable for tests; io defaults to the real file system.
-func _init(directory: String = DEFAULT_DIRECTORY, io: StorageIOScript = null) -> void:
+## directory is injectable for tests; io defaults to the real file system and
+## codec to the P1 envelope.
+func _init(directory: String = DEFAULT_DIRECTORY, io: StorageIOScript = null, codec: CodecScript = null) -> void:
 	_directory = directory.trim_suffix("/")
 	_io = io if io != null else StorageIOScript.new()
+	_codec = codec if codec != null else CodecScript.new()
 	_final_pattern.compile("^gen_(\\d{20})(\\.r[1-9]\\d{0,5})?\\.tgsave$")
 	_temp_pattern.compile("^gen_(\\d{20})\\.[0-9a-z_]+\\.tmp$")
 
 
 func get_directory() -> String:
 	return _directory
+
+
+func get_run_kind() -> String:
+	return _codec.get_run_kind()
 
 
 static func final_name(generation: int) -> String:
@@ -92,11 +104,11 @@ func recover() -> RecoveryResultScript:
 		if read["error"] != OK:
 			result.errors.append("storage: cannot read %s (%s)" % [name, error_string(read["error"])])
 			return result
-		var envelope := EnvelopeScript.decode(read["text"])
-		if envelope.get_status() == EnvelopeScript.Status.UNSUPPORTED:
+		var envelope: Variant = _codec.decode(read["text"])
+		if envelope.is_unsupported():
 			result.errors.append("%s: %s" % [name, envelope.get_errors()[0]])
 			unsupported = true
-		elif envelope.get_status() == EnvelopeScript.Status.CORRUPT:
+		elif not envelope.is_valid():
 			result.diagnostics.append("ignored corrupt generation file %s: %s" % [name, envelope.get_errors()[0]])
 		elif envelope.get_state().generation != generation:
 			result.diagnostics.append("ignored generation file %s: content generation does not match name" % name)
@@ -109,11 +121,12 @@ func recover() -> RecoveryResultScript:
 		result.errors.append("no valid generation among %d generation files; refusing to start a new run" % scan["finals"].size())
 		return result
 
-	var run_id: String = (valid[0][2] as EnvelopeScript).get_state().run_id
+	var first: Variant = valid[0][2]
+	var run_id: String = first.get_state().run_id
 	var digests := {}
 	var best: Array = valid[0]
 	for entry in valid:
-		var envelope: EnvelopeScript = entry[2]
+		var envelope: Variant = entry[2]
 		if envelope.get_state().run_id != run_id:
 			result.errors.append("generation files from different runs exist; refusing to choose")
 			return result
@@ -157,11 +170,11 @@ func lookup(generation: int, digest: String, errors: Array[String]) -> Dictionar
 		if read["error"] != OK:
 			errors.append("storage: cannot read %s (%s)" % [entry[1], error_string(read["error"])])
 			return {"status": Lookup.ERROR, "path": ""}
-		var envelope := EnvelopeScript.decode(read["text"])
+		var envelope: Variant = _codec.decode(read["text"])
 		if envelope.is_valid() and envelope.get_digest() == digest:
 			if match_path.is_empty():
 				match_path = _path(entry[1])
-		elif envelope.is_valid() or envelope.get_status() == EnvelopeScript.Status.UNSUPPORTED:
+		elif envelope.is_valid() or envelope.is_unsupported():
 			conflict = true
 	if conflict:
 		errors.append("a different generation %d is already saved" % generation)
@@ -173,13 +186,13 @@ func lookup(generation: int, digest: String, errors: Array[String]) -> Dictionar
 
 ## Saves state (with the outcome that produced it; empty for generation 0) as
 ## a new final generation following the write protocol above.
-func write_generation(state: MonthStateScript, outcome: Dictionary) -> WriteResultScript:
+func write_generation(state: Variant, outcome: Dictionary) -> WriteResultScript:
 	var result := WriteResultScript.new()
-	var text := EnvelopeScript.encode(state, outcome, result.errors)
+	var text := _codec.encode(state, outcome, result.errors)
 	if text.is_empty():
 		return result
-	result.digest = EnvelopeScript.decode(text).get_digest()
-	var generation := state.generation
+	result.digest = _codec.decode(text).get_digest()
+	var generation: int = state.generation
 
 	var err := _io.ensure_dir(_directory)
 	if err != OK:

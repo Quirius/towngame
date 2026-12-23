@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame production project (P1: monthly transaction and saved state)."
+config/description="TownGame production project (P2: resources and households on the P1 monthly transaction; provisional test fixture, not the final economy). The P1 scene ui/main.tscn is retained for regression."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/main.tscn"
+run/main_scene="res://ui/p2_main.tscn"
 
 [display]
 

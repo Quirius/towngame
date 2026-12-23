@@ -1,9 +1,54 @@
-# TownGame P1 development fixture
+# TownGame development fixtures: P1 and P2
 
-P1 is the approved monthly transaction and save/recovery foundation. This is not
-a playable economy: Sample A/B/C, the wide counter and roll total are synthetic
-test data, not game mechanics. No P2 implementation is authorized yet.
-[Approved P1 scope](../docs/P1_MONTHLY_TRANSACTION.md).
+P1 is the accepted monthly transaction and save/recovery foundation. P2 adds
+resources and households using provisional fixture quantities, not a fully balanced
+economy. P1 remains runnable for regression. [Approved P1 scope](../docs/P1_MONTHLY_TRANSACTION.md);
+[approved P2 scope](../docs/P2_RESOURCES_HOUSEHOLDS.md).
+
+## P2 Stage B (UI)
+
+The main scene is `ui/p2_main.tscn` (`ui/p2_main_ui.gd`): fixed Overview and
+Manage resources navigation, Seal on Overview only, forecast (exact, nothing
+debited) shown apart from the last sealed outcome, two sample claims with an
+explicit per-month reserve override and Restore default protection. All numbers
+are a provisional test fixture. P1 UI (`ui/main.tscn`, `tests/test_ui_flow.gd`)
+is unchanged and still runs the P1 run. Replay status (debug builds) reads
+`P2 replay self-check: MATCH (ef4ea62c)`; `godot --path . -- --towngame-replay-diagnostic`
+prints the P2 digest from the in-memory replay (no controller, no save access).
+
+```sh
+godot --headless --path . --script res://tests/test_p2_ui_flow.gd
+```
+
+`test_p2_ui_flow.gd` pushes real ScreenTouch/ScreenDrag events into a SubViewport,
+paired with the emulated mouse events Android derives from touch (viewport
+`push_input` does not run the engine's touch-to-mouse emulation), plus real
+desktop mouse and wheel events, on `user://p2_ui_tests` only. It is not hardware
+Android verification.
+
+## P2 Stage A (core)
+
+Resources/households simulation on the shared P1 transaction framework:
+`RunTransaction` (app/run_transaction.gd) is the one commit state machine,
+dispatched by run kind (`P1RunKind`, `P2RunKind`); `GenerationStore` takes a
+codec (P1 default, `P2GenerationCodec`). `MonthController` is the unchanged P1
+API; `P2MonthController` is the P2 entry point. Rules and allocation order are
+documented in domain/p2_rules.gd; fixture inputs are provisional, not balance.
+P2 saves use envelope_version "2" / run_kind "p2_resources" in
+user://towngame/p2_active_run; a P2 controller refuses the P1 directory before
+any access, P1 files in a P2 directory (and the reverse) fail closed, no
+migration. The P1 UI still runs the P1 run only.
+
+```sh
+godot --headless --path . --script res://tests/test_p2_rules.gd
+godot --headless --path . --script res://tests/test_p2_persistence.gd
+python -I tests/reference/p2_replay_reference.py
+```
+
+P2 tests use user://p2_tests. The 100-month golden digest is pinned after
+independent Godot and Python agreement:
+
+`ef4ea62c4020e96169c9d3dd4bb633672ff05202b1b00e1a1e7e4dc0eacabe5b`.
 
 ## Run and verify
 
@@ -22,12 +67,12 @@ godot --path . -- --towngame-replay-diagnostic
 
 The test suites use dedicated user://p1_persistence_tests and user://p1_ui_tests
 directories for disposable state. Ensure those paths hold no unrelated files.
-Normal saves are app-private user://towngame/active_run. One active run, one
+P1 saves are app-private user://towngame/active_run; P2 uses user://towngame/p2_active_run. One active run, one
 writer, no manual save/no rewind; never overwrite existing final generations.
 Process-crash recovery tested; power-loss durability is not guaranteed. Unsealed
 plan changes disappear on quit; the latest validated generation is loaded.
 
-## Verification (2026-12-22)
+## P1 verification (2026-12-22 and 2026-12-23)
 
 - Windows Godot 4.8 import and 899 checks after the touch fix: 131 RNG/state, 224 plan/resolver,
   296 persistence, 248 UI. Independent Python PCG32 replay matches the 100-month
@@ -55,10 +100,39 @@ plan changes disappear on quit; the latest validated generation is loaded.
   v0.1.2 update over v0.1.0 and reported the controls working after the touch
   fix (2026-12-22 22:34 UTC). After sealing and closing, the owner confirmed
   everything was saved (2026-12-23 00:27 UTC), then confirmed the Overview
-  replay diagnostic MATCH (178d7ed9) at 00:50 UTC. This closes the physical
-  phone gate; separate review of P2 is required before implementation.
+  replay diagnostic MATCH (178d7ed9) at 00:50 UTC. This closed the physical
+  phone gate before P2 approval and implementation.
 - Not claimed: power-loss durability, concurrency, migration/backups or complete
   physical accessibility/performance.
+
+## P2 verification (2026-12-23)
+
+- Seven headless suites: 899 P1 regressions, 324 P2 rule checks, 267 P2
+  persistence checks, 343 P2 UI checks. Total 1,833 checks, all green in staging
+  and the final repository checkout.
+  Independent example: 8 Wood, heating 6, claim 5, default 6/2 vs override 3/5;
+  both closing stocks zero, different quantified shortages. Independent Python
+  replay, Godot 100-month replay and exported Windows diagnostic match.
+- UI tests initially exposed 44 failures from choice-button argument binding and
+  a stale retry event after successful save. Corrected binding and recovery
+  phase guards, and step-label wrapping. All 343 pass with actual viewport
+  ScreenTouch/ScreenDrag plus paired emulated mouse events and desktop input.
+  No physical Android event pipeline claim.
+- Actual RX 590 native rendered Overview and Manage at 960x720, 420x820, and
+  1080x2100 (2.5 scale). Exported Windows starts and reopens its initial P2
+  generation; existing P1 generation SHA256 unchanged. Debug replay does not
+  open a save.
+- Signed Android ARM64 same package and signer as P1, v2/v3 signature verified,
+  no requested permissions, no test or desktop-only resources. Same code, two
+  version codes for in-packet signed update acceptance:
+  - v0.2.0-p2 (code 4): SHA256 5784DC06B5C1E8A5CCFC8F3C9896734938591F6FA9ED3ABB9BEFF25ECCC3CB59.
+  - v0.2.1-p2 (code 5): SHA256 FF6558146ADB95CB584B064481BA8EBAEC67C4C3497F9C5DFA926D45A2A3E0B2.
+- Physical phone gate pending: install v0.2.0 over P1 without uninstalling; new
+  P2 run (old P1 data isolated), scroll, manage claims, override, replay MATCH,
+  Seal and cold reopen, then install v0.2.1 and verify persistence. Actual
+  Android device/emulator not available for unattended testing; tests above are
+  engine-level input regressions. Future Android landscape requested, separate
+  next-packet verification. No P3 before acceptance and review.
 
 ## Export
 
@@ -66,4 +140,4 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.1.2-p1 (code 3).
+presets. The current Android preset is v0.2.1-p2 (code 5).
