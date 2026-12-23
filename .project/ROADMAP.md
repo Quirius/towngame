@@ -168,10 +168,10 @@ plans:
     priority: "medium"
     due_date: null
     completed_at: null
-    details: "P2 fixture published; owner confirms controls working but requested natural inertial scroll. v0.2.2 corrects reproduced failure; 1,869 checks pass, native Windows replay/startup and unchanged P1/P2 saves, same-signer signed APK verified. Physical retest pending."
+    details: "P2 fixture published; owner confirms controls and replay MATCH but v0.2.2 physical momentum failed. v0.2.3 measures timed finger positions; 1,897 checks pass, native Windows replay/startup and unchanged P1/P2 saves, same-signer signed APK verified and delivered. Physical retest pending."
     acceptance_criteria:
       - "Resource stock ledger, shortages, explicit reserve override, housing debits and shared transaction/save tests pass."
-      - "Owner confirms Android touch momentum, replay, Seal/reopen and signed update preserves P2 state."
+      - "Owner confirms Android touch momentum, Seal/reopen and signed update preserves P2 state; replay MATCH already confirmed."
       - "No P3 implementation before owner packet review; future Android presentation targets landscape."
     blocked_by: []
     evidence:
@@ -184,6 +184,9 @@ plans:
       - path: "game/README.md"
         ref: "8d8a035cf5db3b56475c3dd37992d644f0f36287"
         note: "Inertial scroll correction verified locally; v0.2.2 delivered."
+      - path: "game/README.md"
+        ref: "1c06270e5843ab0a08f0abea61443ecee1c36d4f"
+        note: "Measured finger correction verified locally; v0.2.3 delivered; owner replay MATCH confirmed."
 milestones: []
 ---
 
