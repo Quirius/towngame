@@ -168,10 +168,10 @@ plans:
     priority: "medium"
     due_date: null
     completed_at: null
-    details: "Owner approved P2 accounting and normal-priority housing; shared resource fixture implemented and published. 1,833 checks pass, native Windows replay and save initialization/reopen verified, signed Android v0.2.0/v0.2.1 available. Physical Android acceptance pending."
+    details: "P2 fixture published; owner confirms controls working but requested natural inertial scroll. v0.2.2 corrects reproduced failure; 1,869 checks pass, native Windows replay/startup and unchanged P1/P2 saves, same-signer signed APK verified. Physical retest pending."
     acceptance_criteria:
       - "Resource stock ledger, shortages, explicit reserve override, housing debits and shared transaction/save tests pass."
-      - "Owner confirms Android touch, replay, Seal/reopen and signed update preserves P2 state."
+      - "Owner confirms Android touch momentum, replay, Seal/reopen and signed update preserves P2 state."
       - "No P3 implementation before owner packet review; future Android presentation targets landscape."
     blocked_by: []
     evidence:
@@ -181,6 +181,9 @@ plans:
       - path: "game/README.md"
         ref: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
         note: "Core, UI, Windows and signed Android export verification."
+      - path: "game/README.md"
+        ref: "8d8a035cf5db3b56475c3dd37992d644f0f36287"
+        note: "Inertial scroll correction verified locally; v0.2.2 delivered."
 milestones: []
 ---
 

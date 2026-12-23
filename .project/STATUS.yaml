@@ -10,12 +10,12 @@ progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Confirm P2 phone replay, committed save and signed in-place update; then review P3 workforce and production, targeting Android landscape."
-updated_at: "2026-12-23T16:10:35Z"
+next_action: "Retest v0.2.2 touch momentum, confirm P2 saved state and replay after signed update; then review P3, targeting Android landscape."
+updated_at: "2026-12-23T16:21:16Z"
 source:
   branch: "main"
-  commit: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
-  verified_at: "2026-12-23T16:10:35Z"
+  commit: "8d8a035cf5db3b56475c3dd37992d644f0f36287"
+  verified_at: "2026-12-23T16:21:16Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -24,10 +24,10 @@ summary:
     - "P1 899/899 checks, Windows replay/startup and signed ARM64 v0.1.2 update verified; owner confirmed physical phone controls, cold reopen and replay MATCH 178d7ed9."
     - "P2 scope approved: net stockpile/top-ups, default household protection, deliberate override, normal-priority housing and fresh isolated fixture."
   in_progress:
-    - "P2 implementation and 1,833/1,833 regression checks verified; native Windows replay/startup and signed ARM64 v0.2.0/v0.2.1 exported and delivered. Physical phone acceptance remains."
+    - "P2 implementation verified; owner reported controls working but requested natural inertial scroll. v0.2.2 fixes reproduced issue, 1,869/1,869 checks pass, native Windows replay/startup and signed ARM64 update verified and delivered. Physical retest remains."
   blockers: []
   open_questions:
-    - "P2 physical Android replay, committed save/reopen and signed update confirmation remains; next packet Android landscape requested."
+    - "P2 physical Android v0.2.2 scroll momentum, replay and committed save/update confirmation remains; next packet Android landscape requested."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -61,3 +61,6 @@ evidence:
   - path: "game/README.md"
     ref: "d5c28079c9abca76cf1a2979e63ef3fbb146f75d"
     note: "P2 implementation, 1,833 checks, native render, replay and signed APKs verified; phone gate pending."
+  - path: "game/README.md"
+    ref: "8d8a035cf5db3b56475c3dd37992d644f0f36287"
+    note: "Inertial scrolling reproduced and fixed; 1,869 checks passed, signed v0.2.2 delivered; owner retest pending."
