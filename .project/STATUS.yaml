@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M2 - P6 physical Android acceptance"
+phase: "M2 - P7 scope review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Await owner P6 phone acceptance of seasonal forecasts, Hard winter, cold reopen, signed update and replay; review P7 only afterward."
-updated_at: "2026-12-24T20:43:19Z"
+next_action: "P6 is accepted. Review and approve P7 political stability and overthrow scope before implementation."
+updated_at: "2026-12-24T21:33:05Z"
 source:
   branch: "main"
-  commit: "d9f8fa90e081ae86688f7c5e0057c19393a3920c"
-  verified_at: "2026-12-24T20:43:19Z"
+  commit: "4c9ec80ebf9348d58bea7a7d2d59769a3ad7de04"
+  verified_at: "2026-12-24T21:33:05Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -31,11 +31,12 @@ summary:
     - "P5 owner approved and implemented: fresh Normal sandbox, fixed Heating and Construction challenges, separate saves, confirmed restart, terminal outcomes and non-blocking monthly report. 21,653 automated checks in staging and checkout, 300 independent native GPU render checks, Windows startup/replay and same-signer signed landscape ARM64 APKs v0.5.0/v0.5.1 verified."
     - "Owner accepted physical P5 on 2026-12-24, confirming both challenges complete and Debug MATCH after updating. M1 complete."
     - "Owner approved P6: March 1250 start, temperate European named seasons, known monthly severity, broad outlook, seasonal food yields and heating, separate Hard winter challenge. 32,753 automated checks in staging and checkout, 390 native GPU checks, P4/P6 replay MATCH, Windows startup and same-signer signed ARM64 v0.6.0/v0.6.1 verified and APKs delivered."
+    - "Owner completed Hard winter and confirmed the seasonal diagnostic; v0.6.2 archive and monthly report UI patch passed 33,406 automated checks in staging and checkout, 642 native GPU checks, Windows and signed ARM64 export; owner accepted the targeted phone retest on 2026-12-24. P6 complete."
   in_progress:
-    - "Await P6 physical Android acceptance; separate P7 scope review afterward."
+    - "P7 scope review awaits owner direction and approval."
   blockers: []
   open_questions:
-    - "M1 accepted; P6 implemented and locally verified; physical phone acceptance pending. P7 and later M2 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and P6 accepted. P7 and later M2 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -105,3 +106,9 @@ evidence:
   - path: "docs/P6_SEASONAL_SURVIVAL.md"
     ref: "d9f8fa90e081ae86688f7c5e0057c19393a3920c"
     note: "Owner-approved P6 design, exact challenge routes, deterministic replay, local verification and signed APK evidence; phone gate pending."
+  - path: "docs/P6_SEASONAL_SURVIVAL.md"
+    ref: "9bdf789344bd0124f15773fca28ceff4e16e1fdb"
+    note: "v0.6.2 archive and modal report implementation, regression and signed Android evidence."
+  - path: "docs/P6_SEASONAL_SURVIVAL.md"
+    ref: "4c9ec80ebf9348d58bea7a7d2d59769a3ad7de04"
+    note: "Owner accepted P6 after completing Hard winter, seeing replay and retesting the UI update."

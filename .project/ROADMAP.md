@@ -258,12 +258,12 @@ plans:
         note: "Owner accepted both challenges and replay MATCH after signed update; M1 complete."
   - id: "towngame-plan-013"
     title: "Build and verify P6 seasonal survival"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "Approved P6 calendar, March 1250 Normal, monthly mild/normal/severe weather, broad climate outlook, food production and heating modifiers, independent Hard winter challenge. 32,753 automated checks in staging and actual checkout, 390 native GPU checks, P4 and P6 replay MATCH bba281d0/8c603b11, Windows startup, same-signer ARM64 landscape APKs v0.6.0/v0.6.1 verified and delivered. Physical Android acceptance pending."
+    completed_at: "2026-12-24T21:32:09Z"
+    details: "Approved P6 calendar, March 1250 Normal, monthly mild/normal/severe weather, broad climate outlook, food production and heating modifiers, independent Hard winter challenge. 32,753 automated checks in staging and actual checkout, 390 native GPU checks, P4 and P6 replay MATCH bba281d0/8c603b11, Windows startup, same-signer ARM64 landscape APKs v0.6.0/v0.6.1 verified and delivered. Owner completed Hard winter and saw seasonal replay; v0.6.2 archive/report UI patch passed 33,406 checks in both staging and checkout, 642 GPU checks and signed Android export. Owner accepted targeted phone retest."
     acceptance_criteria:
       - "Calendar transitions, exact deterministic climate and forecast, food and heating accounting, atomic save/reopen, prior regressions, and Hard winter success/failure paths pass."
       - "Owner confirms physical landscape controls, named dates, seasonal forecast and challenge, saved-state update and Debug P6 MATCH."
@@ -272,10 +272,16 @@ plans:
     evidence:
       - path: "docs/P6_SEASONAL_SURVIVAL.md"
         ref: "d9f8fa90e081ae86688f7c5e0057c19393a3920c"
-        note: "Approved design, verification and signed exports; physical acceptance pending."
+        note: "Approved design, verification and signed exports; original physical gate."
+      - path: "docs/P6_SEASONAL_SURVIVAL.md"
+        ref: "9bdf789344bd0124f15773fca28ceff4e16e1fdb"
+        note: "Verified v0.6.2 UI patch and signed exports."
+      - path: "docs/P6_SEASONAL_SURVIVAL.md"
+        ref: "4c9ec80ebf9348d58bea7a7d2d59769a3ad7de04"
+        note: "Owner confirmed the targeted v0.6.2 physical retest; P6 complete."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented and locally verified with signed APKs delivered; physical P6 acceptance pending. P7 requires separate scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented, verified and physically accepted, including the archive and report UI patch. P7 requires separate scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
