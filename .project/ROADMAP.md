@@ -238,12 +238,12 @@ plans:
         note: "Owner confirmed everything was as it should be after the P4 phone test procedure."
   - id: "towngame-plan-012"
     title: "Build and verify P5 playable loop and feedback"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "Approved P5 implemented: endless Normal, fixed Heating shortage and Construction challenges, isolated saves, confirmed restart, terminal challenge outcomes, actionable warnings and non-blocking monthly result report. 21,653 automated checks and 300 independent native GPU checks passed; P4 reference replay MATCH bba281d0, Windows startup and same-signer signed ARM64 v0.5.0/v0.5.1 verified. Physical Android acceptance pending."
+    completed_at: "2026-12-24T18:15:36Z"
+    details: "Approved P5 implemented: endless Normal, fixed Heating shortage and Construction challenges, isolated saves, confirmed restart, terminal challenge outcomes, actionable warnings and non-blocking monthly result report. 21,653 automated checks and 300 independent native GPU checks passed; P4 reference replay MATCH bba281d0, Windows startup and same-signer signed ARM64 v0.5.0/v0.5.1 verified. Owner confirmed physical Android acceptance, completion of both challenges and Debug MATCH after update."
     acceptance_criteria:
       - "Both challenges can complete through player UI, exact forecasts match committed outcomes, restart and cold reopen preserve independent slots, prior saves unchanged."
       - "Owner confirms physical landscape challenge paths, reports, save/reopen, signed update and Debug MATCH."
@@ -252,10 +252,13 @@ plans:
     evidence:
       - path: "docs/P5_PLAYABLE_LOOP.md"
         ref: "c0ec91bae2ee1afff465e0ecc53e32863f010702"
-        note: "Approved scope, deterministic paths, validation and APK evidence; phone gate pending."
+        note: "Approved scope, deterministic paths, validation and APK evidence; initial phone gate."
+      - path: "docs/P5_PLAYABLE_LOOP.md"
+        ref: "de2cd55941cd07e1579666fca2713d86773626f3"
+        note: "Owner accepted both challenges and replay MATCH after signed update; M1 complete."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 acceptance pending. M2 requires separate scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete; M2 requires separate scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.

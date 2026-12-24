@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M1 - P5 physical Android acceptance"
+phase: "M2 - scope review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Await owner physical Android P5 acceptance; close M1 and review M2 scope only after acceptance."
-updated_at: "2026-12-24T17:08:17Z"
+next_action: "Review and approve the first M2 survival packet before implementation."
+updated_at: "2026-12-24T18:16:49Z"
 source:
   branch: "main"
-  commit: "c0ec91bae2ee1afff465e0ecc53e32863f010702"
-  verified_at: "2026-12-24T17:08:17Z"
+  commit: "de2cd55941cd07e1579666fca2713d86773626f3"
+  verified_at: "2026-12-24T18:16:49Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -29,11 +29,12 @@ summary:
     - "P4 approved and implemented: one AP per commissioned project, upfront/progressive costs, persistent workers and material priority, pause/cancel, Farm and Quarry, intuitive landscape Projects UI. 15,244 checks pass, replay MATCH bba281d0, Windows native startup/reopen, signed ARM64 APKs verified and delivered."
     - "Owner accepted physical P4 overall on 2026-12-24, reporting everything was as it should be after receiving the test procedure."
     - "P5 owner approved and implemented: fresh Normal sandbox, fixed Heating and Construction challenges, separate saves, confirmed restart, terminal outcomes and non-blocking monthly report. 21,653 automated checks in staging and checkout, 300 independent native GPU render checks, Windows startup/replay and same-signer signed landscape ARM64 APKs v0.5.0/v0.5.1 verified."
+    - "Owner accepted physical P5 on 2026-12-24, confirming both challenges complete and Debug MATCH after updating. M1 complete."
   in_progress:
-    - "Await owner physical P5 acceptance of challenges, separate save/reopen, restart and signed in-place update."
+    - "M2 scope review; no implementation until packet approval."
   blockers: []
   open_questions:
-    - "P5 physical Android acceptance remains pending; M2 requires separate scope approval. Scroll-speed tuning deferred to later UI polish."
+    - "M1 accepted; M2 requires separate scope approval. Scroll-speed tuning deferred to later UI polish."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -96,4 +97,7 @@ evidence:
     note: "Owner confirmed overall physical P4 acceptance on 2026-12-24."
   - path: "docs/P5_PLAYABLE_LOOP.md"
     ref: "c0ec91bae2ee1afff465e0ecc53e32863f010702"
-    note: "Owner-approved P5 design, fixed scenarios, all test and native render results, signed APK hashes, phone acceptance pending."
+    note: "Owner-approved P5 design, fixed scenarios, all test and native render results, signed APK hashes, initial phone gate."
+  - path: "docs/P5_PLAYABLE_LOOP.md"
+    ref: "de2cd55941cd07e1579666fca2713d86773626f3"
+    note: "Owner confirmed physical acceptance, both challenges complete and replay MATCH after update."
