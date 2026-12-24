@@ -229,6 +229,17 @@ decisions:
         ref: "4d15c91c0d51ea79f59ea5296efaab57b52a9036"
         note: "Owner-approved P3 design and revised UI scope."
 
+  - id: "towngame-decision-022"
+    title: "P4 project commissioning and construction"
+    context: "Owner reviewed the Projects/AP packet after P3 acceptance and approved implementation on 2026-12-24."
+    state: "resolved"
+    resolution: "One AP per commissioned project, no carryover; require sufficient opening stock and full upfront allocation at Seal; work starts in commissioning month if funded. Persistent High/Normal/Low material priority, oldest first within priority, household protection/override and Normal housing retained. Workers persist, pausing preserves progress, committed cancellation has no refund; capacity applies next month. Farm and Quarry example projects, dedicated landscape Projects tab and AP indicator; provisional costs, no P5."
+    decided_at: "2026-12-24T13:38:19Z"
+    evidence:
+      - path: "docs/P4_PROJECTS_AP.md"
+        ref: "94cb95748d0620050d0ec1d454c258969e97c046"
+        note: "Owner-approved P4 construction and AP decisions."
+
 ---
 
 # TownGame decisions
