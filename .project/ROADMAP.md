@@ -192,12 +192,12 @@ plans:
         note: "Owner accepted physical Android build and saved-state update on 2026-12-23."
   - id: "towngame-plan-010"
     title: "Build and verify P3 workforce and production"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "Approved P3 implemented with intuitive landscape game UI and Debug menu. All 4,403 automated checks pass; replay MATCH d5c118ee and signed v0.3.0/v0.3.1 Android builds plus Windows startup/reopen verified. Owner physical POCO gate pending."
+    completed_at: "2026-12-24T12:40:50Z"
+    details: "Approved P3 implemented with intuitive landscape game UI and Debug menu. All 4,403 automated checks pass; replay MATCH d5c118ee and signed v0.3.0/v0.3.1 Android builds plus Windows startup/reopen verified. Owner accepted physical P3 and improved UI on 2026-12-24; no new code changes."
     acceptance_criteria:
       - "Workforce, production, housing and migration accounting, exact forecast, persistence/replay and regressions pass."
       - "Owner confirms physical landscape controls, scroll, forecast, Seal and reopen, signed update retains P3 state, Debug MATCH, and intuitive provisional UI."
@@ -210,9 +210,12 @@ plans:
       - path: "game/README.md"
         ref: "4d15c91c0d51ea79f59ea5296efaab57b52a9036"
         note: "Verified core, UI/gesture tests, desktop and signed Android exports."
+      - path: "docs/P3_WORKFORCE_PRODUCTION.md"
+        ref: "36202027eacc7a3fd1ae8402359de48aec6fb317"
+        note: "Owner reported everything seemed in order and UI much better after phone test instructions."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production is implemented with the approved provisional landscape interface; physical POCO acceptance pending. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. Next: P4 projects and AP scope review; no implementation until approved. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
