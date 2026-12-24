@@ -4,7 +4,7 @@ extends RefCounted
 ## the rect; y points down.
 ##
 ## Kinds: food, wood, stone, coin, people, home, check, cross, warn, up, down,
-## flat, next.
+## flat, next; added for the P4 scene (unused by P3): build, pause, ap.
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -56,6 +56,16 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 		"next":
 			_line(ci, c, r, [Vector2(-0.85, 0), Vector2(0.85, 0)], color, width)
 			_line(ci, c, r, [Vector2(0.25, -0.55), Vector2(0.85, 0), Vector2(0.25, 0.55)], color, width)
+		"build":  # hammer
+			_line(ci, c, r, [Vector2(-0.75, 0.85), Vector2(0.25, -0.15)], color, width)
+			_line(ci, c, r, [Vector2(-0.15, -0.55), Vector2(0.35, -0.95), Vector2(0.95, -0.35), Vector2(0.55, 0.05),
+				Vector2(-0.15, -0.55)], color, width)
+		"pause":
+			_line(ci, c, r, [Vector2(-0.35, -0.7), Vector2(-0.35, 0.7)], color, width)
+			_line(ci, c, r, [Vector2(0.35, -0.7), Vector2(0.35, 0.7)], color, width)
+		"ap":  # action point token: diamond with a centre mark
+			_line(ci, c, r, [Vector2(0, -0.9), Vector2(0.9, 0), Vector2(0, 0.9), Vector2(-0.9, 0), Vector2(0, -0.9)], color, width)
+			_arc(ci, c, r, Vector2.ZERO, 0.22, 0.0, TAU, color, width)
 
 
 static func _line(ci: CanvasItem, c: Vector2, r: float, unit_points: Array, color: Color, width: float) -> void:

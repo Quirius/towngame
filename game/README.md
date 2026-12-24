@@ -1,9 +1,192 @@
-# TownGame development fixtures: P1, P2 and P3
+# TownGame development fixtures: P1, P2, P3 and P4
 
 P1 is the accepted monthly transaction and save/recovery foundation. P2 is the accepted
 resources and households fixture using provisional quantities, not a fully balanced
 economy. P1 remains runnable for regression. [Approved P1 scope](../docs/P1_MONTHLY_TRANSACTION.md);
 [approved P2 scope](../docs/P2_RESOURCES_HOUSEHOLDS.md).
+
+## P4 game UI (default scene)
+
+Owner-approved P4 UI packet (2026-12-24). `ui/p4_main.tscn` (`ui/p4_main_ui.gd`) is now
+the default scene. It reuses the accepted P3 layout and components unchanged: theme,
+icons, tap button, allocation slider, segment bar and momentum scroll container. The
+P3 scene `ui/p3_main.tscn` and its suites are kept and still mount it directly. In the
+P1-P3 tests only the two default-scene assertions changed (`test_p2_ui_flow.gd` and
+`test_p3_ui_flow.gd` now expect P4 and check that P3 is retained). Three icon kinds
+(`build`, `pause`, `ap`) were added to `ui/p3_icons.gd`; P3 does not use them. The core,
+its rules and the save format are unchanged. Saves stay in `user://towngame/p4_active_run`.
+
+- **Layout.** The fixed top bar shows Month, People, a compact action point chip
+  (Free / Reserved: this month's plan) and the four saved stock counts. A fixed rail
+  holds Overview / People / Projects / Economy / quiet Debug; it uses shorter (still at
+  least 44 logical px) buttons below 500 and 400 px of height. Seal is on Overview only.
+- **Overview.** Projected end-of-month values (exact forecast), the action point,
+  projects under way, project costs and events (start, finish, cancel; paused projects
+  are folded into one row), next month (migration, freed workers, new job places),
+  warnings and the last sealed month.
+- **People.** The shared adult pool (on jobs / on projects / free) and job sliders. Each
+  slider's limit is its own value plus the free adults. Edits beyond a limit are rejected
+  with the real constraint. Nothing is clamped or moved from another job or project.
+- **Projects.** Action point and finished buildings. The planned new project +
+  Seal; Cancel plan returns the action point and workers) is shown apart from the
+  committed projects. A Farm/Quarry catalogue shows the upfront bundle, cost per work
+  unit, work units, max workers, reward and why a kind is unavailable. Each project
+  card shows progress now and after Seal, the same workers control, High/Normal/Low,
+  the per-month "Ahead of households" override (asks first), Pause and Plan cancel
+  (asks first). A planned cancel can be withdrawn with Keep project or Undo until Seal.
+  It also shows expected payment and materials still needed, and the completion reward next month. Existing projects precede the catalogue when present.
+- **Economy.** Production, inflow, households, homes and projects per resource; upfront
+  and work costs apart; needs; overrides and the hardship they cause.
+- **Debug.** The P4 replay diagnostic (in memory, never opens a save), save status, the
+  raw month trace and scroll diagnostics. `--towngame-replay-diagnostic` runs the P4
+  replay on the default scene.
+
+```sh
+godot --headless --path . --import --quit
+godot --headless --path . --script res://tests/test_p4_ui_flow.gd
+godot --headless --path . --script res://tests/test_p4_ui_touch.gd
+godot --path . -- --towngame-replay-diagnostic
+# Renderer probe (needs a window/GPU; PNGs + JSON report in user://p4_probe/):
+godot --path . --script res://tests/p4_render_probe.gd -- --size=1280x590 --scale=1 --scenario=planned
+godot --path . --script res://tests/p4_render_probe.gd -- --size=2772x1280 --scale=2.166 --scenario=long
+godot --path . --script res://tests/p4_render_probe.gd -- --size=1600x900 --scale=1 --scenario=hardship
+godot --path . --script res://tests/p4_render_probe.gd -- --size=1280x590 --insets=48,20,60,24 --scenario=blocked
+```
+
+Probe scenarios: start, planned, blocked, hardship, sealed, complete, long (12 projects).
+UI tests use user://p4_ui_tests; the probe uses user://p4_probe_run. Pass means exit
+code 0, a final `N checks, 0 failures` line and no `SCRIPT ERROR` / `Parse Error`
+lines. Re-run all P1-P4 suites as regressions. The tests use real viewport
+ScreenTouch/ScreenDrag with paired emulated mouse events plus desktop mouse, wheel and
+keys. They are not physical Android, emulator or IME verification.
+
++
+imported, parsed, run or rendered yet.
+
+## P4 core: action point and construction projects
+
+Owner-approved P4 design (2026-12-24). The core was developed first without a scene; the P4
+UI above now builds on it unchanged. P4 runs on the shared
+`RunTransaction` with `P4RunKind` and on `GenerationStore` with `P4GenerationCodec`.
+`P4MonthController` (app/p4_month_controller.gd) is the entry point. The rules, timing
+and allocation order are documented in the domain/p4_rules.gd header. P4 saves use
+envelope_version "4" / run_kind "p4_projects" in user://towngame/p4_active_run. The
+controller refuses the P1, P2 and P3 directories before any storage access. Older files
+in a P4 directory, and P4 files in theirs, fail closed. Nothing is migrated.
+
+New files: domain/p4_wire.gd (P2Wire plus ordered lists), p4_rules.gd,
+p4_month_state.gd, p4_plan.gd, p4_forecast.gd, p4_resolver.gd, p4_resolution.gd;
+app/p4_run_kind.gd, p4_month_controller.gd, p4_replay_diagnostic.gd;
+persistence/p4_generation_envelope.gd, p4_generation_codec.gd; tests/test_p4_rules.gd,
++
+file was changed.
+
+Rules in short:
+
+- **Action point.** There is 1 action point (AP) per month, with no carryover; AP is
+  not saved and always refreshes. Commissioning one new project is the only AP use. The
+  plan holds at most one pending commission (`commission_*` choices), so the AP is
+  reserved while it is pending. Cancelling the proposal returns the AP. The AP is spent
+  only when the Seal funds the project.
+- **Free actions.** Staffing, pausing (0 workers), priority, override and cancelling
+  committed projects cost no AP. Organic housing is automatic.
+- **Commission eligibility.** The opening stock must hold the whole upfront bundle.
+  Projected production does not count. Ineligible requests are rejected without
+  changing the plan.
+- **Blocked commissions.** At Seal the upfront bundle must still be allocatable at the
+  commission's step. If it is not, the commission is "blocked": no project, no charge,
+  no AP spent and no project number used. The rest of the plan is still sealed, and the
+  forecast reports the shortfall with quantities.
+- **Work.** Work happens in whole units: `min(workers, remaining)` units are wanted,
+  limited by `floor(available / unit cost)` per resource. Only funded units are paid
+  for, and nothing is paid after completion. Work can start in the commissioning month,
+  after the upfront payment, and this month's production can pay for it.
+- **Allocation order.** Projects with this month's override come first, by priority.
+  Then household needs, high-priority projects, housing, normal projects and low
+  projects. Within one rank the oldest commission month goes first, then the project
+  number, and a new commission is always newest. Each project pays its upfront bundle
+  and then its work in the same step.
+- **Ledger.** `closing = opening + background_applied + production - household_topup -
+  project_upfront_paid - project_work_paid - housing_paid`.
+- **Shared workforce.** Jobs, projects and the pending commission must together stay
+  within the adult population, and the plan is rejected otherwise. Housing uses only
+  unassigned workers. Assigned stalled workers stay reserved; pausing sets workers to zero. Workers of completed
+  projects and of a blocked commission are idle next month. When the population
+  shrinks, idle adults absorb the loss first. The remaining cut is shared by largest
+  remainder over food, stone and wood jobs, then the continuing projects in id order.
+- **Completion.** A completed project adds 1 to its kind's building count. Its capacity
+  bonus applies from the next month, and the new places start unstaffed.
+- **Cancellation.** The project is removed and its progress is discarded. Spent
+  materials and the AP stay spent.
+- **Project ids.** Ids are `project_NNNNNN`, monotonic and never reused. The saved
+  state enforces at most one new project per sealed month and at most 32 open projects.
+
+Provisional fixture constants (`fixture_inputs.project_kinds`; not balance):
+
+| kind | job | upfront | per work unit | work units | max workers | capacity bonus |
+|---|---|---|---|---|---|---|
+| farm | food | coin 10, stone 2, wood 6 | wood 1 | 8 | 4 | +6 food places |
+| quarry | stone | coin 12, wood 4 | food 1, wood 1 | 10 | 5 | +5 stone places |
+
+The start is the same as P3: 40 people (24 adults), 10 homes, the same stocks, jobs and
+P3 household/migration knobs. There are no projects, no buildings and 1 AP. There are
+no fixture claims.
+
+Controller API (`P4MonthController`; all commands are all-or-nothing and return false
+with reasons in `get_errors()`):
+
+- Lifecycle as P3: `open`, `get_phase`, `get_baseline` (committed state), `get_last_outcome`,
+  `get_last_summary`, `get_seal_token`, `can_seal`, `seal(token)`, `retry_save`,
+  `discard_failed_save`, `reconcile`, `get_errors`, `get_diagnostics`.
+- Generic plan: `apply_edits`, `undo`, `reset_subpage("commission"|"projects"|"protection"|"workforce")`,
+  `reset_all`, `get_choice_ids`, `get_plan_values`, `pending_changes`, `has_override`, `can_undo`.
+- Workforce: `set_assignment(job, n)`, `set_assignments({job: n})`, `get_workforce_plan()`
+  returns `{adults, capacity, jobs, projects, commission_workers, assigned_total, unassigned}`.
+- Commission (uses the AP): `get_commission_options()` returns, per kind, the costs, work
+  units, max workers, bonus, `total_cost`, `eligible`, `reasons` and `pending`. Also
+  `commission_project(kind, workers=0, priority="normal")`, `cancel_commission()`,
+  `set_commission_workers/priority/override`, `get_pending_commission()` and
+  `get_action_points()` (`{per_month, reserved, available, spent_at_seal}`).
+- Committed projects (free): `set_project_workers(id, n)`, `pause_project(id)`,
+  `set_project_priority(id, p)`, `set_project_override(id, b)`, `cancel_project(id)` (frees
+  its workers in the plan at once), `restore_project(id)` (withdraws the cancellation;
+  the project stays paused), `restore_default_protection()`.
+- Views: `get_projects()` lists each committed project with `committed` {workers,
+  priority} next to `planned` {workers, priority, reserve, cancel, paused}, plus progress,
+  remaining units, unit cost and `forecast` (this month's status, work and materials).
+  `get_buildings()` returns the building counts and capacity. `get_forecast()` is the
+  exact forecast: the same simulation as Seal, with nothing debited. `get_overview()`
+  returns the forecast summary (projects, commission, action points, buildings, capacity
+  now/next, stocks with upfront/work flows, warnings, events) plus `pending_commission`,
+  `unassigned`, `forecast_errors` and `seal`.
+
+Project views (`P4Rules.project_view`) carry `status`, which is one of none, blocked,
+cancelled, paused, stalled, progressed or completed. They also carry `workers` and
+`workers_unused`, progress before and after, `work_wanted` and `work_done`, `upfront`
+and `work_materials` {available, needed, paid} per resource, `paid_this_month`,
+`spent_to_date` (sunk cost for cancelled projects), `remaining_materials`, `limited_by`,
+`blocked_by` and `capacity_bonus`.
+
+Run (Godot 4.8; import first so the new class names register):
+
+```sh
+godot --headless --path . --import --quit
+godot --headless --path . --script res://tests/test_p4_rules.gd
+godot --headless --path . --script res://tests/test_p4_persistence.gd
+godot --headless --path . --script res://tests/run_p4_replay.gd
+python -I tests/reference/p4_replay_reference.py --quiet
+```
+
+P4 tests use user://p4_tests. Pass means exit code 0 and no `SCRIPT ERROR` / `Parse Error`
+lines in the output: a runtime error aborts only the current test function. Replay
+comparison: the last two lines of `run_p4_replay.gd` before its status line (final
+state JSON and SHA-256) and its `coverage:` line must equal the Python output. Only then
+should the digest be pinned in `P4ReplayDiagnostic.PINNED_SHA256`. Until it is pinned,
+the diagnostic reports PENDING and never claims a match. The existing P1-P3 suites
+should be re-run unchanged as regressions.
+
++
+is no shell in the authoring environment.
 
 ## P3 core and provisional game UI
 
@@ -15,7 +198,7 @@ thresholds are documented in domain/p3_rules.gd; every fixture input is a
 provisional knob, not balance. P3 saves use envelope_version "3" / run_kind
 "p3_workforce" in user://towngame/p3_active_run; the controller refuses the P1
 and P2 directories before any access; P1/P2 files in a P3 directory (and P3
-files in theirs) fail closed; no migration. The P3 landscape scene is now the default; P1 and P2 scenes remain runnable. `P3MonthController.get_overview()` is the compact UI data
+files in theirs) fail closed; no migration. The P3 landscape scene was the default until the P4 UI; it remains loadable, as do the P1 and P2 scenes. `P3MonthController.get_overview()` is the compact UI data
 model (month, population groups, workforce/capacity/assigned/idle/housing
 workers, stocks with expected changes, unmet needs, housing occupancy and
 pressure, projected migration, next-month workforce, plain warnings, seal
@@ -41,7 +224,7 @@ explicit per-month reserve override and Restore default protection. All numbers
 are a provisional test fixture. P1 UI (`ui/main.tscn`, `tests/test_ui_flow.gd`)
 is unchanged and still runs the P1 run. Replay status (debug builds) reads
 `P2 replay self-check: MATCH (ef4ea62c)`; `godot --path . -- --towngame-replay-diagnostic`
-printed the P2 digest in the P2 build (no save access); the current CLI runs P3.
+printed the P2 digest in the P2 build (no save access); the current CLI runs P4.
 
 ```sh
 godot --headless --path . --script res://tests/test_p2_ui_flow.gd
@@ -222,10 +405,21 @@ Owner approved unassigned housing labor, persistent assignments and proportional
   - v0.3.1-p3 code 9: SHA256 220153BB58CD2336EAF9EFC3DC02CD459F5B49B1C30B1DF35814E99E2B1C6EFD.
 - **Physical POCO test procedure:** install 0.3.0 over existing app without uninstalling; P3 is separate. Check landscape, slider and exact number/button edits, forecast, scroll/tap, Seal, cold reopen, then signed 0.3.1 update and retained month/job allocation; Debug MATCH (d5c118ee). Owner assesses interface intuitiveness. No Android emulator, actual phone or IME hardware test claimed. Owner accepted P3 on 2026-12-24 after receiving this test procedure, reporting that everything seemed in order and the UI was much better. This records the owner's overall acceptance; individual on-device checks were not independently observed. No P4 before separate scope review.
 
+## P4 verification and release (2026-12-24)
+
+- Owner approved [P4 projects and AP](../docs/P4_PROJECTS_AP.md). P4 is the default landscape interface. Prior P1-P3 scenes, saves and replay suites remain intact.
+- All 15,244 checks on the final staged source and actual repository checkout: 4,405 legacy (two default-scene assertions now check P4 and retained P3), 496 P4 rules, 337 P4 persistence, 8,269 P4 UI flow and 1,737 P4 UI touch. Engine-level ScreenTouch/ScreenDrag with paired emulated mouse events, keyboard/mouse, long project lists, compact sizes and safe insets. Gesture tests use actual control geometry; narrowed flexible slider minima remove overflow. Active projects are placed above the catalogue; selected labels have checkmark space, and payments are explicitly forecast until Seal.
+- Independently implemented Python/Godot reference 100-month replay and actual exported Windows CLI matched SHA256 bba281d0d3e7cf67124e545bde8199a821d4a9d13e23c4fbaefda035455b559d. Native RX590 Windows startup and cold reopen both exited 0, initial P4 generation unchanged and P1-P3 save file hashes unchanged.
+- 21 independent native render snapshots at 1280x590, 1600x900 and simulated POCO 2772x1280 scale2.166, followed by 20 final actual engine renders of 12-project list, blocked commission, household override hardship and completion; all four final layout reports show zero fixed offscreen controls. Larger simulated safe-area insets tested. Physical Android testing remains owner-side.
+- Signed Android APKs com.towngame.game, ARM64 only, landscape, no requested permissions, signature v2/v3 verified and same signer as P3:
+  - v0.4.0-p4 code 10: SHA256 0BAAB6073E4C7ED411EED6D6B13F4EEC17EFD2C860AAADA3EA2C5BE067DA3C64.
+  - v0.4.1-p4 code 11: SHA256 DC3CADA0B81BC211EF7A38772EC694BDE8DC2CCBE7BF046133FBD1B5B6EC3ECB.
+- **Physical POCO gate pending:** install 0.4.0 over existing app without uninstalling; separate P4 run. Plan a Farm, 4 workers/high priority; verify AP and 4/8 forecast, Seal and persistent 4/8 and workers, second Seal completes Farm and next-month Food capacity 36. Cold close/reopen, then in-place signed 0.4.1 update and retained month/building; Debug MATCH (bba281d0). Try priority, pause, cancellation/undo and scrolling. Owner acceptance required; P5 not yet approved.
+
 ## Export
 
 The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.3.1-p3 (code 9).
+presets. The current Android preset is v0.4.1-p4 (code 11).
