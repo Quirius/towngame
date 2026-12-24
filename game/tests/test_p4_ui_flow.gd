@@ -1,5 +1,5 @@
 extends "res://tests/p4_ui_test_base.gd"
-## Headless UI flow tests for ui/p4_main.tscn (the default scene) over a real
+## Headless UI flow tests for ui/p4_main.tscn (retained scene) over a real
 ## P4MonthController.
 ##
 ##   godot --headless --path . --script res://tests/test_p4_ui_flow.gd
@@ -93,7 +93,7 @@ func _check_player_text(ui, tag: String) -> void:
 # --- Tests ----------------------------------------------------------------------------
 
 func _test_project_settings() -> void:
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p4_main.tscn", "main scene is P4")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p5_main.tscn", "main scene is P5")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app title unchanged")
 	_check_eq(ProjectSettings.get_setting("display/window/handheld/orientation"), 0, "landscape orientation (0)")
 	_check_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "canvas_items", "canvas_items stretch")

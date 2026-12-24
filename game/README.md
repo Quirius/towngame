@@ -1,18 +1,37 @@
-# TownGame development fixtures: P1, P2, P3 and P4
+# TownGame M1 playable sandbox
+
+## P5 player entry and verification
+
+The [approved P5 packet](../docs/P5_PLAYABLE_LOOP.md) covers the endless Normal settlement, Heating shortage and Construction. The default [player scene](ui/p5_main.tscn) opens a compact landscape selector. Pick a settlement to start or resume it. Use People to assign workers, Projects for construction and Economy for costs. Overview shows the objective, the last sealed report, the upcoming forecast and the only Seal button. Scenarios returns to the selector. A confirmed Restart affects only the open settlement.
+
+- Normal keeps the P4 opening and rules. Each P5 settlement has its own version 5 generations in `user://towngame/p5/<scenario>`. The existing P1 through P4 saves and scenes remain separate. No migration.
+- Heating starts with a stalled Farm and a shortage of four units of heating wood. Assign eight Wood workers and Seal three supplied months to recover and complete the original Farm.
+- Construction starts with both projects stalled and no free workers. Set Stone to zero and Wood to seven. Seal twice to finish both original projects without hardship. Cancelling an original target or suffering Construction hardship makes the attempt unwinnable. Ended attempts show the outcome and offer Restart or Scenarios.
+
+Run the [headless checks](../scripts/verify_p5.ps1) from the checkout root in PowerShell. Each run verifies an isolated data directory before opening a save. The second command selects only P5 and its separate-process reopening check.
+
+```powershell
+.\scripts\verify_p5.ps1
+.\scripts\verify_p5.ps1 -Only test_p5_persistence,test_p5_ui_flow
+```
+
+Staging evidence on 2026-12-24 includes Godot 4.8 headless import and startup, 15,244 P1–P4 checks, 478 P5 persistence and replay checks, 5,855 P5 viewport UI checks and 76 checks across two processes. All passed. The CLI and Debug retain the shared 100-month P4 diagnostic, which matched the Python reference. See the [P5 verification evidence](../docs/P5_PLAYABLE_LOOP.md#staging-evidence) for exact paths, results and hashes. The tests cover simulated POCO geometry, safe insets and engine touch events. Independent checkout verification repeated all 21,653 automated checks successfully. Native RX590 GPU rendering passed 300 checks across three screen sizes; Windows native startup and replay, signed ARM64 landscape v0.5.0/code12 and v0.5.1/code13 verified with previous package and signer. See the P5 scope for artifact hashes and phone procedure; physical Android and actual signed update remain owner-side.
+
+## Retained P1 through P4 fixtures
 
 P1 is the accepted monthly transaction and save/recovery foundation. P2 is the accepted
 resources and households fixture using provisional quantities, not a fully balanced
 economy. P1 remains runnable for regression. [Approved P1 scope](../docs/P1_MONTHLY_TRANSACTION.md);
 [approved P2 scope](../docs/P2_RESOURCES_HOUSEHOLDS.md).
 
-## P4 game UI (default scene)
+## P4 game UI (retained scene)
 
-Owner-approved P4 UI packet (2026-12-24). `ui/p4_main.tscn` (`ui/p4_main_ui.gd`) is now
-the default scene. It reuses the accepted P3 layout and components unchanged: theme,
+Owner-approved P4 UI packet (2026-12-24). `ui/p4_main.tscn` (`ui/p4_main_ui.gd`) was
+the default scene for P4. It reuses the accepted P3 layout and components unchanged: theme,
 icons, tap button, allocation slider, segment bar and momentum scroll container. The
 P3 scene `ui/p3_main.tscn` and its suites are kept and still mount it directly. In the
 P1-P3 tests only the two default-scene assertions changed (`test_p2_ui_flow.gd` and
-`test_p3_ui_flow.gd` now expect P4 and check that P3 is retained). Three icon kinds
+`test_p3_ui_flow.gd` expected P4 at that release and checked that P3 was retained). Three icon kinds
 (`build`, `pause`, `ap`) were added to `ui/p3_icons.gd`; P3 does not use them. The core,
 its rules and the save format are unchanged. Saves stay in `user://towngame/p4_active_run`.
 
@@ -407,14 +426,14 @@ Owner approved unassigned housing labor, persistent assignments and proportional
 
 ## P4 verification and release (2026-12-24)
 
-- Owner approved [P4 projects and AP](../docs/P4_PROJECTS_AP.md). P4 is the default landscape interface. Prior P1-P3 scenes, saves and replay suites remain intact.
+- Owner approved [P4 projects and AP](../docs/P4_PROJECTS_AP.md). P4 was the default landscape interface for this release. Prior P1-P3 scenes, saves and replay suites remain intact.
 - All 15,244 checks on the final staged source and actual repository checkout: 4,405 legacy (two default-scene assertions now check P4 and retained P3), 496 P4 rules, 337 P4 persistence, 8,269 P4 UI flow and 1,737 P4 UI touch. Engine-level ScreenTouch/ScreenDrag with paired emulated mouse events, keyboard/mouse, long project lists, compact sizes and safe insets. Gesture tests use actual control geometry; narrowed flexible slider minima remove overflow. Active projects are placed above the catalogue; selected labels have checkmark space, and payments are explicitly forecast until Seal.
 - Independently implemented Python/Godot reference 100-month replay and actual exported Windows CLI matched SHA256 bba281d0d3e7cf67124e545bde8199a821d4a9d13e23c4fbaefda035455b559d. Native RX590 Windows startup and cold reopen both exited 0, initial P4 generation unchanged and P1-P3 save file hashes unchanged.
 - 21 independent native render snapshots at 1280x590, 1600x900 and simulated POCO 2772x1280 scale2.166, followed by 20 final actual engine renders of 12-project list, blocked commission, household override hardship and completion; all four final layout reports show zero fixed offscreen controls. Larger simulated safe-area insets tested. Physical Android testing remains owner-side.
 - Signed Android APKs com.towngame.game, ARM64 only, landscape, no requested permissions, signature v2/v3 verified and same signer as P3:
   - v0.4.0-p4 code 10: SHA256 0BAAB6073E4C7ED411EED6D6B13F4EEC17EFD2C860AAADA3EA2C5BE067DA3C64.
   - v0.4.1-p4 code 11: SHA256 DC3CADA0B81BC211EF7A38772EC694BDE8DC2CCBE7BF046133FBD1B5B6EC3ECB.
-- **Physical POCO test procedure and acceptance:** install 0.4.0 over existing app without uninstalling; separate P4 run. Plan a Farm, 4 workers/high priority; verify AP and 4/8 forecast, Seal and persistent 4/8 and workers, second Seal completes Farm and next-month Food capacity 36. Cold close/reopen, then in-place signed 0.4.1 update and retained month/building; Debug MATCH (bba281d0). Try priority, pause, cancellation/undo and scrolling. On 2026-12-24 the owner reported everything was as it should be after receiving this procedure. Overall physical acceptance is recorded; individual on-device checks were not independently observed. P5 not yet approved.
+- **Physical POCO test procedure and acceptance:** install 0.4.0 over existing app without uninstalling; separate P4 run. Plan a Farm, 4 workers/high priority; verify AP and 4/8 forecast, Seal and persistent 4/8 and workers, second Seal completes Farm and next-month Food capacity 36. Cold close/reopen, then in-place signed 0.4.1 update and retained month/building; Debug MATCH (bba281d0). Try priority, pause, cancellation/undo and scrolling. On 2026-12-24 the owner reported everything was as it should be after receiving this procedure. Overall physical acceptance is recorded; individual on-device checks were not independently observed. P5 was approved separately afterward.
 
 ## Export
 

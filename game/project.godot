@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame production project (P4: landscape game UI over the action point and construction project rules on top of the P3 workforce, production and population rules; provisional test fixture, not the final economy). The P1 scene ui/main.tscn, the P2 scene ui/p2_main.tscn and the P3 scene ui/p3_main.tscn are retained for regression."
+config/description="TownGame M1 settlement sandbox and recovery challenges. P1, P2, P3 and P4 scenes retained for regression."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p4_main.tscn"
+run/main_scene="res://ui/p5_main.tscn"
 
 [display]
 

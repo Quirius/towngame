@@ -306,8 +306,8 @@ func _wheel_down(ui, point: Vector2) -> void:
 # --- Tests ----------------------------------------------------------------------
 
 func _test_project_settings() -> void:
-	# P4 became the default scene (after P3); the P2 and P3 scenes are retained unchanged.
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p4_main.tscn", "main scene is P4")
+	# P5 is the default scene. This suite still mounts P2.
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p5_main.tscn", "main scene is P5")
 	_check(ResourceLoader.exists("res://ui/p3_main.tscn"), "P3 scene retained")
 	_check(ResourceLoader.exists("res://ui/p2_main.tscn"), "P2 scene retained")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app name unchanged")
