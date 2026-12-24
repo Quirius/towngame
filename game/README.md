@@ -414,7 +414,7 @@ Owner approved unassigned housing labor, persistent assignments and proportional
 - Signed Android APKs com.towngame.game, ARM64 only, landscape, no requested permissions, signature v2/v3 verified and same signer as P3:
   - v0.4.0-p4 code 10: SHA256 0BAAB6073E4C7ED411EED6D6B13F4EEC17EFD2C860AAADA3EA2C5BE067DA3C64.
   - v0.4.1-p4 code 11: SHA256 DC3CADA0B81BC211EF7A38772EC694BDE8DC2CCBE7BF046133FBD1B5B6EC3ECB.
-- **Physical POCO gate pending:** install 0.4.0 over existing app without uninstalling; separate P4 run. Plan a Farm, 4 workers/high priority; verify AP and 4/8 forecast, Seal and persistent 4/8 and workers, second Seal completes Farm and next-month Food capacity 36. Cold close/reopen, then in-place signed 0.4.1 update and retained month/building; Debug MATCH (bba281d0). Try priority, pause, cancellation/undo and scrolling. Owner acceptance required; P5 not yet approved.
+- **Physical POCO test procedure and acceptance:** install 0.4.0 over existing app without uninstalling; separate P4 run. Plan a Farm, 4 workers/high priority; verify AP and 4/8 forecast, Seal and persistent 4/8 and workers, second Seal completes Farm and next-month Food capacity 36. Cold close/reopen, then in-place signed 0.4.1 update and retained month/building; Debug MATCH (bba281d0). Try priority, pause, cancellation/undo and scrolling. On 2026-12-24 the owner reported everything was as it should be after receiving this procedure. Overall physical acceptance is recorded; individual on-device checks were not independently observed. P5 not yet approved.
 
 ## Export
 
