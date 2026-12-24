@@ -215,12 +215,12 @@ plans:
         note: "Owner reported everything seemed in order and UI much better after phone test instructions."
   - id: "towngame-plan-011"
     title: "Build and verify P4 projects and action points"
-    state: "planned"
+    state: "completed"
     window: "Backlog"
     priority: "medium"
     due_date: null
-    completed_at: null
-    details: "Approved P4 implemented with a landscape Projects tab, one AP per month, opening-stock commissioning, progressive materials and workers, persistent priorities, pause/cancel and shared workforce. 15,244 checks, 100-month replay MATCH bba281d0, native Windows launch/reopen and signed ARM64 v0.4.0/v0.4.1 verified. APKs delivered; physical Android acceptance pending."
+    completed_at: "2026-12-24T15:14:20Z"
+    details: "Approved P4 implemented with a landscape Projects tab, one AP per month, opening-stock commissioning, progressive materials and workers, persistent priorities, pause/cancel and shared workforce. 15,244 checks, 100-month replay MATCH bba281d0, native Windows launch/reopen and signed ARM64 v0.4.0/v0.4.1 verified. APKs delivered; owner accepted physical P4 overall on 2026-12-24 after receiving test procedure."
     acceptance_criteria:
       - "Construction, AP, household and housing priority, shared workforce, forecast and save/recovery rules pass deterministic tests."
       - "Owner confirms Projects interaction and forecasts, project persistence and completion, cold reopen, signed update and Debug MATCH."
@@ -233,9 +233,12 @@ plans:
       - path: "game/README.md"
         ref: "94cb95748d0620050d0ec1d454c258969e97c046"
         note: "15,244 checks, native render, replay and signed landscape APKs verified; owner physical acceptance pending."
+      - path: "docs/P4_PROJECTS_AP.md"
+        ref: "8eb585f30fb5adde7bc1ef5103704851307ccf93"
+        note: "Owner confirmed everything was as it should be after the P4 phone test procedure."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 acceptance pending; P5 requires separate approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner; P5 requires separate approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.

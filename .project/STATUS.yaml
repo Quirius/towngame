@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M1 - P4 physical Android acceptance"
+phase: "M1 - P5 playable loop review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Await owner physical Android P4 acceptance; review P5 playable loop only after acceptance."
-updated_at: "2026-12-24T15:03:10Z"
+next_action: "Review P5 playable loop and feedback with owner; obtain separate scope approval before implementation."
+updated_at: "2026-12-24T15:15:57Z"
 source:
   branch: "main"
-  commit: "94cb95748d0620050d0ec1d454c258969e97c046"
-  verified_at: "2026-12-24T15:03:10Z"
+  commit: "8eb585f30fb5adde7bc1ef5103704851307ccf93"
+  verified_at: "2026-12-24T15:15:57Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -27,11 +27,12 @@ summary:
     - "P3 approved and implemented: spare housing labor, persistent jobs with proportional loss, linear production, simple migration feedback; intuitive landscape game UI and separate Debug. All 4,403 checks passed in staging and checkout; independent replay MATCH d5c118ee, Windows and signed ARM64 exports verified."
     - "P3 owner accepted the physical Android build on 2026-12-24, reporting everything seemed in order and the UI was much better."
     - "P4 approved and implemented: one AP per commissioned project, upfront/progressive costs, persistent workers and material priority, pause/cancel, Farm and Quarry, intuitive landscape Projects UI. 15,244 checks pass, replay MATCH bba281d0, Windows native startup/reopen, signed ARM64 APKs verified and delivered."
+    - "Owner accepted physical P4 overall on 2026-12-24, reporting everything was as it should be after receiving the test procedure."
   in_progress:
-    - "Await owner physical P4 acceptance of controls, forecast, completion, save/reopen and signed update."
+    - "P5 playable loop and feedback scope review; no implementation until approval."
   blockers: []
   open_questions:
-    - "P4 physical acceptance remains pending; P5 scope review follows only after acceptance. Scroll-speed tuning deferred to later UI polish."
+    - "P5 scope requires separate approval before implementation. Scroll-speed tuning deferred to later UI polish."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -89,3 +90,6 @@ evidence:
   - path: "game/README.md"
     ref: "94cb95748d0620050d0ec1d454c258969e97c046"
     note: "P4 implemented, 15,244 checks, native render, deterministic replay, Windows startup/reopen, signed landscape APKs delivered; physical phone gate pending."
+  - path: "docs/P4_PROJECTS_AP.md"
+    ref: "8eb585f30fb5adde7bc1ef5103704851307ccf93"
+    note: "Owner confirmed overall physical P4 acceptance on 2026-12-24."
