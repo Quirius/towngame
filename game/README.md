@@ -1,11 +1,27 @@
 # TownGame playable settlement
 
-## P6 seasons and winter survival (default entry)
+## P7 political stability (default entry)
 
-The [approved P6 packet](../docs/P6_SEASONAL_SURVIVAL.md) makes the default [player scene](ui/p6_main.tscn) a seasonal selector with **Normal** (March 1250, endless) and **Hard winter** (October 1250). Overview shows the date, season, this month's exact weather and its food and heating effects, a broad next-season outlook and, in autumn and winter, a short reserve check. Seasons change food per worker and heating demand. Everything else follows P4.
+The [owner-approved P7 packet](../docs/P7_POLITICAL_STABILITY.md) makes the default [player scene](ui/p7_main.tscn) a selector with **Normal** (March 1250, endless, Unrest 10, Legitimacy 60) and **Political crisis** (March 1250, Unrest 92, Legitimacy 25). Unrest and Legitimacy are separate 0–100 values. Unrest moves toward a pressure target from the month's actual food, heating and housing shortfalls (at most +10 or −6 a month); Legitimacy grows in fully supplied months and falls with recurring hardship and actual household diversion. At every Seal the game resolves the month and then makes one overthrow check: the risk is exactly 0 below Unrest 80 and at most 50 %. Everything else follows P6.
+
+- Overview has one compact political card: current values and state, and for the current plan the exact values after the Seal, the reasons and the exact overthrow risk. The Seal hint repeats a nonzero risk. **Last month** opens the P6 report popup, headed by the political outcome (values before → after, reasons, risk and result). The roll itself is never shown.
+- Political crisis: seal three consecutive months with resulting Unrest below 80 and food, heating and homes fully met. Unchanged, the first Seal is short of food and heat and is overthrown with the fixed stream. Prepared path: on People set Stone 0, Food 10, Wood 6, then Seal five times (Unrest 86, 80, 74, 68, 62); it completes in August 1250.
+- Saves are version 7 generations in `user://towngame/p7/<slot>`. The quiet **Archive** button opens the P6 seasonal selector (**Seasonal archive**) with its own saves and its own Archive to P5; its **Back to current settlements** and Android Back return here. Nothing is migrated or deleted.
+- Debug keeps the P4 replay pin `bba281d0` and the P6 seasonal pin `8c603b11` and adds a repeatable in-memory P7 political replay (MATCH `6dc7f959`). `--towngame-replay-diagnostic` prints all three.
+
+```powershell
+.\scripts\verify_p7.ps1
+.\scripts\verify_p7.ps1 -Only test_p7_rules,test_p7_persistence,test_p7_ui_flow
+```
+
+New files: domain/p7_politics.gd, p7_state.gd; app/p7_run_kind.gd, p7_transaction.gd, p7_month_controller.gd, p7_replay_diagnostic.gd; persistence/p7_generation_codec.gd; ui/p7_main.tscn, p7_main_ui.gd, p7_feedback.gd; tests/test_p7_rules.gd, test_p7_persistence.gd, test_p7_ui_flow.gd, p7_cold_reopen.gd, run_p7_reference.gd, reference/p7_politics_reference.py; scripts/verify_p7.ps1. Changed: project.godot (entry scene), ui/p6_main_ui.gd (archive heading and Back to P7), the default-entry assertions of the P2–P6 UI suites, and the P6 UI suite and P6 cold check, which now load `res://ui/p6_main.tscn` directly. P4 rules and P6 climate, replay and codec are unchanged. 36,361 automated checks in both staging and actual checkout, 10,201 independent risk combinations, 693 native render/route checks and independent Python/Godot reference passed; Windows and signed ARM64 v0.7.0/v0.7.1 verified; owner confirmed physical acceptance and MATCH on 2026-12-24: see the [P7 status](../docs/P7_POLITICAL_STABILITY.md#status).
+
+## P6 seasons and winter survival (retained)
+
+The [approved P6 packet](../docs/P6_SEASONAL_SURVIVAL.md) made the [P6 player scene](ui/p6_main.tscn), now opened from P7's Archive, a seasonal selector with **Normal** (March 1250, endless) and **Hard winter** (October 1250). Overview shows the date, season, this month's exact weather and its food and heating effects, a broad next-season outlook and, in autumn and winter, a short reserve check. Seasons change food per worker and heating demand. Everything else follows P4.
 
 - Hard winter: Seal December, January and February with food and heating fully met. Unchanged, December is short 10 heating wood and the attempt fails. Verified path: in October set Stone 0, Food 10 and Wood 6 on People, then Seal five times; the challenge completes in March 1251.
-- Saves are version 6 generations in `user://towngame/p6/<slot>`. The quiet **Archive** button opens the unchanged P5 scene (**Archived settlements**) and its `user://towngame/p5/` saves; nothing is migrated or deleted. **Back to current settlements** (or Android Back on that selector) returns to this selector. **Last month** on Overview opens a scrolling popup with the previous sealed month (weather, stores before and after, household supply, people and homes, labor changes, projects); it reads the saved outcome and never changes the plan.
+- Saves are version 6 generations in `user://towngame/p6/<slot>`. The quiet **Archive** button opens the unchanged P5 scene (**Archived settlements**) and its `user://towngame/p5/` saves; nothing is migrated or deleted. **Back to current settlements** (or Android Back on that selector) returns to this selector, and since P7 the same pair on this selector returns to P7. **Last month** on Overview opens a scrolling popup with the previous sealed month (weather, stores before and after, household supply, people and homes, labor changes, projects); it reads the saved outcome and never changes the plan.
 - Debug keeps the P4 replay pin `bba281d0` and adds a separate in-memory seasonal replay. `--towngame-replay-diagnostic` prints both.
 
 ```powershell
@@ -17,7 +33,7 @@ New files: domain/p6_climate.gd, p6_state.gd; app/p6_run_kind.gd, p6_transaction
 
 ## P5 player entry and verification (retained)
 
-The [approved P5 packet](../docs/P5_PLAYABLE_LOOP.md) covers the endless Normal settlement, Heating shortage and Construction. The [P5 player scene](ui/p5_main.tscn) was the default until P6 and opens from P6's Archive button. It shows a compact landscape selector. Pick a settlement to start or resume it. Use People to assign workers, Projects for construction and Economy for costs. Overview shows the objective, the last sealed report, the upcoming forecast and the only Seal button. Scenarios returns to the selector. A confirmed Restart affects only the open settlement.
+The [approved P5 packet](../docs/P5_PLAYABLE_LOOP.md) covers the endless Normal settlement, Heating shortage and Construction. The [P5 player scene](ui/p5_main.tscn) was the default until P6 and opens from the P6 selector's Archive button. It shows a compact landscape selector. Pick a settlement to start or resume it. Use People to assign workers, Projects for construction and Economy for costs. Overview shows the objective, the last sealed report, the upcoming forecast and the only Seal button. Scenarios returns to the selector. A confirmed Restart affects only the open settlement.
 
 - Normal keeps the P4 opening and rules. Each P5 settlement has its own version 5 generations in `user://towngame/p5/<scenario>`. The existing P1 through P4 saves and scenes remain separate. No migration.
 - Heating starts with a stalled Farm and a shortage of four units of heating wood. Assign eight Wood workers and Seal three supplied months to recover and complete the original Farm.
@@ -456,4 +472,4 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.6.2-p6 (code 16).
+presets. The current Android preset is v0.7.1-p7 (code 18).

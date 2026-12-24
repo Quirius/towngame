@@ -90,7 +90,7 @@ top of TOWNGAME_DESIGN.md. These are design statuses, not working software.
 | 04 | 271 | Mostly settled | Exact balance open |
 | 05 | 230 | Mostly settled | Detailed economy balancing open |
 | 06 | 369 | Mostly settled | — |
-| 07 | 437 | Mostly settled | Monthly political-overthrow roll; exact curve open |
+| 07 | 437 | Mostly settled | Monthly political-overthrow roll; first provisional curve accepted for P7 (see "Accepted revision — Unrest, Legitimacy and monthly overthrow (P7)"); final balance open |
 | 08 | 634 | Mostly settled | Detailed thresholds open |
 | 09 | 746 | Mostly settled | Event probabilities and content open |
 | 10 | 1101 | Mostly settled | Formula balance open |

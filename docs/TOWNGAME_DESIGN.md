@@ -494,7 +494,7 @@ This point belonged to Needs Revisit at the time.
 - Survival always permits another month and potential recovery. A roll resulting in overthrow schedules the scripted chamber ending for the next sequence; no unresolved roll or surprise defeat while the player is still planning. Save resolved outcomes and random state under the existing autosave rules.
 - Popular revolt, military coup and institutional overthrow are possible political causes, not separate mandatory meters. Loss of the main town through military conquest is a distinct, definitive defeat (System 22); it is not subject to the 50% cap.
 
-Exact risk calculation, cause selection and presentation assets remain later feature-detail work.
+Exact risk calculation, cause selection and presentation assets remain later feature-detail work. A first provisional risk calculation is accepted for the P7 slice; see [the P7 revision](#accepted-revision--unrest-legitimacy-and-monthly-overthrow-p7).
 
 ### Legitimacy
 
@@ -3400,3 +3400,14 @@ This is the authoritative Towngame rolling document. Future snapshots should ret
 - **Information.** The current month's weather and effects are known exactly before planning and are part of the exact forecast. Planning, reloading and retrying never change them. Future months show only a broad outlook for the next season, never precise values. Later Legacy, research or specialist unlocks may tier even the broad outlook; that tiering is deferred and not yet designed.
 - **Pacing targets for M2 full-run balancing (soft, not deadlines).** Novice 2–3 years (24–36 turns); experienced 4–6 years (48–72); maxed-Legacy expert 8–10 years (96–120); exceptional runs 12+ years.
 - **Not yet included.** P6 has no automatic collapse, scoring, Legacy or progression. Decision 007, Decision 010 and System 16 remain the homes for those rules.
+
+## Accepted revision — Unrest, Legitimacy and monthly overthrow (P7)
+
+**Status: Accepted (owner-approved P7 packet, "Okay lets do p7", 2026-12-24 22:50:44 CET).** Gives Decision 007 a first provisional formula without superseding its principles. Every number is provisional and to be tuned in play. The packet rules, tables and fixtures are in [P7 political stability](P7_POLITICAL_STABILITY.md).
+
+- **Two values.** Unrest and Legitimacy are separate integers from 0 to 100, not inverses. The political state (Stable, Strained, Unstable, Volatile, Near collapse) is a description derived from Unrest, not a third value. There is no Morale and there are no direct Unrest controls.
+- **Proportional hardship.** The pressure target is weighted from the month's actual unmet fractions: food 100, heating 70, overcrowded housing 55. It is amplified by 15 % for each earlier consecutive hardship month, up to six; only a fully met month resets the streak. Unrest moves toward the target by at most +10 or −6 a month, so recovery is gradual and partial recovery is possible while some need is still unmet. Legitimacy does not raise the target.
+- **Long-term trust.** Legitimacy +1 in a fully supplied month without diversion. Recurring hardship from its second month erodes 1–4 by severity. A deliberate override that actually diverts household supplies costs 3 at once; the flag alone costs nothing.
+- **Overthrow.** After the month resolves, at Seal only: risk is exactly 0 whenever the resulting Unrest is below 80, regardless of Legitimacy. From 80, a steep piecewise-linear curve (59, 130, 350, 1 000, 1 700, 3 000 and 5 000 bp at Unrest 80, 85, 90, 95, 97, 99 and 100) is scaled by (400 − 3 × Legitimacy) / 400, capped at 50 %. The anchors are 0.50 % at 80/20, 30 % at 99/0 and 50 % at 100/0. Each actual Seal makes one unbiased roll from a separate, saved, simulation-owned stream, also at zero risk. Forecasts never draw, and there is no surprise during planning. The owner confirmed that a crisis carries an unavoidable chance of overthrow.
+- **Challenge.** The Political crisis (Unrest 92, Legitimacy 25) asks for three consecutive safe (Unrest below 80), fully supplied months. Unsafe or short months reset the count; only an actual overthrow ends the attempt.
+- **Not yet included.** Events, factions, causes of revolt, policies, taxation, suppression, scoring, Legacy and ending presentation remain with Decision 007, System 13 and System 16. The seed may vary with future Legacy runs; P7 uses one fixed provisional seed.

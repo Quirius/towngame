@@ -5,13 +5,16 @@ extends "res://ui/p4_main_ui.gd"
 ## planning; the future is shown only as a broad outlook. The earlier P5
 ## settlements open unchanged in their own scene, reached by the quiet Archive
 ## button (its Back button returns here). The last sealed month is read in the
-## Last month popup, built on demand from the committed outcome only.
+## Last month popup, built on demand from the committed outcome only. Since P7
+## this selector is itself archived: Back to current settlements and Android
+## Back on it change scene to the P7 selector.
 const Seasons := preload("res://app/p6_month_controller.gd")
 const Climate := preload("res://domain/p6_climate.gd")
 const Feedback := preload("res://ui/p5_feedback.gd")
 const SeasonFeedback := preload("res://ui/p6_feedback.gd")
 const SeasonReplay := preload("res://app/p6_replay_diagnostic.gd")
 const LEGACY_SCENE := "res://ui/p5_main.tscn"
+const CURRENT_SCENE := "res://ui/p7_main.tscn"
 const DESCRIPTIONS := {
 	"normal": "Endless, from March 1250. Each month's weather is known before you plan.",
 	"winter": "October 1250. A harsh winter is coming: keep food and heat met from December to February.",
@@ -21,6 +24,8 @@ var save_root := Seasons.ROOT
 var storage_io: StorageIO
 ## Replaces the scene change to the earlier settlements (tests).
 var legacy_handler: Callable = Callable()
+## Replaces the scene change back to the current settlements (tests).
+var current_handler: Callable = Callable()
 var _selector: Control
 var _settlement: Control
 var _scenario: Seasons
@@ -80,12 +85,13 @@ func _build_selector() -> Control:
 	var heading := _hbox(12)
 	heading.add_child(_icon("home", ThemeScript.ACCENT, 34))
 	heading.add_child(_label("TownGame", "NumberLabel"))
-	heading.add_child(_label("Choose a settlement", "SectionLabel"))
+	heading.add_child(_label("Seasonal archive", "SectionLabel", "ArchiveHeading"))
 	heading.add_child(_spacer())
 	# Compact and quiet: the earlier test settlements are an archive, not a third choice.
 	heading.add_child(_button("Archive", "Choose_legacy", _open_legacy, "quiet", "next"))
+	heading.add_child(_button("Back to current settlements", "BackToCurrent", _open_current, "normal", "home"))
 	list.add_child(heading)
-	list.add_child(_label("Each settlement saves separately. Choose one to start or continue from its last save.", "MutedLabel", "", true))
+	list.add_child(_label("Each settlement saves separately and is never changed by going back. Choose one to start or continue from its last save.", "MutedLabel", "", true))
 	for key in Seasons.Slot.TITLES:
 		var normal: bool = key == "normal"
 		list.add_child(_slot_card(key, Seasons.Slot.TITLES[key], "SANDBOX" if normal else "CHALLENGE", DESCRIPTIONS[key],
@@ -236,6 +242,16 @@ func _open_legacy() -> void:
 		get_tree().change_scene_to_file(LEGACY_SCENE)
 
 
+## Navigation only: opens, writes, migrates or deletes no save.
+func _open_current() -> void:
+	if not _selector.visible:
+		return
+	if current_handler.is_valid():
+		current_handler.call()
+	else:
+		get_tree().change_scene_to_file(CURRENT_SCENE)
+
+
 func _ask_switch() -> void:
 	if _scenario == null or _scenario.is_busy() or _overlay.visible or _report_open():
 		return
@@ -266,7 +282,7 @@ func go_back() -> void:
 	if _report_open():
 		_close_report()
 	elif _selector.visible:
-		_quit()
+		_open_current()
 	elif _overlay.visible or not _editing_key.is_empty() or _tab != Tab.OVERVIEW:
 		super.go_back()
 	else:

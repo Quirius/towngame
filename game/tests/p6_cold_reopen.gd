@@ -31,7 +31,8 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	# The retained P6 scene (the default entry is P7 since that packet).
+	var scene: PackedScene = load("res://ui/p6_main.tscn")
 	var ui = scene.instantiate()
 	viewport.add_child(ui)
 	await _frames(3)

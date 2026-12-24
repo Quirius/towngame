@@ -8,11 +8,13 @@ const P6_SCENE := "res://ui/p6_main.tscn"
 const P5_SCENE := "res://ui/p5_main.tscn"
 
 var _legacy_calls := 0
+var _current_calls := 0
 
 
 func _run() -> void:
 	_suite = "test_p6_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p6_main.tscn", "player entry is P6")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p7_main.tscn", "player entry is P7; P6 retained")
+	_check(ResourceLoader.exists(P6_SCENE), "P6 player scene retained")
 	_check(ResourceLoader.exists("res://ui/p5_main.tscn"), "P5 player scene retained")
 	await _play_normal()
 	await _play_winter()
@@ -30,16 +32,21 @@ func _on_legacy() -> void:
 	_legacy_calls += 1
 
 
+func _on_current() -> void:
+	_current_calls += 1
+
+
 func _launch(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vector4 = Vector4.ZERO, io: StorageIO = null):
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(view)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load(P6_SCENE)
 	var ui = scene.instantiate()
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir
 	ui.storage_io = io
 	ui.legacy_handler = _on_legacy
+	ui.current_handler = _on_current
 	viewport.add_child(ui)
 	await _frames(4)
 	_check(_visible(ui, "ScenarioSelector") and not _visible(ui, "SealButton"), "selector is the opening page")
@@ -259,6 +266,12 @@ func _play_normal() -> void:
 	_check(_node(ui, "Choose_legacy").size.x < _node(ui, "Choose_winter").size.x, "Archive is compact")
 	await _tap_node(ui, "Choose_legacy")
 	_check_eq(_legacy_calls, 1, "earlier settlements open through their own scene")
+	# Since P7 this selector is archived and leads back to the current settlements.
+	_check_eq(_text(ui, "ArchiveHeading"), "Seasonal archive", "P6 selector is named as an archive")
+	await _tap_node(ui, "BackToCurrent")
+	ui.go_back()
+	_check_eq(_current_calls, 2, "button and Android Back return to the current settlements")
+	_check_eq(_quit_calls, 0, "Back on the archived selector never quits")
 	await _tap_node(ui, "Choose_normal")
 	_check_eq(_controller(ui).get_directory(), dir + "/normal", "Normal slot path")
 	_check_eq(_text(ui, "HeaderMonth"), "Mar 1250", "header date")
