@@ -55,13 +55,32 @@ func _run() -> void:
 			_check(controller.is_terminal() and not controller.can_seal(), "terminal challenge")
 			_check_has(_text(ui, "ScenarioTitle"), "Challenge complete", "achievement")
 			_check_eq(_text(ui, "HeaderMonth"), "Mar 1251", "completed in March 1251")
-		_check(_visible(ui, "MonthlyReport"), "saved report available")
-		print("Saved ", key, " ", _text(ui, "ReportText").sha256_text())
+		_check(_node(ui, "MonthlyReport") == null and not _visible(ui, "ReportOverlay"), "no inline report, no popup until asked")
+		_check_eq(_node(ui, "ReportBody").get_child_count(), 0, "no stale report before asking")
+		_check(not _disabled(ui, "LastMonth"), "saved report available after a cold start")
+		await _tap_node(ui, "LastMonth")
+		_check(_visible(ui, "ReportOverlay") and _visible(ui, "ReportClose"), "visible popup")
+		var shown := _report_text(ui)
+		_check_has(shown, "sealed", "popup names the sealed month")
+		_check_has(shown, "Stores", "popup is structured")
+		print("Saved ", key, " ", shown.sha256_text())
+		await _tap_node(ui, "ReportClose")
+		_check(not _visible(ui, "ReportOverlay"), "popup closed")
 		await _tap_node(ui, "Scenarios")
 	_check_eq(_legacy_snapshot(), history, "all earlier generation bytes unchanged")
 	await _unmount(ui)
 	print("cold p6 ", mode[0], ": ", _checks, " checks, ", _failures, " failures")
 	quit(0 if _failures == 0 else 1)
+
+
+## Visible labels of the popup, top to bottom (what the player reads).
+func _report_text(ui) -> String:
+	var parts := PackedStringArray()
+	parts.append(_text(ui, "ReportDate"))
+	for control in _descendants(_node(ui, "ReportBody")):
+		if control is Label and control.is_visible_in_tree() and not (control as Label).text.is_empty():
+			parts.append((control as Label).text)
+	return "\n".join(parts)
 
 
 func _legacy_snapshot() -> Dictionary:

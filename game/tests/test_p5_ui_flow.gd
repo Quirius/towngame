@@ -5,6 +5,8 @@ const P5 := preload("res://app/p5_month_controller.gd")
 ## The retained P5 player scene (the default entry is P6 since that packet).
 const P5_SCENE := "res://ui/p5_main.tscn"
 
+var _current_calls := 0
+
 
 func _run() -> void:
 	_suite = "test_p5_ui_flow"
@@ -13,6 +15,7 @@ func _run() -> void:
 	await _play_heating()
 	await _play_construction()
 	await _failure_and_restart()
+	await _back_navigation()
 	await _layout(BASE, 1.0, Vector4.ZERO)
 	await _layout(DESKTOP_16_9, 1.0, Vector4.ZERO)
 	await _layout(POCO, POCO_SCALE, Vector4(48, 20, 60, 24))
@@ -29,11 +32,51 @@ func _launch(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vect
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir
 	ui.storage_io = io
+	ui.current_handler = _on_current
 	viewport.add_child(ui)
 	await _frames(4)
 	_check(_visible(ui, "ScenarioSelector") and not _visible(ui, "SealButton"), "selector is the opening page")
 	_check(ui.get_controller() == null, "selecting opens no save")
+	_check_eq(_text(ui, "ArchiveHeading"), "Archived settlements", "selector is named as the archive")
+	_check(_visible(ui, "BackToCurrent"), "archive offers a way back")
 	return ui
+
+
+func _on_current() -> void:
+	_current_calls += 1
+
+
+## Back to the current settlements: from the archive selector by button and by
+## Android Back; inside a slot only through Scenarios and its unsaved confirmation.
+func _back_navigation() -> void:
+	var dir := _fresh_dir("p5_back")
+	var ui = await _launch(dir)
+	await _tap_node(ui, "BackToCurrent")
+	_check_eq(_current_calls, 1, "back button leaves the archive")
+	ui.go_back()
+	_check_eq(_current_calls, 2, "Android Back on the archive selector leaves it")
+	await _tap_node(ui, "Choose_heating")
+	await _tap_node(ui, "NavPeople")
+	var wood: int = _controller(ui).get_workforce_plan().jobs.wood
+	await _type_value(ui, "wood", str(wood - 1 if wood > 0 else wood + 1))
+	_check(not _controller(ui).pending_changes().is_empty(), "an unsaved plan exists")
+	var files := _finals(dir + "/heating")
+	ui.go_back()  # People -> Overview
+	_check_eq(ui.current_tab(), 0, "Back leaves the tab first")
+	ui.go_back()
+	await _frames(3)  # let the newly visible confirmation settle its button layout
+	_check(_visible(ui, "ConfirmOverlay") and not _visible(ui, "ScenarioSelector"), "unsaved plan is confirmed before leaving")
+	_check_eq(_current_calls, 2, "no scene change from inside a slot")
+	await _tap_node(ui, "ConfirmCancel")
+	_check(_visible(ui, "SealButton"), "keep planning stays in the slot")
+	await _tap_node(ui, "Scenarios")
+	await _tap_node(ui, "ConfirmOk")
+	_check(_visible(ui, "ScenarioSelector"), "confirmed leave shows the archive selector")
+	_check_eq(_finals(dir + "/heating"), files, "navigation writes and deletes no save")
+	_check_eq(_current_calls, 2, "still in the archive")
+	ui.go_back()
+	_check_eq(_current_calls, 3, "Back from the archive selector returns to current settlements")
+	await _unmount(ui)
 
 
 func _seal_exact(ui) -> void:
@@ -191,7 +234,7 @@ func _failure_and_restart() -> void:
 func _layout(view: Vector2, scale: float, insets: Vector4) -> void:
 	var ui = await _launch(_fresh_dir("p5_layout"), view, scale, insets)
 	var safe := Rect2(insets.x * scale, insets.y * scale, view.x - (insets.x + insets.z) * scale, view.y - (insets.y + insets.w) * scale).grow(1)
-	for button in ["Choose_normal", "Choose_heating", "Choose_construction"]:
+	for button in ["Choose_normal", "Choose_heating", "Choose_construction", "BackToCurrent"]:
 		_check(safe.encloses(_node(ui, button).get_global_rect()), "selector fits " + button)
 	await _tap_node(ui, "Choose_heating")
 	await _seal_exact(ui)

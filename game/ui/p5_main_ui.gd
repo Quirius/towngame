@@ -9,8 +9,12 @@ const DESCRIPTIONS := {
 	"construction": "Finish the Farm and Quarry while meeting household needs every month.",
 }
 
+const CURRENT_SCENE := "res://ui/p6_main.tscn"
+
 var save_root := Scenario.ROOT
 var storage_io: StorageIO
+## Replaces the scene change back to the current settlements (tests).
+var current_handler: Callable = Callable()
 var _selector: Control
 var _settlement: Control
 var _scenario: Scenario
@@ -47,9 +51,11 @@ func _build_selector() -> Control:
 	var heading := _hbox(12)
 	heading.add_child(_icon("home", ThemeScript.ACCENT, 34))
 	heading.add_child(_label("TownGame", "NumberLabel"))
-	heading.add_child(_label("Choose a settlement", "SectionLabel"))
+	heading.add_child(_label("Archived settlements", "SectionLabel", "ArchiveHeading"))
+	heading.add_child(_spacer())
+	heading.add_child(_button("Back to current settlements", "BackToCurrent", _open_current, "normal", "home"))
 	list.add_child(heading)
-	list.add_child(_label("Each settlement saves separately. Choose one to start or continue from its last save.", "MutedLabel", "", true))
+	list.add_child(_label("Earlier test settlements. Each saves separately and is never changed by going back.", "MutedLabel", "", true))
 	for key in Scenario.Slot.TITLES:
 		var card := _card("", "Slot_" + key)
 		var row := _hbox(18)
@@ -143,11 +149,23 @@ func go_back() -> void:
 	if _selector == null:
 		return
 	if _selector.visible:
-		_quit()
+		_open_current()
 	elif _overlay.visible or not _editing_key.is_empty() or _tab != Tab.OVERVIEW:
 		super.go_back()
 	else:
 		_ask_switch()
+
+
+## Leaves the archive for the current settlements by a real scene change. Only
+## reachable from the selector, so no slot is open and nothing is saved or discarded
+## (inside a slot, Scenarios and its unsaved-plan confirmation come first).
+func _open_current() -> void:
+	if _selector == null or not _selector.visible:
+		return
+	if current_handler.is_valid():
+		current_handler.call()
+	else:
+		get_tree().change_scene_to_file(CURRENT_SCENE)
 
 
 func _name_of_slot() -> String:

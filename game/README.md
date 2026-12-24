@@ -5,7 +5,7 @@
 The [approved P6 packet](../docs/P6_SEASONAL_SURVIVAL.md) makes the default [player scene](ui/p6_main.tscn) a seasonal selector with **Normal** (March 1250, endless) and **Hard winter** (October 1250). Overview shows the date, season, this month's exact weather and its food and heating effects, a broad next-season outlook and, in autumn and winter, a short reserve check. Seasons change food per worker and heating demand. Everything else follows P4.
 
 - Hard winter: Seal December, January and February with food and heating fully met. Unchanged, December is short 10 heating wood and the attempt fails. Verified path: in October set Stone 0, Food 10 and Wood 6 on People, then Seal five times; the challenge completes in March 1251.
-- Saves are version 6 generations in `user://towngame/p6/<slot>`. **Earlier settlements** opens the unchanged P5 scene and its `user://towngame/p5/` saves; nothing is migrated. Close and reopen the app to return.
+- Saves are version 6 generations in `user://towngame/p6/<slot>`. The quiet **Archive** button opens the unchanged P5 scene (**Archived settlements**) and its `user://towngame/p5/` saves; nothing is migrated or deleted. **Back to current settlements** (or Android Back on that selector) returns to this selector. **Last month** on Overview opens a scrolling popup with the previous sealed month (weather, stores before and after, household supply, people and homes, labor changes, projects); it reads the saved outcome and never changes the plan.
 - Debug keeps the P4 replay pin `bba281d0` and adds a separate in-memory seasonal replay. `--towngame-replay-diagnostic` prints both.
 
 ```powershell
@@ -13,11 +13,11 @@ The [approved P6 packet](../docs/P6_SEASONAL_SURVIVAL.md) makes the default [pla
 .\scripts\verify_p6.ps1 -Only test_p6_rules,test_p6_persistence,test_p6_ui_flow
 ```
 
-New files: domain/p6_climate.gd, p6_state.gd; app/p6_run_kind.gd, p6_transaction.gd, p6_month_controller.gd, p6_replay_diagnostic.gd; persistence/p6_generation_codec.gd; ui/p6_main.tscn, p6_main_ui.gd, p6_feedback.gd; tests/test_p6_rules.gd, test_p6_persistence.gd, test_p6_ui_flow.gd, p6_cold_reopen.gd. Shared P4 rules, forecast, resolver and envelope decoder gained optional climate modifiers; empty is the historical code path. 32,753 automated checks (21 suites plus cold process checks) and 390 native GPU checks passed; all 32,753 automated checks also passed in the actual checkout. Windows and signed ARM64 v0.6.0/v0.6.1 Android builds verified; physical Android acceptance pending. See the [P6 status](../docs/P6_SEASONAL_SURVIVAL.md#status).
+New files: domain/p6_climate.gd, p6_state.gd; app/p6_run_kind.gd, p6_transaction.gd, p6_month_controller.gd, p6_replay_diagnostic.gd; persistence/p6_generation_codec.gd; ui/p6_main.tscn, p6_main_ui.gd, p6_feedback.gd; tests/test_p6_rules.gd, test_p6_persistence.gd, test_p6_ui_flow.gd, p6_cold_reopen.gd. Shared P4 rules, forecast, resolver and envelope decoder gained optional climate modifiers; empty is the historical code path. 32,753 automated checks (21 suites plus cold process checks) and 390 native GPU checks passed; all 32,753 automated checks also passed in the actual checkout. Windows and signed ARM64 v0.6.0/v0.6.1 Android builds verified. Owner completed Hard winter and confirmed the seasonal replay was shown. The v0.6.2 navigation/report patch passed 33,406 automated checks in staging and the actual checkout and 642 native render checks, Windows and same-signer signed Android export. Only the new archive and report physical retest remains. See the [P6 status](../docs/P6_SEASONAL_SURVIVAL.md#status).
 
 ## P5 player entry and verification (retained)
 
-The [approved P5 packet](../docs/P5_PLAYABLE_LOOP.md) covers the endless Normal settlement, Heating shortage and Construction. The [P5 player scene](ui/p5_main.tscn) was the default until P6 and opens from P6's Earlier settlements card. It shows a compact landscape selector. Pick a settlement to start or resume it. Use People to assign workers, Projects for construction and Economy for costs. Overview shows the objective, the last sealed report, the upcoming forecast and the only Seal button. Scenarios returns to the selector. A confirmed Restart affects only the open settlement.
+The [approved P5 packet](../docs/P5_PLAYABLE_LOOP.md) covers the endless Normal settlement, Heating shortage and Construction. The [P5 player scene](ui/p5_main.tscn) was the default until P6 and opens from P6's Archive button. It shows a compact landscape selector. Pick a settlement to start or resume it. Use People to assign workers, Projects for construction and Economy for costs. Overview shows the objective, the last sealed report, the upcoming forecast and the only Seal button. Scenarios returns to the selector. A confirmed Restart affects only the open settlement.
 
 - Normal keeps the P4 opening and rules. Each P5 settlement has its own version 5 generations in `user://towngame/p5/<scenario>`. The existing P1 through P4 saves and scenes remain separate. No migration.
 - Heating starts with a stalled Farm and a shortage of four units of heating wood. Assign eight Wood workers and Seal three supplied months to recover and complete the original Farm.
@@ -456,4 +456,4 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.4.1-p4 (code 11).
+presets. The current Android preset is v0.6.2-p6 (code 16).
