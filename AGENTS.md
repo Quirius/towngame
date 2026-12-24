@@ -8,7 +8,7 @@ them; never preload the design document or sibling repositories.
 ## Project
 
 Roguelite medieval settlement strategy game in which the player is a Lord making
-monthly decisions. **P1/P2 implementation:** Godot 4.8 typed GDScript in [game/](game/README.md). The fixtures validate monthly transactions, saves and approved resource-accounting rules with provisional quantities. Follow [P1 scope](docs/P1_MONTHLY_TRANSACTION.md) and [P2 scope](docs/P2_RESOURCES_HOUSEHOLDS.md); do not introduce new packet scope without owner review.
+monthly decisions. **P1/P2/P3 implementation:** Godot 4.8 typed GDScript in [game/](game/README.md). The fixtures validate monthly transactions, saves and approved resource-accounting rules with provisional quantities. Follow [P1 scope](docs/P1_MONTHLY_TRANSACTION.md) and [P2 scope](docs/P2_RESOURCES_HOUSEHOLDS.md) and [P3 scope](docs/P3_WORKFORCE_PRODUCTION.md); do not introduce new packet scope without owner review.
 
 ## Design documents
 

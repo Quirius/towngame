@@ -1,20 +1,47 @@
-# TownGame development fixtures: P1 and P2
+# TownGame development fixtures: P1, P2 and P3
 
 P1 is the accepted monthly transaction and save/recovery foundation. P2 is the accepted
 resources and households fixture using provisional quantities, not a fully balanced
 economy. P1 remains runnable for regression. [Approved P1 scope](../docs/P1_MONTHLY_TRANSACTION.md);
 [approved P2 scope](../docs/P2_RESOURCES_HOUSEHOLDS.md).
 
+## P3 core and provisional game UI
+
+Workforce, staffed production, aggregate population, housing capacity and
+bounded migration on the shared transaction framework: `RunTransaction` with
+`P3RunKind`, `GenerationStore` with `P3GenerationCodec`; `P3MonthController`
+(app/p3_month_controller.gd) is the entry point. Rules, timing and exact
+thresholds are documented in domain/p3_rules.gd; every fixture input is a
+provisional knob, not balance. P3 saves use envelope_version "3" / run_kind
+"p3_workforce" in user://towngame/p3_active_run; the controller refuses the P1
+and P2 directories before any access; P1/P2 files in a P3 directory (and P3
+files in theirs) fail closed; no migration. The P3 landscape scene is now the default; P1 and P2 scenes remain runnable. `P3MonthController.get_overview()` is the compact UI data
+model (month, population groups, workforce/capacity/assigned/idle/housing
+workers, stocks with expected changes, unmet needs, housing occupancy and
+pressure, projected migration, next-month workforce, plain warnings, seal
+status); the full month record is the debug trace.
+
+```sh
+godot --headless --path . --import --quit
+godot --headless --path . --script res://tests/test_p3_rules.gd
+godot --headless --path . --script res://tests/test_p3_persistence.gd
+python -I tests/reference/p3_replay_reference.py
+godot --headless --path . --script res://tests/test_p3_ui_flow.gd
+godot --headless --path . --script res://tests/test_p3_ui_touch.gd
+```
+
+P3 core tests use user://p3_tests and UI tests use user://p3_ui_tests. The 100-month golden digest is pinned after independent Godot/Python agreement. See P3 verification below.
+
 ## P2 Stage B (UI)
 
-The main scene is `ui/p2_main.tscn` (`ui/p2_main_ui.gd`): fixed Overview and
+The retained P2 scene is `ui/p2_main.tscn` (`ui/p2_main_ui.gd`): fixed Overview and
 Manage resources navigation, Seal on Overview only, forecast (exact, nothing
 debited) shown apart from the last sealed outcome, two sample claims with an
 explicit per-month reserve override and Restore default protection. All numbers
 are a provisional test fixture. P1 UI (`ui/main.tscn`, `tests/test_ui_flow.gd`)
 is unchanged and still runs the P1 run. Replay status (debug builds) reads
 `P2 replay self-check: MATCH (ef4ea62c)`; `godot --path . -- --towngame-replay-diagnostic`
-prints the P2 digest from the in-memory replay (no controller, no save access).
+printed the P2 digest in the P2 build (no save access); the current CLI runs P3.
 
 ```sh
 godot --headless --path . --script res://tests/test_p2_ui_flow.gd
@@ -54,7 +81,7 @@ independent Godot and Python agreement:
 
 Use Godot 4.8 stable (typed GDScript, GL Compatibility). Open project.godot or run
 from this directory. The Android development package is com.towngame.game
-(ARM64, portrait); the debug build adds a read-only replay self-check in Overview.
+(ARM64, landscape for P3); the Debug menu includes the read-only replay self-check.
 
 ```sh
 godot --headless --path . --import --quit
@@ -182,10 +209,23 @@ not during coasting. Save format and simulation are unchanged.
   P2 physical acceptance passed; scroll-speed tuning deferred to UI polish.
   No P3 implementation before owner packet review; Android landscape next.
 
+## P3 verification and provisional game UI (2026-12-24)
+
+Owner approved unassigned housing labor, persistent assignments and proportional job reductions, linear output, simple migration feedback, and an intuitive landscape interface. See [P3 scope](../docs/P3_WORKFORCE_PRODUCTION.md).
+
+- Default P3 scene: committed HUD, Overview-only Seal, projected resource/settlement changes, warnings, People capacity bars and precise controls, Economy flows, separate Debug for replay, storage, raw ledgers and fixture requests. No final artwork or 3D. Android landscape and responsive 1280x590 logical layout; safe-area margins.
+- 4,403 automated checks pass on final staged source: 1,898 legacy (P2 main-scene assertion recognizes P3 and checks P2 retained), 471 P3 rules, 316 P3 persistence, 1,300 P3 UI flow and 418 P3 UI touch. Real viewport ScreenTouch/ScreenDrag and paired emulated events; no hardware claim. Old P1/P2 replay and saves retained.
+- Replay SHA256 d5c118ee2278f8bc69d9bfc8744f67d5aab24e3bfd7cf3b04bbdbbe564a60a22 independently matches Python after 100 months (50 immigration, 38 emigration, 30 job reduction, 50 unmet needs). Independent first-month accounting, hard workforce limits, Seal and cold reopen passed. Exported Windows replay MATCH (d5c118ee), native RX590 startup/reopen, unchanged P1/P2 generation hashes.
+- RX590 rendered all tabs at 1280x590, 1600x900 and simulated POCO 2772x1280 scale2.166. Final hardship render with simulated safe-area margins: zero fixed offscreen controls; scrollable content with fixed Seal. Accepted inertia reused.
+- Signed APKs com.towngame.game, ARM64, v2/v3 verified, same signer as previous, manifest landscape, no extra permissions:
+  - v0.3.0-p3 code 8: SHA256 F57EEB23C074BBD1D3E56752CA88559B0C580607734E0F6EAF2C2EB4227B14B0.
+  - v0.3.1-p3 code 9: SHA256 220153BB58CD2336EAF9EFC3DC02CD459F5B49B1C30B1DF35814E99E2B1C6EFD.
+- **Physical POCO gate pending:** install 0.3.0 over existing app without uninstalling; P3 is separate. Check landscape, slider and exact number/button edits, forecast, scroll/tap, Seal, cold reopen, then signed 0.3.1 update and retained month/job allocation; Debug MATCH (d5c118ee). Owner assesses interface intuitiveness. No Android emulator, actual phone or IME hardware test claimed. No P4 before acceptance and review.
+
 ## Export
 
 The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.2.3-p2 (code 7).
+presets. The current Android preset is v0.3.1-p3 (code 9).

@@ -17,7 +17,7 @@ supersession in the index rather than deleting the older text.
 ## Project direction
 
 Towngame is a medieval settlement strategy/roguelite design in which the player is a
-Lord managing monthly turns. The approved Godot 4.8 typed GDScript P1/P2 fixtures and tests reside in game/.
+Lord managing monthly turns. The approved Godot 4.8 typed GDScript P1/P2/P3 fixtures and tests reside in game/.
 
 Do not introduce implementation, scaffolding or product scope unless the user asks.
 Do not pull parked systems (design document, "Parked Future Systems") into active
@@ -36,7 +36,7 @@ design work merely because a section exists for them.
 
 ## Testing
 
-- P1/P2 headless suites and build checks are documented in game/README.md. Documentation changes are verified by checking links, content and the diff; see `checks.md`.
+- P1/P2/P3 headless suites and build checks are documented in game/README.md. Documentation changes are verified by checking links, content and the diff; see `checks.md`.
 - A check that does not run, or that matches nothing, is not a pass.
 - Report what was checked and what remains unverified.
 

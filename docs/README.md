@@ -14,7 +14,8 @@ linked document.
 | [Status](status.md) | Recorded baseline and current design state |
 | [Initial setup](INITIAL_SETUP.md) | Why the documentation is structured this way |
 | [Development roadmap](DEVELOPMENT_ROADMAP.md) | Proposed milestones, feature detailing workflow and acceptance gates |
-| [P1/P2 implementation](../game/README.md) | Build, tests, validation evidence and known limits |
+| [P1/P2/P3 implementation](../game/README.md) | Build, tests, validation evidence and known limits |
+| [P3 workforce and production](P3_WORKFORCE_PRODUCTION.md) | Approved P3 rules, UI and acceptance |
 | [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md) | Approved P2 mechanics, fixture boundaries, acceptance |
 | [P1 technical plan](P1_MONTHLY_TRANSACTION.md) | Approved M0 stack and monthly transaction packet |
 | [The design](TOWNGAME_DESIGN.md) | The authoritative Towngame design itself |

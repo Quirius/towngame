@@ -4,7 +4,7 @@ A town game.
 
 ## Status
 
-P1 monthly transaction fixture accepted. P2 resource and household fixture is implemented in [game/](game/README.md) (Godot 4.8 typed GDScript). Windows and signed Android exports verified; owner accepted physical Android v0.2.3 controls, momentum, replay and saved-state update. Next: P3 workforce and production review. See [P2 scope](docs/P2_RESOURCES_HOUSEHOLDS.md).
+P1 monthly transaction fixture accepted. P2 resource and household fixture is implemented in [game/](game/README.md) (Godot 4.8 typed GDScript). Windows and signed Android exports verified; owner accepted physical Android v0.2.3 controls, momentum, replay and saved-state update. P3 workforce and production is implemented with a provisional landscape game UI; local tests and exports passed, physical POCO acceptance pending. See [P3 scope](docs/P3_WORKFORCE_PRODUCTION.md).
 
 The authoritative design context is
 [docs/TOWNGAME_DESIGN.md](docs/TOWNGAME_DESIGN.md). Do not read it whole —

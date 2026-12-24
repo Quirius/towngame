@@ -11,15 +11,17 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame production project (P2: resources and households on the P1 monthly transaction; provisional test fixture, not the final economy). The P1 scene ui/main.tscn is retained for regression."
+config/description="TownGame production project (P3: landscape game UI over the workforce, production and population rules; provisional test fixture, not the final economy). The P1 scene ui/main.tscn and the P2 scene ui/p2_main.tscn are retained for regression."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p2_main.tscn"
+run/main_scene="res://ui/p3_main.tscn"
 
 [display]
 
-window/size/viewport_width=960
-window/size/viewport_height=720
-window/handheld/orientation=1
+window/size/viewport_width=1280
+window/size/viewport_height=590
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
 
 [rendering]
 

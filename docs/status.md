@@ -1,16 +1,16 @@
 # Current state
 
-Load when assessing current work or a matching problem. Reviewed 2026-12-23 against
+Load when assessing current work or a matching problem. Reviewed 2026-12-24 against
 the repository; per-system design status lives only in the
 [system table](DESIGN_INDEX.md#system-table) and is not repeated here.
 
-- Branch `main`, remote `origin`; no tags. The repository holds the authoritative design and the P1/P2 Godot source and eight suites under [game/](../game/README.md). The existing CI automation is the Project HQ freshness check (`scripts/check_project_hq_freshness.py`,
+- Branch `main`, remote `origin`; no tags. The repository holds the authoritative design and the P1/P2/P3 Godot source and twelve suites under [game/](../game/README.md). The existing CI automation is the Project HQ freshness check (`scripts/check_project_hq_freshness.py`,
   run by `.github/workflows/project-hq-freshness.yml`, tested in `.github/tests/`).
 
 - Design progress: Systems 01–22 are mostly settled at design-principle level. Exact
   feature details and balancing remain open; Godot 4.8 with typed GDScript is approved. System 23
   is explicitly deferred until near completion. Next step:
-  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 and P1 acceptance passed; owner confirmed physical Android v0.1.2 controls, committed save/reopen and matching replay. [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md) approved, implemented and accepted; all local checks and exports passed. Owner confirmed v0.2.3 physical swipe momentum, replay MATCH and sealed month/claim retained after signed update; scroll speed tuning deferred to later UI polish. Next is P3 workforce and production review, not implementation; Android landscape is the next-packet target.
+  [Development roadmap](DEVELOPMENT_ROADMAP.md), milestone sequence approved; M0 and P1 acceptance passed; owner confirmed physical Android v0.1.2 controls, committed save/reopen and matching replay. [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md) approved, implemented and accepted; all local checks and exports passed. Owner confirmed v0.2.3 physical swipe momentum, replay MATCH and sealed month/claim retained after signed update; scroll speed tuning deferred to later UI polish. Owner approved and implemented [P3 workforce and production](P3_WORKFORCE_PRODUCTION.md) including landscape and a more intuitive provisional UI. Local tests, replay, desktop startup and signed Android exports verified. Next: physical POCO acceptance; no P4 before review.
 
 - Documentation set: root `AGENTS.md` (shared agent instructions; `CLAUDE.md` imports
   it), `README.md`, `docs/README.md` (documentation map), `docs/agent-project-rules.md`
