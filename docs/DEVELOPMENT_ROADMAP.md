@@ -1,7 +1,7 @@
 # TownGame development roadmap
 
 **Roadmap reviewed and approved at principle level - 2026-12-21.** The 22 base systems are mostly settled. The milestone order is accepted, not a feature lock, deadline or implementation claim. The [living design](TOWNGAME_DESIGN.md) remains
-authoritative, including the accepted revisions and its unresolved detail. Godot 4.8 with typed GDScript was approved on 2026-12-22 following M0 validation. P1 and P2 fixtures passed physical Android acceptance; P3 workforce and production is implemented, awaiting physical POCO acceptance. See [P1 technical plan](P1_MONTHLY_TRANSACTION.md) and [implementation evidence](../game/README.md).
+authoritative, including the accepted revisions and its unresolved detail. Godot 4.8 with typed GDScript was approved on 2026-12-22 following M0 validation. P1 and P2 fixtures passed physical Android acceptance; P3 workforce and production is implemented and accepted by the owner. See [P1 technical plan](P1_MONTHLY_TRANSACTION.md) and [implementation evidence](../game/README.md).
 
 ## Owner-approved roadmap boundaries
 
@@ -97,8 +97,8 @@ tie-breaking should be specified when a packet needs them and tuned in play.
 
 ## Next review
 
-M0 engine validation and selection and [P1 monthly transaction and saved state](P1_MONTHLY_TRANSACTION.md) are complete. Owner approved [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md); implementation, desktop/export checks and physical Android v0.2.3 acceptance passed. Quantities remain provisional fixtures, not a balanced economy. Owner approved [P3 workforce and production](P3_WORKFORCE_PRODUCTION.md) and revised provisional game UI; implementation, local checks and signed exports passed. Physical POCO acceptance remains pending; P4 requires separate review.
+M0 engine validation and selection and [P1 monthly transaction and saved state](P1_MONTHLY_TRANSACTION.md) are complete. Owner approved [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md); implementation, desktop/export checks and physical Android v0.2.3 acceptance passed. Quantities remain provisional fixtures, not a balanced economy. Owner approved [P3 workforce and production](P3_WORKFORCE_PRODUCTION.md) and revised provisional game UI; implementation, local checks and signed exports passed. Owner accepted the physical P3 build and improved UI on 2026-12-24. Next is P4 projects and AP scope review; implementation requires separate owner approval.
 
-**Android presentation:** owner requested landscape for future releases on 2026-12-23; P2 keeps the verified portrait fixture, and P3 targets landscape and validates layout and engine touch input, with physical device acceptance pending. Owner accepted inertial scrolling and deferred scroll speed tuning to later UI polish. Keep Android text/UI only; future Windows 3D remains separate.
+**Android presentation:** owner requested landscape for future releases on 2026-12-23; P2 keeps the verified portrait fixture, and P3 targets landscape and validates layout and engine touch input, with physical device acceptance reported by the owner. Owner accepted inertial scrolling and deferred scroll speed tuning to later UI polish. Keep Android text/UI only; future Windows 3D remains separate.
 
 Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.

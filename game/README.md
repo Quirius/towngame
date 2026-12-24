@@ -220,7 +220,7 @@ Owner approved unassigned housing labor, persistent assignments and proportional
 - Signed APKs com.towngame.game, ARM64, v2/v3 verified, same signer as previous, manifest landscape, no extra permissions:
   - v0.3.0-p3 code 8: SHA256 F57EEB23C074BBD1D3E56752CA88559B0C580607734E0F6EAF2C2EB4227B14B0.
   - v0.3.1-p3 code 9: SHA256 220153BB58CD2336EAF9EFC3DC02CD459F5B49B1C30B1DF35814E99E2B1C6EFD.
-- **Physical POCO gate pending:** install 0.3.0 over existing app without uninstalling; P3 is separate. Check landscape, slider and exact number/button edits, forecast, scroll/tap, Seal, cold reopen, then signed 0.3.1 update and retained month/job allocation; Debug MATCH (d5c118ee). Owner assesses interface intuitiveness. No Android emulator, actual phone or IME hardware test claimed. No P4 before acceptance and review.
+- **Physical POCO test procedure:** install 0.3.0 over existing app without uninstalling; P3 is separate. Check landscape, slider and exact number/button edits, forecast, scroll/tap, Seal, cold reopen, then signed 0.3.1 update and retained month/job allocation; Debug MATCH (d5c118ee). Owner assesses interface intuitiveness. No Android emulator, actual phone or IME hardware test claimed. Owner accepted P3 on 2026-12-24 after receiving this test procedure, reporting that everything seemed in order and the UI was much better. This records the owner's overall acceptance; individual on-device checks were not independently observed. No P4 before separate scope review.
 
 ## Export
 
