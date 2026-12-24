@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M1 - P3 workforce and production review"
+phase: "M1 - P3 physical Android acceptance"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Review P3 workforce and production scope with owner and validate Android landscape as part of the next approved packet; do not start implementation before approval."
-updated_at: "2026-12-23T17:17:41Z"
+next_action: "Owner tests landscape P3 controls, forecast, Seal/reopen, signed update and UI intuitiveness; review P4 only after acceptance."
+updated_at: "2026-12-24T01:09:23Z"
 source:
   branch: "main"
-  commit: "fc6a6a222a4f2f4063b4742fb4aa1c297ee63e85"
-  verified_at: "2026-12-23T17:17:41Z"
+  commit: "4d15c91c0d51ea79f59ea5296efaab57b52a9036"
+  verified_at: "2026-12-24T01:09:23Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -24,11 +24,12 @@ summary:
     - "P1 899/899 checks, Windows replay/startup and signed ARM64 v0.1.2 update verified; owner confirmed physical phone controls, cold reopen and replay MATCH 178d7ed9."
     - "P2 scope approved: net stockpile/top-ups, default household protection, deliberate override, normal-priority housing and fresh isolated fixture."
     - "P2 v0.2.3 accepted; all 1,897 checks pass, Windows replay/startup and signed Android export verified; owner confirmed controls, scroll momentum, replay MATCH and sealed month/claim retained across signed update."
+    - "P3 approved and implemented: spare housing labor, persistent jobs with proportional loss, linear production, simple migration feedback; intuitive landscape game UI and separate Debug. All 4,403 checks passed in staging and checkout; independent replay MATCH d5c118ee, Windows and signed ARM64 exports verified."
   in_progress:
-    - "Next: P3 workforce and production packet review; no implementation authorized yet."
+    - "P3 v0.3.0 and signed update v0.3.1 delivered; owner physical POCO acceptance pending."
   blockers: []
   open_questions:
-    - "P3 workforce and production details and Android landscape layout are for owner review. Scroll-speed tuning deferred to later UI polish."
+    - "Physical POCO gate for P3: landscape touch, workforce/forecast, Seal/reopen and signed update, UI intuitiveness. Scroll-speed tuning deferred to later UI polish."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -71,3 +72,9 @@ evidence:
   - path: "game/README.md"
     ref: "fc6a6a222a4f2f4063b4742fb4aa1c297ee63e85"
     note: "Owner confirmed physical P2 acceptance on 2026-12-23; scroll speed tuning deferred."
+  - path: "docs/P3_WORKFORCE_PRODUCTION.md"
+    ref: "4d15c91c0d51ea79f59ea5296efaab57b52a9036"
+    note: "Owner-approved P3 scope and revised interface requirements."
+  - path: "game/README.md"
+    ref: "4d15c91c0d51ea79f59ea5296efaab57b52a9036"
+    note: "P3 implementation, 4,403 checks, independent replay, actual Windows and signed landscape APKs verified; physical acceptance pending."

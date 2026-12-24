@@ -218,6 +218,17 @@ decisions:
         ref: "84628dc1f25eac5c5c5cc4adbb4341c99fb277d4"
         note: "P1 implementation evidence, physical device gate remains open; no new game rules."
 
+  - id: "towngame-decision-021"
+    title: "P3 workforce, production and provisional game interface"
+    context: "Owner reviewed P3 and asked to replace the text-heavy test harness with an intuitive landscape game interface."
+    state: "resolved"
+    resolution: "Automatic housing uses only unassigned labor; persistent jobs, idle first and proportional reductions when workforce shrinks; linear production up to capacity; simple housing and needs migration feedback. Conventional landscape interface with committed HUD, visible forecasts and warnings, separate Debug; fixture rates provisional; no P4 or detailed demographics."
+    decided_at: "2026-12-24T00:12:44Z"
+    evidence:
+      - path: "docs/P3_WORKFORCE_PRODUCTION.md"
+        ref: "4d15c91c0d51ea79f59ea5296efaab57b52a9036"
+        note: "Owner-approved P3 design and revised UI scope."
+
 ---
 
 # TownGame decisions
