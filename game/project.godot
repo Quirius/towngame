@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame M1 settlement sandbox and recovery challenges. P1, P2, P3 and P4 scenes retained for regression."
+config/description="TownGame seasonal settlement and winter survival challenge. M1 settlements and the P1, P2, P3, P4 and P5 scenes are retained."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p5_main.tscn"
+run/main_scene="res://ui/p6_main.tscn"
 
 [display]
 

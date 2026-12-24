@@ -14,7 +14,9 @@ linked document.
 | [Status](status.md) | Recorded baseline and current design state |
 | [Initial setup](INITIAL_SETUP.md) | Why the documentation is structured this way |
 | [Development roadmap](DEVELOPMENT_ROADMAP.md) | Proposed milestones, feature detailing workflow and acceptance gates |
-| [P1/P2/P3/P4 implementation](../game/README.md) | Build, tests, validation evidence and known limits |
+| [P1–P6 implementation](../game/README.md) | Build, tests, validation evidence and known limits |
+| [P6 seasonal survival](P6_SEASONAL_SURVIVAL.md) | Approved calendar, seasonal effects, winter challenge, saves and verification |
+| [P5 playable loop](P5_PLAYABLE_LOOP.md) | Approved slots, challenges, reports and acceptance |
 | [P4 projects and AP](P4_PROJECTS_AP.md) | Approved construction/AP rules, interface and acceptance |
 | [P3 workforce and production](P3_WORKFORCE_PRODUCTION.md) | Approved P3 rules, UI and acceptance |
 | [P2 resources and households](P2_RESOURCES_HOUSEHOLDS.md) | Approved P2 mechanics, fixture boundaries, acceptance |

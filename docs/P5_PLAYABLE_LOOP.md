@@ -1,6 +1,6 @@
 # P5 playable loop and feedback
 
-**Owner-approved M1 scope, 2026-12-24.** P5 adds a selectable endless sandbox and two fixed challenges to the [P4 project rules](P4_PROJECTS_AP.md) and [P3 workforce model](P3_WORKFORCE_PRODUCTION.md). The [roadmap](DEVELOPMENT_ROADMAP.md) places survival and progression in M2. P5 introduces no scoring, defeat screen, seasons, crises, politics, new resource rules or 3D presentation. Values remain provisional.
+**Owner-approved M1 scope, 2026-12-24.** P5 adds a selectable endless sandbox and two fixed challenges to the [P4 project rules](P4_PROJECTS_AP.md) and [P3 workforce model](P3_WORKFORCE_PRODUCTION.md). The [roadmap](DEVELOPMENT_ROADMAP.md) places survival and progression in M2. P5 introduces no scoring, defeat screen, seasons, crises, politics, new resource rules or 3D presentation. Values remain provisional. Since [P6](P6_SEASONAL_SURVIVAL.md), the default entry is the seasonal selector. This P5 scene and its saves open unchanged from **Earlier settlements**.
 
 ## What to play
 

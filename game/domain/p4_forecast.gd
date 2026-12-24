@@ -23,10 +23,11 @@ var _inputs: Dictionary = {}
 var _text: String = ""
 
 
-static func project(baseline: StateScript, plan: FrozenPlanScript) -> P4Forecast:
+## modifiers: optional climate modifiers (P4Rules.validate_modifiers); empty = P4.
+static func project(baseline: StateScript, plan: FrozenPlanScript, modifiers: Dictionary = {}) -> P4Forecast:
 	var forecast := P4Forecast.new()
 	var errors: Array[String] = []
-	var record := simulate_month(baseline, plan, errors)
+	var record := simulate_month(baseline, plan, errors, modifiers)
 	if record.is_empty():
 		forecast._errors = errors
 		return forecast
@@ -40,7 +41,7 @@ static func project(baseline: StateScript, plan: FrozenPlanScript) -> P4Forecast
 
 ## Validates baseline and plan binding/choices and returns the month record
 ## (P4Rules.simulate), or {} after appending to errors.
-static func simulate_month(baseline: StateScript, plan: FrozenPlanScript, errors: Array[String]) -> Dictionary:
+static func simulate_month(baseline: StateScript, plan: FrozenPlanScript, errors: Array[String], modifiers: Dictionary = {}) -> Dictionary:
 	if baseline == null or plan == null:
 		errors.append("p4: baseline and plan are required")
 		return {}
@@ -57,7 +58,7 @@ static func simulate_month(baseline: StateScript, plan: FrozenPlanScript, errors
 	if not problems.is_empty():
 		errors.append_array(problems)
 		return {}
-	return RulesScript.simulate(baseline.to_opening(), baseline.fixture_inputs, RulesScript.plan_from_choices(choices, project_ids), errors)
+	return RulesScript.simulate(baseline.to_opening(), baseline.fixture_inputs, RulesScript.plan_from_choices(choices, project_ids), errors, modifiers)
 
 
 func is_ok() -> bool:

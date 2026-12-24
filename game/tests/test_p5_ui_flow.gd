@@ -2,12 +2,14 @@ extends "res://tests/p4_ui_test_base.gd"
 ## Mount the configured player scene, with only save location and viewport
 ## injected. Use the same paired touch and emulated mouse stream as P4.
 const P5 := preload("res://app/p5_month_controller.gd")
+## The retained P5 player scene (the default entry is P6 since that packet).
+const P5_SCENE := "res://ui/p5_main.tscn"
 
 
 func _run() -> void:
 	_suite = "test_p5_ui_flow"
 	_check(ResourceLoader.exists("res://ui/p4_main.tscn"), "P4 remains loadable")
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p5_main.tscn", "player entry")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p6_main.tscn", "player entry is P6; P5 retained")
 	await _play_heating()
 	await _play_construction()
 	await _failure_and_restart()
@@ -22,7 +24,7 @@ func _launch(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vect
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(view)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load(P5_SCENE)
 	var ui = scene.instantiate()
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir

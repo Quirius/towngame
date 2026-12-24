@@ -128,6 +128,11 @@ const STATUS_STALLED := "stalled"
 const STATUS_PROGRESSED := "progressed"
 const STATUS_COMPLETED := "completed"
 
+## Optional per-month climate modifiers (P6 seasons). An empty dictionary is
+## the historical P4 rule set exactly; see validate_modifiers().
+const MODIFIER_KEYS := ["food_output_pct", "heating_need_pct"]
+const MODIFIER_PCT_MAX := 1000
+
 const STOCK_MAX := P3RulesScript.STOCK_MAX
 const JOB_CAPACITY_MAX := P3RulesScript.JOB_CAPACITY_MAX
 const UNIT_COST_MAX := P3RulesScript.UNIT_COST_MAX
@@ -477,6 +482,40 @@ static func validate_inputs(inputs: Variant) -> Array[String]:
 	return errors
 
 
+## Climate modifiers of one month. Empty = no change (historical P4). Otherwise
+## exactly {food_output_pct (1..MODIFIER_PCT_MAX), heating_need_pct
+## (0..MODIFIER_PCT_MAX)}:
+##   food job output = floor(workers * output_per_worker * food_output_pct / 100)
+##   heating need    = ceil(people * need_per_100_people.heating * heating_need_pct / 10000)
+## Each is one rounding of the aggregate; 100/100 reproduces the defaults
+## exactly. Other jobs, the food need and every other rule are unchanged.
+static func validate_modifiers(modifiers: Variant) -> Array[String]:
+	var errors: Array[String] = []
+	if typeof(modifiers) != TYPE_DICTIONARY:
+		errors.append("modifiers: expected a dictionary")
+		return errors
+	var d: Dictionary = modifiers
+	if d.is_empty():
+		return errors
+	if d.size() != MODIFIER_KEYS.size() or not d.has_all(MODIFIER_KEYS):
+		errors.append("modifiers: expected exactly keys %s" % [MODIFIER_KEYS])
+		return errors
+	for key in MODIFIER_KEYS:
+		var low := 1 if key == "food_output_pct" else 0
+		if typeof(d[key]) != TYPE_INT or d[key] < low or d[key] > MODIFIER_PCT_MAX:
+			errors.append("modifiers.%s: must be an integer %d..%d" % [key, low, MODIFIER_PCT_MAX])
+	return errors
+
+
+## floor(value * pct / 100) for non-negative value and pct; empty on overflow.
+@warning_ignore("integer_division")
+static func _scaled_output(value: int, pct: int) -> PackedInt64Array:
+	var product := checked_mul(value, pct)
+	if product.is_empty():
+		return product
+	return PackedInt64Array([product[0] / 100])
+
+
 ## Job capacity with the bonuses of completed buildings (inputs and
 ## buildings must be valid).
 static func effective_capacity(inputs: Dictionary, buildings: Dictionary) -> Dictionary:
@@ -684,9 +723,11 @@ static func allocation_order(opening: Dictionary, plan: Dictionary) -> Array:
 ## The single monthly simulation (see header). Returns the month record
 ## (record_schema(); ints in memory) or {} after appending to errors when an
 ## input is invalid, the plan breaks a limit or a value would leave its range.
-## Inputs are not mutated.
-static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, errors: Array[String]) -> Dictionary:
-	var problems := validate_inputs(inputs)
+## Inputs are not mutated. modifiers: validate_modifiers(); empty = P4.
+static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, errors: Array[String], modifiers: Dictionary = {}) -> Dictionary:
+	var problems := validate_modifiers(modifiers)
+	if problems.is_empty():
+		problems = validate_inputs(inputs)
 	if problems.is_empty():
 		problems = validate_opening(opening, inputs)
 	if problems.is_empty():
@@ -715,6 +756,8 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 	for job in JOB_IDS:
 		var count: int = pl["assignments"][job]
 		var made := checked_mul(count, inputs["job_output_per_worker"][job])
+		if not made.is_empty() and not modifiers.is_empty() and P3RulesScript.JOB_RESOURCES[job] == "food":
+			made = _scaled_output(made[0], modifiers["food_output_pct"])
 		if made.is_empty():
 			errors.append("simulation: %s output out of range" % job)
 			return {}
@@ -778,6 +821,12 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 				errors.append("simulation: %s need out of range" % need)
 				return {}
 			var required := P3RulesScript.ceil_div(demand[0], 100)
+			if not modifiers.is_empty() and need == "heating":
+				var heat := checked_mul(demand[0], modifiers["heating_need_pct"])
+				if heat.is_empty():
+					errors.append("simulation: heating need out of range")
+					return {}
+				required = P3RulesScript.ceil_div(heat[0], 10000)
 			var supplied: int = mini(required, available[r])
 			var by_default: int = mini(required, unreserved[r])
 			available[r] -= supplied
@@ -1061,8 +1110,9 @@ static func record_text(record: Dictionary) -> String:
 ## Checks a decoded outcome against the state it produced: the record is
 ## recomputed from its own opening values and plan with the state's fixture
 ## inputs and must match exactly, and its closing values must be the state's.
-## Returns problems; empty when consistent.
-static func check_outcome(outcome: Dictionary, state: Variant) -> Array[String]:
+## Returns problems; empty when consistent. modifiers are the exact climate
+## modifiers the month was resolved with (empty for P4).
+static func check_outcome(outcome: Dictionary, state: Variant, modifiers: Dictionary = {}) -> Array[String]:
 	var errors: Array[String] = []
 	if outcome["to_month"] != state.month or outcome["from_month"] != state.month - 1 or outcome["generation"] != state.generation:
 		errors.append("outcome: month/generation do not match saved state")
@@ -1074,7 +1124,7 @@ static func check_outcome(outcome: Dictionary, state: Variant) -> Array[String]:
 	if record["opening"]["month"] != state.month - 1:
 		errors.append("outcome: opening month does not match")
 		return errors
-	var recomputed := simulate(record["opening"], state.fixture_inputs, record["plan"], errors)
+	var recomputed := simulate(record["opening"], state.fixture_inputs, record["plan"], errors, modifiers)
 	if recomputed.is_empty():
 		return errors
 	if record_text(recomputed) != record_text(record):

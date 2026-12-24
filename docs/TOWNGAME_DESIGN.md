@@ -3388,3 +3388,15 @@ Preserve System 21's optional finance model: always-breakable loans/political co
 **Trello roadmap is secondary and should be updated only when the user explicitly requests it.** The user requested an update at this System 21 checkpoint. Do not silently synchronize on later design turns.
 
 This is the authoritative Towngame rolling document. Future snapshots should retain all earlier decisions, superseding revisions, statuses, unresolved issues and historical design context.
+
+# Accepted Revisions After M1
+
+## Accepted revision — Calendar, seasons and run pacing (P6)
+
+**Status: Accepted (owner-approved P6 packet, 2026-12-24).** Refines Decision 001 without superseding it. Numbers are provisional; packet rules and fixtures live in [P6 seasonal survival](P6_SEASONAL_SURVIVAL.md).
+
+- **Calendar.** Named Gregorian-style months January–December. Temperate European seasons: spring March–May, summer June–August, autumn September–November, winter December–February. The calendar year rolls at January. A normal run starts in **March 1250** and has no hard end date. The run's own month count stays independent of the date for all existing arithmetic, projects, objectives and save tokens.
+- **Variable seasons.** Each month has a severity (`mild`, `normal`, `severe`) inside its season's outlook (`mild`, `typical`, `harsh`), so two winters need not behave identically. Seasons and severity change food produced per worker and heating demand, not the number of workers. Other systemic modifiers named in Decision 001 stay future work.
+- **Information.** The current month's weather and effects are known exactly before planning and are part of the exact forecast. Planning, reloading and retrying never change them. Future months show only a broad outlook for the next season, never precise values. Later Legacy, research or specialist unlocks may tier even the broad outlook; that tiering is deferred and not yet designed.
+- **Pacing targets for M2 full-run balancing (soft, not deadlines).** Novice 2–3 years (24–36 turns); experienced 4–6 years (48–72); maxed-Legacy expert 8–10 years (96–120); exceptional runs 12+ years.
+- **Not yet included.** P6 has no automatic collapse, scoring, Legacy or progression. Decision 007, Decision 010 and System 16 remain the homes for those rules.

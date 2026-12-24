@@ -139,7 +139,9 @@ static func seal_payload(payload: Dictionary) -> String:
 	return P1EnvelopeScript.seal_payload(payload)
 
 
-static func decode(text: String) -> P4GenerationEnvelope:
+## modifiers: climate modifiers the saved month was resolved with (P6 only;
+## empty for every P4 file, which is the historical decoder exactly).
+static func decode(text: String, modifiers: Dictionary = {}) -> P4GenerationEnvelope:
 	var envelope := P4GenerationEnvelope.new()
 	envelope._text = text
 	if text.length() > MAX_FILE_BYTES:
@@ -197,7 +199,7 @@ static func decode(text: String) -> P4GenerationEnvelope:
 		var outcome: Variant = WireScript.from_wire(d["outcome"], RulesScript.outcome_schema(), "outcome", errors)
 		if typeof(outcome) == TYPE_NIL:
 			return envelope._fail_all(errors)
-		errors = RulesScript.check_outcome(outcome, state)
+		errors = RulesScript.check_outcome(outcome, state, modifiers)
 		if not errors.is_empty():
 			return envelope._fail_all(errors)
 		envelope._outcome = outcome

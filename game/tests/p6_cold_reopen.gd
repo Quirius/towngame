@@ -1,0 +1,73 @@
+extends "res://tests/p4_ui_test_base.gd"
+## Run twice in different processes with the SAME new, disposable user data,
+## after tests/p5_cold_reopen.gd. No path override on the player scene. Never
+## touch an existing player run. The P4 and P5 saves must stay byte-identical.
+const P6 := preload("res://app/p6_month_controller.gd")
+const P5 := preload("res://app/p5_month_controller.gd")
+const LEGACY := ["user://towngame/p4_active_run", "user://towngame/p5/normal", "user://towngame/p5/heating", "user://towngame/p5/construction"]
+
+
+func _run() -> void:
+	var base := OS.get_environment("TOWNGAME_TEST_ROOT").replace("\\", "/").simplify_path()
+	var actual := OS.get_user_data_dir().replace("\\", "/").simplify_path()
+	var mode := OS.get_cmdline_user_args()
+	if base.is_empty() or not base.get_file().begins_with("verify-") or not actual.begins_with(base + "/") \
+			or mode.size() != 1 or mode[0] not in ["create", "reopen"]:
+		printerr("Cold verification requires the isolated verification script.")
+		quit(1)
+		return
+	var create := mode[0] == "create"
+	if create and DirAccess.dir_exists_absolute(P6.ROOT):
+		printerr("Expected no P6 saves in the disposable user directory.")
+		quit(1)
+		return
+	if create and not DirAccess.dir_exists_absolute("user://towngame/p5/normal"):
+		# Focused runs: make a genuine earlier P5 settlement in the disposable data.
+		var earlier := P5.new("normal")
+		_check(earlier.open() and earlier.seal(earlier.get_seal_token()), "create earlier P5 settlement")
+	var history := _legacy_snapshot()
+	_check(not history.is_empty(), "earlier saves present")
+	print("legacy ", JSON.stringify(history, "", true).sha256_text())
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(BASE)
+	root.add_child(viewport)
+	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var ui = scene.instantiate()
+	viewport.add_child(ui)
+	await _frames(3)
+	for key in ["normal", "winter"]:
+		await _tap_node(ui, "Choose_" + key)
+		var controller: P6 = ui.get_controller()
+		_check_eq(controller.get_directory(), P6.ROOT + "/" + key, "real slot path")
+		if create:
+			_check(controller.get_last_outcome().is_empty(), "fresh opening, no old report")
+			if key == "winter":
+				await _tap_node(ui, "NavPeople")
+				await _type_value(ui, "stone", "0")
+				await _type_value(ui, "food", "10")
+				await _type_value(ui, "wood", "6")
+			for i in (1 if key == "normal" else 5):
+				_check(await _seal_via_ui(ui), "seal visible")
+		if key == "normal":
+			_check_eq(_text(ui, "HeaderMonth"), "Apr 1250", "Normal reopened in April 1250")
+			_check(controller.can_seal(), "Normal continues")
+		else:
+			_check(controller.is_terminal() and not controller.can_seal(), "terminal challenge")
+			_check_has(_text(ui, "ScenarioTitle"), "Challenge complete", "achievement")
+			_check_eq(_text(ui, "HeaderMonth"), "Mar 1251", "completed in March 1251")
+		_check(_visible(ui, "MonthlyReport"), "saved report available")
+		print("Saved ", key, " ", _text(ui, "ReportText").sha256_text())
+		await _tap_node(ui, "Scenarios")
+	_check_eq(_legacy_snapshot(), history, "all earlier generation bytes unchanged")
+	await _unmount(ui)
+	print("cold p6 ", mode[0], ": ", _checks, " checks, ", _failures, " failures")
+	quit(0 if _failures == 0 else 1)
+
+
+func _legacy_snapshot() -> Dictionary:
+	var snapshot := {}
+	for directory in LEGACY:
+		if DirAccess.dir_exists_absolute(directory):
+			for file in DirAccess.get_files_at(directory):
+				snapshot[directory + "/" + file] = FileAccess.get_sha256(directory + "/" + file)
+	return snapshot

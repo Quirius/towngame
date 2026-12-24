@@ -21,13 +21,14 @@ listed under [Known numbering hazards](#known-numbering-hazards).
 
 ## Current work
 
-Resume at [the approved development roadmap](DEVELOPMENT_ROADMAP.md). Systems 01–22 are mostly settled at principle level; exact feature detailing and balancing remain open. System 23 is deferred.
+Resume at [the approved development roadmap](DEVELOPMENT_ROADMAP.md). Systems 01–22 are mostly settled at principle level; exact feature detailing and balancing remain open. System 23 is deferred. M2 began with the approved [P6 seasonal survival packet](P6_SEASONAL_SURVIVAL.md).
 
 ## Topic map
 
 | Topic | Section | Line |
 | --- | --- | --- |
 | Time, turns, seasons, run structure | Decision 001 — Time and Run Structure | 77 |
+| Calendar, March 1250 start, climate outlook, run pacing targets | Accepted revision — Calendar, seasons and run pacing (P6) | 3394 |
 | Player role, Lord, ruling chamber | Decision 002 — Player Role and Presentation Frame | 99 |
 | Action Points, monthly planning | Decision 003 — Monthly Planning and Action Points | 119 |
 | Population, workforce, aging, specialists | Decision 004 — Population and Workforce | 271 |
@@ -74,6 +75,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Church–Lord relationship and pilgrimage | Accepted System 18A–18E consolidation | 1876 |
 | Military and tributary rules | Accepted System 22A–22K consolidation | 3350 |
 | Household and material allocation | Resource shortages and project priority | 181 |
+| Calendar, seasons, outlook information and pacing (refines Decision 001) | Accepted revision — Calendar, seasons and run pacing (P6) | 3394 |
 
 ## System table
 
@@ -82,7 +84,7 @@ top of TOWNGAME_DESIGN.md. These are design statuses, not working software.
 
 | System | Section line | Status | Notes |
 | --- | --- | --- | --- |
-| 01 | 77 | Mostly settled | — |
+| 01 | 77 | Mostly settled | Calendar and seasons revision at line 3394 |
 | 02 | 99 | Mostly settled | — |
 | 03 | 119 | Mostly settled | — |
 | 04 | 271 | Mostly settled | Exact balance open |
@@ -144,6 +146,7 @@ numbers in the design document.
 - **`# Later Design Systems` (line 1369)** is an unnumbered top-level tier between
   `##` sections and is not in the status snapshot.
 - **System 23 is deferred and absent from the numbered top status snapshot**; Systems 01–22 have settled design principles.
+- **`# Accepted Revisions After M1` (line 3392)** is an unnumbered top-level tier appended after `# Continuation Point` so earlier line numbers stay valid.
 - **Resolved:** the `#### Decision 019D` heading (line 2897) used to wrap across two
   source lines; it is now a single line.
 

@@ -22,9 +22,10 @@ const ResolutionScript := preload("res://domain/p4_resolution.gd")
 const MonthStateScript := preload("res://domain/month_state.gd")
 
 
-static func resolve(baseline: StateScript, plan: FrozenPlanScript) -> ResolutionScript:
+## modifiers: the same optional climate modifiers as the forecast; empty = P4.
+static func resolve(baseline: StateScript, plan: FrozenPlanScript, modifiers: Dictionary = {}) -> ResolutionScript:
 	var errors: Array[String] = []
-	var record := ForecastScript.simulate_month(baseline, plan, errors)
+	var record := ForecastScript.simulate_month(baseline, plan, errors, modifiers)
 	if record.is_empty():
 		return ResolutionScript.failed(errors)
 	if baseline.month >= MonthStateScript.INT64_MAX:
