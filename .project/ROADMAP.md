@@ -256,9 +256,26 @@ plans:
       - path: "docs/P5_PLAYABLE_LOOP.md"
         ref: "de2cd55941cd07e1579666fca2713d86773626f3"
         note: "Owner accepted both challenges and replay MATCH after signed update; M1 complete."
+  - id: "towngame-plan-013"
+    title: "Build and verify P6 seasonal survival"
+    state: "planned"
+    window: "Backlog"
+    priority: "medium"
+    due_date: null
+    completed_at: null
+    details: "Approved P6 calendar, March 1250 Normal, monthly mild/normal/severe weather, broad climate outlook, food production and heating modifiers, independent Hard winter challenge. 32,753 automated checks in staging and actual checkout, 390 native GPU checks, P4 and P6 replay MATCH bba281d0/8c603b11, Windows startup, same-signer ARM64 landscape APKs v0.6.0/v0.6.1 verified and delivered. Physical Android acceptance pending."
+    acceptance_criteria:
+      - "Calendar transitions, exact deterministic climate and forecast, food and heating accounting, atomic save/reopen, prior regressions, and Hard winter success/failure paths pass."
+      - "Owner confirms physical landscape controls, named dates, seasonal forecast and challenge, saved-state update and Debug P6 MATCH."
+      - "No P7 implementation before P6 acceptance and separate scope approval."
+    blocked_by: []
+    evidence:
+      - path: "docs/P6_SEASONAL_SURVIVAL.md"
+        ref: "d9f8fa90e081ae86688f7c5e0057c19393a3920c"
+        note: "Approved design, verification and signed exports; physical acceptance pending."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete; M2 requires separate scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented and locally verified with signed APKs delivered; physical P6 acceptance pending. P7 requires separate scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
