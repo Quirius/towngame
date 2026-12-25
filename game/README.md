@@ -1,6 +1,10 @@
 # TownGame playable settlement
 
-## P10 Chronicle and scoring (default entry)
+## P11 Legacy progression (default entry)
+
+[Owner-approved P11 rules and phone procedure](../docs/P11_LEGACY_PROGRESSION.md). A defeated Normal run earns floor(score/100) permanent LP exactly once; spend it between runs on four ranked talents. A separate Legacy challenge tests defeat, reward, purchase and another town. One flat Challenges menu reaches every previous scenario and Back returns directly; Archive retains prior Normal settlements. The real Legacy starts fresh and practice does not change it. Debug remains included. Staging and actual checkout verification: 49,064 automated checks, 774 native render/route checks, P11 replay MATCH b5e85ffa, Windows and signed ARM64 v0.11.0 verified; owner accepted P11 on Windows on 2026-12-25, confirming the challenge completed and Debug MATCH. Physical Android testing of P11 was not reported. M2 complete.
+
+## P10 Chronicle and scoring (archive)
 
 The [owner-approved P10 packet](../docs/P10_CHRONICLE_SCORING.md) makes the default [player scene](ui/p10_main.tscn) a selector with **Normal** (a scored, endless run from March 1250) and the **Score challenge** (the P9 Governance opening in June 1252), plus the concise Normal run records.
 - **Score.** Every sealed month you survive scores (residents + permanent job places of completed buildings) × the lowest of food, heating and homes coverage × (100 % + world pressure %, at most 2×). An overthrown month scores 0; earlier points stay. Overview shows the exact score, last month's breakdown and an estimate that counts only if the Seal survives.

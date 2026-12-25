@@ -171,6 +171,7 @@ func _build_chronicle() -> Control:
 	tbody.add_child(_timeline_rows)
 	_timeline_detail = _vbox(6, "TimelineDetail")
 	_timeline_detail.visible = false
+	_timeline_rows.add_child(_timeline_detail)
 	page.add_child(timeline)
 	_history_card = _card("Normal run records", "ChronicleRecords", "check")
 	_history_label = _label("", "", "RecordsHistory", true)

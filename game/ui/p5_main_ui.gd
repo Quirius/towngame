@@ -10,11 +10,17 @@ const DESCRIPTIONS := {
 }
 
 const CURRENT_SCENE := "res://ui/p6_main.tscn"
+const Route := preload("res://ui/p11_route.gd")
 
 var save_root := Scenario.ROOT
 var storage_io: StorageIO
 ## Replaces the scene change back to the current settlements (tests).
 var current_handler: Callable = Callable()
+## Replaces the scene change back to the P11 menu this settlement was opened
+## from (tests): called with (scene, entry).
+var route_handler: Callable = Callable()
+## P11 route of the open settlement ({} when chosen on this selector).
+var _route_back: Dictionary = {}
 var _selector: Control
 var _settlement: Control
 var _scenario: Scenario
@@ -43,6 +49,27 @@ func _ready() -> void:
 	resized.connect(_apply_layout)
 	_apply_layout()
 	_return_to_selector()
+	_follow_route_entry()
+
+
+## Opens the settlement a P11 menu asked for (once), so its Back returns there.
+func _follow_route_entry() -> void:
+	var entry := Route.take(self)
+	if entry.is_empty() or not _selector.visible:
+		return
+	_choose(str(entry["key"]))
+	if _scenario != null:
+		_route_back = entry
+
+
+## Leaving a settlement: its own selector, or straight back to the P11 menu
+## it was opened from (navigation only; the settlement stays saved).
+func _leave_settlement() -> void:
+	var back := _route_back
+	_route_back = {}
+	_return_to_selector()
+	if not back.is_empty():
+		Route.go(self, route_handler, str(back["back"]), "", "", str(back["view"]))
 
 
 func _build_selector() -> Control:
@@ -129,10 +156,10 @@ func _ask_switch() -> void:
 	if _scenario.get_phase() in [ControllerScript.Phase.SAVE_FAILED, ControllerScript.Phase.RECONCILE_REQUIRED]:
 		return
 	if _scenario.pending_changes().is_empty():
-		_return_to_selector()
+		_leave_settlement()
 	else:
 		_ask("Leave %s? Unsealed plans will be discarded. Your last saved month stays intact." % _name_of_slot(),
-			"Discard and leave", _return_to_selector)
+			"Discard and leave", _leave_settlement)
 
 
 func _return_to_selector() -> void:

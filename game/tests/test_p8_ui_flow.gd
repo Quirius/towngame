@@ -21,7 +21,7 @@ const NORMAL_OUTLOOK := "World pressure 0, year 1 · Low: new crises are very un
 
 func _run() -> void:
 	_suite = "test_p8_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p10_main.tscn", "player entry is P10; P8 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p11_main.tscn", "player entry is P11; P8 retained")
 	for scene in [P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _play_normal_p8()

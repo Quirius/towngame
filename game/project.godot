@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame Chronicle and score: a scored, endless Normal run with persistent records and a fixed Score challenge over the governed, crisis-prone, political, seasonal settlement. The P9 governing settlements and the P1 to P8 scenes are retained."
+config/description="TownGame Legacy: a scored, endless Normal run whose overthrow earns Legacy Points for four permanent talents, a Legacy challenge with its own practice profile, one Challenges menu for every earlier challenge and an Archive of earlier Normal settlements. The P1 to P10 scenes are retained."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p10_main.tscn"
+run/main_scene="res://ui/p11_main.tscn"
 
 [display]
 

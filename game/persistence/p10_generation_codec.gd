@@ -31,6 +31,11 @@ const RUN_SCHEMA := {"serial": "nat", "started": "nat"}
 
 var _key: String
 var _nested: PolicyCodec
+## P11 hooks, neutral by default (P10 files decode exactly as before): passed
+## to the nested P9 codec (see P9 codec start_food and extra_modifiers), and
+## start_food is also part of the run's opening facts.
+var start_food: int = 0
+var extra_modifiers: Dictionary = {}
 
 
 class Envelope:
@@ -82,6 +87,8 @@ func encode(state: Variant, outcome: Dictionary, errors: Array[String]) -> Strin
 	if not state is ChronicleSlot or state.slot_key != _key or not ChronicleSlot.NESTED.has(_key):
 		errors.append("Expected a matching P10 slot.")
 		return ""
+	_nested.start_food = start_food
+	_nested.extra_modifiers = extra_modifiers
 	var nested_text := _nested.encode(state, outcome, errors)
 	if nested_text.is_empty():
 		return ""
@@ -131,6 +138,8 @@ func decode(text: String) -> Variant:
 		return result.fail("Missing nested P9 content.")
 	# The unchanged P9 codec validates the whole nested settlement. A nested
 	# file of any other version is invalid here, never a different save.
+	_nested.start_food = start_food
+	_nested.extra_modifiers = extra_modifiers
 	var inner: Variant = _nested.decode(JSON.stringify(d.p9, "", true))
 	if not inner.is_valid():
 		return result.fail("Nested P9 content: " + inner.get_errors()[0])
@@ -154,7 +163,10 @@ func decode(text: String) -> Variant:
 	var elapsed: int = nested.town.month - 1
 	if months != elapsed or generation - run.started != elapsed:
 		return result.fail("Chronicle months do not match the sealed months of this run.")
-	var problems := Chronicle.validate(rows, folded, slot.opening_facts())
+	var facts := slot.opening_facts()
+	if start_food > 0:
+		facts.stocks["food"] += start_food
+	var problems := Chronicle.validate(rows, folded, facts)
 	if not problems.is_empty():
 		return result.fail(problems[0])
 	if elapsed == 0:

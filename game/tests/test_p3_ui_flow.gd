@@ -43,7 +43,7 @@ func _run() -> void:
 
 func _test_project_settings() -> void:
 	# P10 is the default scene now; this suite mounts the retained P3 scene directly.
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p10_main.tscn", "main scene is P10")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p11_main.tscn", "main scene is P11")
 	_check(ResourceLoader.exists("res://ui/p3_main.tscn"), "P3 scene retained and loadable")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app title unchanged")
 	_check_eq(ProjectSettings.get_setting("display/window/handheld/orientation"), 0, "landscape orientation (0)")

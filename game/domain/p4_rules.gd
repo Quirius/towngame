@@ -140,6 +140,16 @@ const CRISIS_MODIFIER_KEYS := ["absent_pct", "food_crisis_pct", "food_output_pct
 ## the crisis month exactly; see _validate_policy_modifiers().
 const POLICY_MODIFIER_KEYS := ["absent_pct", "coin_flow_delta", "food_crisis_pct", "food_output_pct", "heating_need_pct",
 	"immigration_pct", "ration_pct", "topup_pct", "wood_output_pct"]
+## P11 Legacy modifiers: the policy keys plus, per produced resource, the
+## talent bonus in basis points of job output and the carried fraction of a
+## unit in 1/LEGACY_UNIT (see legacy_bonus()). Zero bonuses with zero carries
+## reproduce the policy month exactly.
+const LEGACY_RESOURCES := ["food", "stone", "wood"]
+const LEGACY_MODIFIER_KEYS := ["absent_pct", "coin_flow_delta", "food_bonus_bp", "food_carry", "food_crisis_pct", "food_output_pct",
+	"heating_need_pct", "immigration_pct", "ration_pct", "stone_bonus_bp", "stone_carry", "topup_pct", "wood_bonus_bp", "wood_carry",
+	"wood_output_pct"]
+const LEGACY_UNIT := 10000
+const LEGACY_BONUS_BP_MAX := 10000
 const MODIFIER_PCT_MAX := 1000
 ## Role of the adults assigned to nothing in absent_shares() (they build homes).
 const IDLE_ROLE := "idle"
@@ -515,6 +525,8 @@ static func validate_modifiers(modifiers: Variant) -> Array[String]:
 		return _validate_crisis_modifiers(d)
 	if d.size() == POLICY_MODIFIER_KEYS.size() and d.has_all(POLICY_MODIFIER_KEYS):
 		return _validate_policy_modifiers(d)
+	if d.size() == LEGACY_MODIFIER_KEYS.size() and d.has_all(LEGACY_MODIFIER_KEYS):
+		return _validate_legacy_modifiers(d)
 	if d.size() != MODIFIER_KEYS.size() or not d.has_all(MODIFIER_KEYS):
 		errors.append("modifiers: expected exactly keys %s" % [MODIFIER_KEYS])
 		return errors
@@ -571,6 +583,47 @@ static func _validate_policy_modifiers(d: Dictionary) -> Array[String]:
 		if typeof(d[key]) != TYPE_INT or d[key] < low or d[key] > high:
 			errors.append("modifiers.%s: must be an integer %d..%d" % [key, low, high])
 	return errors
+
+
+## P11 Legacy modifiers (LEGACY_MODIFIER_KEYS), exact integers: the policy
+## keys as above, plus for food, stone and wood
+##   <r>_bonus_bp 0..LEGACY_BONUS_BP_MAX: talent bonus on the month's job
+##     output of r (after the season and the crises);
+##   <r>_carry 0..LEGACY_UNIT - 1: the fraction of a bonus unit carried from
+##     earlier months of the run.
+static func _validate_legacy_modifiers(d: Dictionary) -> Array[String]:
+	var policy := {}
+	for key in POLICY_MODIFIER_KEYS:
+		policy[key] = d[key]
+	var errors := _validate_policy_modifiers(policy)
+	for r in LEGACY_RESOURCES:
+		var bp: Variant = d[r + "_bonus_bp"]
+		var carry: Variant = d[r + "_carry"]
+		if typeof(bp) != TYPE_INT or bp < 0 or bp > LEGACY_BONUS_BP_MAX:
+			errors.append("modifiers.%s_bonus_bp: must be an integer 0..%d" % [r, LEGACY_BONUS_BP_MAX])
+		if typeof(carry) != TYPE_INT or carry < 0 or carry >= LEGACY_UNIT:
+			errors.append("modifiers.%s_carry: must be an integer 0..%d" % [r, LEGACY_UNIT - 1])
+	return errors
+
+
+## P11 Legacy production bonus of one resource in exact fixed point:
+##   units = base * bonus_bp + carry   (1/LEGACY_UNIT of a resource unit)
+##   bonus = floor(units / LEGACY_UNIT), carry_after = units mod LEGACY_UNIT
+## base is the month's job output after the season and the crises (never the
+## background flow or household use). Nothing is rounded away: the remainder
+## is carried. Zero output mints nothing and keeps the carry. Returns
+## [bonus, carry_after]; empty for out-of-range input or overflow.
+@warning_ignore("integer_division")
+static func legacy_bonus(base: int, bonus_bp: int, carry: int) -> PackedInt64Array:
+	if base < 0 or bonus_bp < 0 or bonus_bp > LEGACY_BONUS_BP_MAX or carry < 0 or carry >= LEGACY_UNIT:
+		return PackedInt64Array()
+	if base == 0:
+		return PackedInt64Array([0, carry])
+	var scaled := checked_mul(base, bonus_bp)
+	if scaled.is_empty() or scaled[0] > STOCK_MAX * LEGACY_UNIT:
+		return PackedInt64Array()
+	var units: int = scaled[0] + carry
+	return PackedInt64Array([units / LEGACY_UNIT, units % LEGACY_UNIT])
 
 
 ## floor(value * pct / 100) for non-negative value and pct; empty on overflow.
@@ -891,6 +944,16 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 		output[job] = made[0]
 		production[P3RulesScript.JOB_RESOURCES[job]] += made[0]
 		assigned_total += count
+	# P11 Legacy talents: the exact bonus on the month's job output with the
+	# carried fraction (legacy_bonus); without legacy modifiers nothing changes.
+	# Job output stays the base; the ledger's production includes the bonus.
+	if modifiers.has("food_carry"):
+		for r in LEGACY_RESOURCES:
+			var bonus := legacy_bonus(production[r], modifiers[r + "_bonus_bp"], modifiers[r + "_carry"])
+			if bonus.is_empty():
+				errors.append("simulation: %s talent bonus out of range" % r)
+				return {}
+			production[r] += bonus[0]
 	var project_workers := 0
 	for p in pl["projects"]:
 		project_workers += p["workers"]

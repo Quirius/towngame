@@ -67,9 +67,16 @@ static func project_policy_politics(baseline: Variant, forecast: Variant, stance
 	return Policy.project_politics(baseline.political, forecast.get_record(), policy.grievance)
 
 
+## P4 modifiers the forecast and the Seal of stances use; {} when the month
+## cannot be planned. P9 (and P10) use exactly policy_modifiers(); a later run
+## kind may add its own exact keys here (P11 Legacy talents).
+func month_modifiers_for(baseline: Variant, stances: Dictionary) -> Dictionary:
+	return policy_modifiers(baseline, stances)
+
+
 func project(baseline: Variant, plan: FrozenPlanScript) -> Variant:
 	var parts := split_plan(plan)
-	var modifiers := policy_modifiers(baseline, parts[1]) if parts[0] != null else {}
+	var modifiers := month_modifiers_for(baseline, parts[1]) if parts[0] != null else {}
 	if modifiers.is_empty():
 		return P4ForecastScript.project(null, parts[0] if parts[0] != null else plan)
 	return P4ForecastScript.project(baseline.town, parts[0], modifiers)
@@ -84,7 +91,7 @@ func resolve(baseline: Variant, plan: FrozenPlanScript) -> Variant:
 	var problems := Policy.plan_errors(baseline.policy, baseline.eligible, baseline.month_index(), stances)
 	if not problems.is_empty():
 		return P4ResolutionScript.failed(problems)
-	var modifiers := policy_modifiers(baseline, stances)
+	var modifiers := month_modifiers_for(baseline, stances)
 	if modifiers.is_empty() or Climate.view(baseline.calendar, baseline.town.month + 1).is_empty():
 		var errors: Array[String] = ["calendar: month out of range"]
 		return P4ResolutionScript.failed(errors)

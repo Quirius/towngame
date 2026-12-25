@@ -39,6 +39,7 @@ Resume at [the approved development roadmap](DEVELOPMENT_ROADMAP.md). Systems 01
 | Events, crises, event memory, event pacing | Decision 009 — Events and Persistent Crises | 746 |
 | Score, milestones, legacy points, records | Decision 010 — Run Objectives, Milestones, Scoring, and Meta Rewards | 1101 |
 | Legacy talent tree, meta progression | Decision 011 — Meta Progression Structure | 1284 |
+| Legacy Points award and first talents (implemented minimum) | Accepted revision — Legacy Points and talents (P11) | 3437 |
 | Specialization and run identity | Decision 012 — Specialization & Run Identity | 1371 |
 | Policies, laws, reforms, decrees | Decision 013 — Policies, Laws & Ongoing Management | 1453 |
 | Research, knowledge, technology | Decision 014 — Research, Knowledge & Technology | 1516 |
@@ -77,6 +78,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Household and material allocation | Resource shortages and project priority | 181 |
 | Calendar, seasons, outlook information and pacing (refines Decision 001) | Accepted revision — Calendar, seasons and run pacing (P6) | 3394 |
 | Monthly score, Chronicle, run records (first form of Decision 010 and System 19's Chronicle) | Accepted revision — Chronicle and monthly score (P10) | 3428 |
+| Legacy Points award, four permanent talents, practice profile, Challenges menu (first form of Decisions 010–011 and System 16 conversion) | Accepted revision — Legacy Points and talents (P11) | 3437 |
 
 ## System table
 

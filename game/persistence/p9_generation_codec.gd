@@ -41,6 +41,11 @@ const OBJECTIVE_SCHEMA := {"met": "nat", "status": "id"}
 const STATUSES := ["active", "complete", "overthrown"]
 
 var _scenario: String
+## P11 hooks, neutral by default so P9 and P10 files decode exactly as before:
+## extra Food in the fixed opening (Legacy Preparedness) and the exact extra
+## P4 modifier keys the last sealed month was resolved with (Legacy talents).
+var start_food: int = 0
+var extra_modifiers: Dictionary = {}
 
 
 class Envelope:
@@ -179,6 +184,8 @@ func decode(text: String) -> Variant:
 	if not Politics.validate_values(political).is_empty() or not STATUSES.has(objective.status):
 		return result.fail("Political values or objective out of range.")
 	var slot := PolicySlot.establish(_scenario, token)
+	if start_food > 0:
+		slot.town.stocks["food"] += start_food
 	if not d.run_id is String or not d.state.get("run_id") is String or not d.state.get("month") is String:
 		return result.fail("Invalid identity fields.")
 	if d.run_id != slot.run_id or d.state.run_id != slot.run_id or d.month != d.state.month:
@@ -243,6 +250,8 @@ func decode(text: String) -> Variant:
 			return result.fail("Policy record does not follow from its own stances and memory.")
 		# The complete P4 decoder recomputes the month with these exact modifiers.
 		var modifiers := Policy.modifiers(Crises.modifiers(Climate.modifiers(resolved), active), saved_policy.plan)
+		if not extra_modifiers.is_empty():
+			modifiers.merge(extra_modifiers)
 		var inner := P4Envelope.decode(P4Envelope.seal_payload({
 			"format": d.format, "envelope_version": str(P4Envelope.ENVELOPE_VERSION),
 			"run_kind": P4Envelope.RUN_KIND, "run_id": d.run_id, "month": d.month,
