@@ -10,7 +10,7 @@ const P7_SCENE := "res://ui/p7_main.tscn"
 
 func _run() -> void:
 	_suite = "test_p7_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p9_main.tscn", "player entry is P9; P7 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p10_main.tscn", "player entry is P10; P7 retained")
 	_check(ResourceLoader.exists(P7_SCENE), "P7 player scene retained")
 	for scene in [P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)

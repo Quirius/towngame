@@ -1,7 +1,8 @@
 extends "res://tests/p4_ui_test_base.gd"
 ## Run twice in different processes with the SAME new, disposable user data,
 ## after tests/p5_cold_reopen.gd, p6_cold_reopen.gd, p7_cold_reopen.gd and
-## p8_cold_reopen.gd. No path override on the configured player scene. Never
+## p8_cold_reopen.gd. No path override on the P9 scene (since P10 the
+## governance archive). Never
 ## touch an existing player run. The P4, P5, P6, P7 and P8 saves must stay
 ## byte-identical.
 const P9 := preload("res://app/p9_month_controller.gd")
@@ -35,7 +36,7 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load("res://ui/p9_main.tscn")
 	var ui = scene.instantiate()
 	viewport.add_child(ui)
 	await _frames(3)

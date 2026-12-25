@@ -1,8 +1,39 @@
 # TownGame playable settlement
 
-## P9 governing policies (default entry)
+## P10 Chronicle and scoring (default entry)
 
-The [owner-approved P9 packet](../docs/P9_GOVERNING_POLICIES.md) makes the default [player scene](ui/p9_main.tscn) a selector with two settlements. **Normal** is the P8 Normal opening with the default policies Normal, Full and Controlled. **Governance** starts in June 1252 under the old lord's Very high taxes, Strict rations and Closed immigration, with Unrest 85 and Legitimacy 30.
+The [owner-approved P10 packet](../docs/P10_CHRONICLE_SCORING.md) makes the default [player scene](ui/p10_main.tscn) a selector with **Normal** (a scored, endless run from March 1250) and the **Score challenge** (the P9 Governance opening in June 1252), plus the concise Normal run records.
+- **Score.** Every sealed month you survive scores (residents + permanent job places of completed buildings) × the lowest of food, heating and homes coverage × (100 % + world pressure %, at most 2×). An overthrown month scores 0; earlier points stay. Overview shows the exact score, last month's breakdown and an estimate that counts only if the Seal survives.
+- **Chronicle tab.** It sits after Governance and stays open after a run ends. It shows the run summary, important events and every sealed month in order in ordinary runs (latest 48 first, **Show earlier months** for the rest; extraordinary runs over 240 months retain exact summarized earlier totals). Tap a month for its saved summary.
+- **Runs.** A Normal run ends only by an overthrow, which saves one record. Restart on an active run is **Abandon run**, which needs confirmation and earns no record. Closing, Back and Scenarios never end a run. An ended run shows its result, record state and **New run**; a new run is refused until the record is saved.
+- **Score challenge.** Score 150 points in three months. Verified winning route (Godot and independent Python reference): Governance → Normal taxes and Full rations, People → Food 5, Seal three times (50, 51, 51 = 152, complete). Unchanged it is overthrown after 20 points; Food 4 fails with 130. It is practice only and never a Normal record.
+- **Saves.** Version 10 generations in `user://towngame/p10/<normal|scoring>` nest the P9 content; records live in `user://towngame/p10/records`. **Archive** opens the P9 selector (**Governance archive**), whose Back returns here. Nothing is migrated or deleted.
+- **Debug.** Debug keeps the P4, P6, P7, P8 and P9 pins and adds the P10 Chronicle replay (MATCH f4d1c061). `--towngame-replay-diagnostic` prints all six.
+
+```powershell
+.\scripts\verify_p10.ps1
+.\scripts\verify_p10.ps1 -Only test_p10_rules,test_p10_persistence,test_p10_ui_flow
+```
+
+**New files**
+- `domain/`: p10_chronicle.gd, p10_state.gd
+- `app/`: p10_run_kind.gd, p10_transaction.gd, p10_month_controller.gd, p10_record_book.gd, p10_replay_diagnostic.gd
+- `persistence/`: p10_generation_codec.gd, p10_records_codec.gd
+- `ui/`: p10_main.tscn, p10_main_ui.gd, p10_feedback.gd
+- `tests/`: test_p10_rules.gd, test_p10_persistence.gd, test_p10_ui_flow.gd, p10_cold_reopen.gd, p10_record_fault_io.gd, run_p10_reference.gd, reference/p10_chronicle_reference.py
+- scripts/verify_p10.ps1
+
+**Changed files**
+- project.godot: entry scene and description.
+- ui/p9_main_ui.gd: archive heading and Back to P10.
+- The default-entry assertions of the P2–P9 UI suites.
+- test_p9_ui_flow and p9_cold_reopen, which now load `res://ui/p9_main.tscn` directly, and two P9 selector checks (Back now returns to the current settlements).
+
+**Status:** staging and actual checkout verification complete, 46,347 automated and 756 native layout checks passed; signed Android v0.10.0 and Windows verified; owner confirmed the Score challenge and Debug MATCH on 2026-12-25. See the [P10 status and limitations](../docs/P10_CHRONICLE_SCORING.md#status-and-limitations).
+
+## P9 governing policies (retained)
+
+The [owner-approved P9 packet](../docs/P9_GOVERNING_POLICIES.md) made the [P9 player scene](ui/p9_main.tscn), now opened from P10's Archive, a selector with two settlements. **Normal** is the P8 Normal opening with the default policies Normal, Full and Controlled. **Governance** starts in June 1252 under the old lord's Very high taxes, Strict rations and Closed immigration, with Unrest 85 and Legitimacy 30.
 - **Governance tab.** It sits in the rail between Economy and Scenarios. Each family's stances are free touch buttons. A change applies to the month you seal it in, then holds the family for three months (the exact next date is shown). The tab shows each stance's exact effects: Coin from taxes, the household top-up need, the food cap with withheld food apart from store and override shortfalls, and the immigration limit. It also shows what people are used to, the shock of a change and the grievance, plus a planned-versus-in-force comparison and **Revert policies**.
 - **Other views.** Overview has a compact policy card, and its political card keeps the grievance apart from the hardship. **Last month** adds a Policies card.
 - **Governance challenge.** Seal three safe, fully supplied, crisis-free months in a row and close with at least 24 Coin. Verified path: Governance → Normal taxes and Full rations, People → Food 5, then Seal three times (Unrest 79, 73, 67; Coin 18, 21, 24); it completes in September 1252. Unchanged, the second Seal is overthrown.

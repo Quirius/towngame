@@ -1,6 +1,6 @@
 extends "res://tests/test_p8_ui_flow.gd"
-## Mount the configured P9 player scene with only the save location, storage
-## and viewport injected. Same paired touch and emulated mouse stream as the
+## Mount the P9 player scene (since P10 the governance archive) with only the
+## save location, storage and viewport injected. Same paired touch and emulated mouse stream as the
 ## P4-P8 suites; the P6 popup, guard and scroll helpers, the P7 political
 ## card and report checks and the P8 crisis card check are reused unchanged.
 const P9 := preload("res://app/p9_month_controller.gd")
@@ -14,7 +14,7 @@ const JUNE_1252 := 1252 * 12 + 5
 
 func _run() -> void:
 	_suite = "test_p9_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), P9_SCENE, "player entry is P9")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p10_main.tscn", "player entry is P10; P9 retained")
 	for scene in [P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _play_normal_p9()
@@ -34,7 +34,7 @@ func _launch(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vect
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(view)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load(P9_SCENE)
 	var ui = scene.instantiate()
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir
@@ -110,13 +110,13 @@ func _play_normal_p9() -> void:
 	var ui = await _launch(dir)
 	for key in ["normal", "governance", "legacy"]:
 		_check(_visible(ui, "Choose_" + key), "selector offers " + key)
-	_check(_node(ui, "Slot_legacy") == null and _node(ui, "Slot_compound") == null and _node(ui, "BackToCurrent") == null, "the archive is not a card")
+	_check(_node(ui, "Slot_legacy") == null and _node(ui, "Slot_compound") == null and _visible(ui, "BackToCurrent"), "the archive is not a card; the governance archive offers a way back")
 	_check_eq(_text(ui, "Choose_governance"), "Governance", "challenge slot named")
 	_check(_node(ui, "Choose_legacy").get("style") == "quiet" and _node(ui, "Choose_legacy").size.x < _node(ui, "Choose_governance").size.x, "Archive is quiet and compact")
 	await _tap_node(ui, "Choose_legacy")
 	_check_eq(_legacy_calls, 1, "the crisis archive opens through its own scene")
 	ui.go_back()
-	_check_eq(_quit_calls, 1, "Back on the current selector asks to close")
+	_check_eq([_current_calls, _quit_calls], [1, 0], "Back on the governance archive returns to the current settlements")
 	await _tap_node(ui, "Choose_normal")
 	_check_eq(_controller(ui).get_directory(), dir + "/normal", "Normal slot path")
 	_check_eq(_text(ui, "HeaderMonth"), "Mar 1250", "header date")

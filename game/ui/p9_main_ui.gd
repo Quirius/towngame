@@ -18,13 +18,16 @@ extends "res://ui/p8_main_ui.gd"
 ## Overview adds a compact policy card; the political card explains the
 ## target with the grievance apart; the Last month popup adds a Policies card
 ## after Politics. The P8 crisis settlements open unchanged in their own scene
-## through the quiet Archive button; that scene's Back returns here.
+## through the quiet Archive button; that scene's Back returns here. Since P10
+## this selector is itself archived: Back to current settlements and Android
+## Back on it change scene to the P10 selector.
 const PolicyController := preload("res://app/p9_month_controller.gd")
 const PolicySlot := preload("res://domain/p9_state.gd")
 const Policy := preload("res://domain/p9_policy.gd")
 const PolicyFeedback := preload("res://ui/p9_feedback.gd")
 const PolicyReplay := preload("res://app/p9_replay_diagnostic.gd")
 const CRISIS_ARCHIVE_SCENE := "res://ui/p8_main.tscn"
+const POLICY_CURRENT_SCENE := "res://ui/p10_main.tscn"
 const GOVERNANCE_TAB := 5
 const POLICY_DESCRIPTIONS := {
 	"normal": "Endless, from March 1250. Set taxes, rationing and immigration on Governance; people get used to a policy slowly and resent sudden burdens.",
@@ -76,12 +79,13 @@ func _build_selector() -> Control:
 	var heading := _hbox(12)
 	heading.add_child(_icon("home", ThemeScript.ACCENT, 34))
 	heading.add_child(_label("TownGame", "NumberLabel"))
-	heading.add_child(_label("Choose a settlement", "SectionLabel"))
+	heading.add_child(_label("Governance archive", "SectionLabel", "ArchiveHeading"))
 	heading.add_child(_spacer())
 	# Compact and quiet: the crisis settlements are an archive, not a third choice.
 	heading.add_child(_button("Archive", "Choose_legacy", _open_legacy, "quiet", "next"))
+	heading.add_child(_button("Back to current settlements", "BackToCurrent", _open_current, "normal", "home"))
 	list.add_child(heading)
-	list.add_child(_label("Each settlement saves separately. Choose one to start or continue from its last save.", "MutedLabel", "", true))
+	list.add_child(_label("Each settlement saves separately and is never changed by going back. Choose one to start or continue from its last save.", "MutedLabel", "", true))
 	for key in PolicySlot.POLICY_SETTLEMENTS:
 		var normal: bool = key == "normal"
 		list.add_child(_slot_card(key, PolicySlot.POLICY_SETTLEMENTS[key], "SANDBOX" if normal else "CHALLENGE", POLICY_DESCRIPTIONS[key],
@@ -212,10 +216,20 @@ func _open_legacy() -> void:
 		get_tree().change_scene_to_file(CRISIS_ARCHIVE_SCENE)
 
 
-## This is the current selector: Back on it asks to close.
+## Navigation only: opens, writes, migrates or deletes no save.
+func _open_current() -> void:
+	if not _selector.visible:
+		return
+	if current_handler.is_valid():
+		current_handler.call()
+	else:
+		get_tree().change_scene_to_file(POLICY_CURRENT_SCENE)
+
+
+## Since P10 this selector is an archive: Back on it returns to the current settlements.
 func go_back() -> void:
 	if _selector != null and _selector.visible and not _report_open():
-		_quit()
+		_open_current()
 		return
 	super.go_back()
 

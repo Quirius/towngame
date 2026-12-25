@@ -76,6 +76,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Military and tributary rules | Accepted System 22A–22K consolidation | 3350 |
 | Household and material allocation | Resource shortages and project priority | 181 |
 | Calendar, seasons, outlook information and pacing (refines Decision 001) | Accepted revision — Calendar, seasons and run pacing (P6) | 3394 |
+| Monthly score, Chronicle, run records (first form of Decision 010 and System 19's Chronicle) | Accepted revision — Chronicle and monthly score (P10) | 3428 |
 
 ## System table
 
