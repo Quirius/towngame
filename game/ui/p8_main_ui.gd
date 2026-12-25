@@ -8,13 +8,16 @@ extends "res://ui/p7_main_ui.gd"
 ## People shows sick adults and the crisis-adjusted output of each job. There
 ## are no crisis controls: the existing jobs, projects and overrides are the
 ## response. The P7 political settlements open unchanged in their own scene
-## through the quiet Archive button; that scene's Back returns here.
+## through the quiet Archive button; that scene's Back returns here. Since P9
+## this selector is itself archived: Back to current settlements and Android
+## Back on it change scene to the P9 selector.
 const CrisisController := preload("res://app/p8_month_controller.gd")
 const CrisisSlot := preload("res://domain/p8_state.gd")
 const Crises := preload("res://domain/p8_crises.gd")
 const CrisisFeedback := preload("res://ui/p8_feedback.gd")
 const CrisisReplay := preload("res://app/p8_replay_diagnostic.gd")
 const POLITICAL_ARCHIVE_SCENE := "res://ui/p7_main.tscn"
+const CRISIS_CURRENT_SCENE := "res://ui/p9_main.tscn"
 const CRISIS_DESCRIPTIONS := {
 	"normal": "Endless, from March 1250. World pressure grows every month: drought, storms and epidemic become likelier and harsher over the years.",
 	"compound": "March 1256, world pressure 72. Drought, storms and an epidemic at once: get through them, then hold three calm, fully supplied months.",
@@ -60,12 +63,13 @@ func _build_selector() -> Control:
 	var heading := _hbox(12)
 	heading.add_child(_icon("home", ThemeScript.ACCENT, 34))
 	heading.add_child(_label("TownGame", "NumberLabel"))
-	heading.add_child(_label("Choose a settlement", "SectionLabel"))
+	heading.add_child(_label("Crisis archive", "SectionLabel", "ArchiveHeading"))
 	heading.add_child(_spacer())
 	# Compact and quiet: the political settlements are an archive, not a third choice.
 	heading.add_child(_button("Archive", "Choose_legacy", _open_legacy, "quiet", "next"))
+	heading.add_child(_button("Back to current settlements", "BackToCurrent", _open_current, "normal", "home"))
 	list.add_child(heading)
-	list.add_child(_label("Each settlement saves separately. Choose one to start or continue from its last save.", "MutedLabel", "", true))
+	list.add_child(_label("Each settlement saves separately and is never changed by going back. Choose one to start or continue from its last save.", "MutedLabel", "", true))
 	for key in CrisisSlot.SETTLEMENTS:
 		var normal: bool = key == "normal"
 		list.add_child(_slot_card(key, CrisisSlot.SETTLEMENTS[key], "SANDBOX" if normal else "CHALLENGE", CRISIS_DESCRIPTIONS[key],
@@ -157,12 +161,14 @@ func _open_legacy() -> void:
 		get_tree().change_scene_to_file(POLITICAL_ARCHIVE_SCENE)
 
 
-## This is the current selector: Back on it asks to close.
-func go_back() -> void:
-	if _selector != null and _selector.visible and not _report_open():
-		_quit()
+## Navigation only: opens, writes, migrates or deletes no save.
+func _open_current() -> void:
+	if not _selector.visible:
 		return
-	super.go_back()
+	if current_handler.is_valid():
+		current_handler.call()
+	else:
+		get_tree().change_scene_to_file(CRISIS_CURRENT_SCENE)
 
 
 func get_crisis_replay_result() -> Dictionary:

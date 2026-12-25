@@ -5,7 +5,8 @@ extends RefCounted
 ##
 ## Kinds: food, wood, stone, coin, people, home, check, cross, warn, up, down,
 ## flat, next; added for the P4 scene (unused by P3): build, pause, ap; added
-## for the P8 crises (unused before P8): drought, storm, epidemic.
+## for the P8 crises (unused before P8): drought, storm, epidemic; added for
+## the P9 Governance tab (unused before P9): policy.
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -82,6 +83,12 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 			_arc(ci, c, r, Vector2.ZERO, 0.88, 0.0, TAU, color, width)
 			_line(ci, c, r, [Vector2(0, -0.5), Vector2(0, 0.5)], color, width)
 			_line(ci, c, r, [Vector2(-0.5, 0), Vector2(0.5, 0)], color, width)
+		"policy":  # decree sheet with text lines and a seal
+			_line(ci, c, r, [Vector2(-0.7, -0.9), Vector2(0.5, -0.9), Vector2(0.7, -0.7), Vector2(0.7, 0.9),
+				Vector2(-0.7, 0.9), Vector2(-0.7, -0.9)], color, width)
+			for y in [-0.5, -0.2, 0.1]:
+				_line(ci, c, r, [Vector2(-0.4, y), Vector2(0.4, y)], color, width)
+			_arc(ci, c, r, Vector2(0.15, 0.55), 0.2, 0.0, TAU, color, width)
 
 
 static func _line(ci: CanvasItem, c: Vector2, r: float, unit_points: Array, color: Color, width: float) -> void:

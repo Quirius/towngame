@@ -1,6 +1,38 @@
 # TownGame playable settlement
 
-## P7 political stability (default entry)
+## P9 governing policies (default entry)
+
+The [owner-approved P9 packet](../docs/P9_GOVERNING_POLICIES.md) makes the default [player scene](ui/p9_main.tscn) a selector with two settlements. **Normal** is the P8 Normal opening with the default policies Normal, Full and Controlled. **Governance** starts in June 1252 under the old lord's Very high taxes, Strict rations and Closed immigration, with Unrest 85 and Legitimacy 30.
+- **Governance tab.** It sits in the rail between Economy and Scenarios. Each family's stances are free touch buttons. A change applies to the month you seal it in, then holds the family for three months (the exact next date is shown). The tab shows each stance's exact effects: Coin from taxes, the household top-up need, the food cap with withheld food apart from store and override shortfalls, and the immigration limit. It also shows what people are used to, the shock of a change and the grievance, plus a planned-versus-in-force comparison and **Revert policies**.
+- **Other views.** Overview has a compact policy card, and its political card keeps the grievance apart from the hardship. **Last month** adds a Policies card.
+- **Governance challenge.** Seal three safe, fully supplied, crisis-free months in a row and close with at least 24 Coin. Verified path: Governance → Normal taxes and Full rations, People → Food 5, then Seal three times (Unrest 79, 73, 67; Coin 18, 21, 24); it completes in September 1252. Unchanged, the second Seal is overthrown.
+- **Saves.** Saves are version 9 generations in `user://towngame/p9/<slot>`. The quiet **Archive** button opens the P8 selector (**Crisis archive**), whose Back returns here; P7, P6 and P5 stay behind it. Nothing is migrated or deleted.
+- **Debug.** Debug keeps the P4, P6, P7 and P8 pins and adds the P9 policy replay. It reports MATCH (94650074) against the verified digest, and `--towngame-replay-diagnostic` prints all five.
+
+```powershell
+.\scripts\verify_p9.ps1
+.\scripts\verify_p9.ps1 -Only test_p9_rules,test_p9_persistence,test_p9_ui_flow
+```
+
+**New files**
+- `domain/`: p9_policy.gd, p9_state.gd, p9_plan.gd
+- `app/`: p9_run_kind.gd, p9_transaction.gd, p9_month_controller.gd, p9_replay_diagnostic.gd
+- `persistence/`: p9_generation_codec.gd
+- `ui/`: p9_main.tscn, p9_main_ui.gd, p9_feedback.gd
+- `tests/`: test_p9_rules.gd, test_p9_persistence.gd, test_p9_ui_flow.gd, p9_cold_reopen.gd, run_p9_reference.gd, reference/p9_policies_reference.py
+- scripts/verify_p9.ps1
+
+**Changed files**
+- project.godot: entry scene and description.
+- domain/p4_rules.gd: an opt-in policy modifier set. Without it every path is P8's, and neutral values are exact.
+- ui/p8_main_ui.gd: archive heading and Back to P9.
+- ui/p3_icons.gd: one new `policy` icon.
+- The default-entry assertions of the P2–P8 UI suites.
+- test_p8_ui_flow and p8_cold_reopen, which now load `res://ui/p8_main.tscn` directly.
+
+**Verified in staging and actual checkout:** 44,707 automated checks, 711 native render checks, all five replay pins, Windows and one signed ARM64 v0.9.0 APK. Owner confirmed completing the Governance challenge and replay MATCH on 2026-12-25; see the [P9 local verification](../docs/P9_GOVERNING_POLICIES.md#local-verification).
+
+## P7 political stability (retained)
 
 The [owner-approved P7 packet](../docs/P7_POLITICAL_STABILITY.md) makes the default [player scene](ui/p7_main.tscn) a selector with **Normal** (March 1250, endless, Unrest 10, Legitimacy 60) and **Political crisis** (March 1250, Unrest 92, Legitimacy 25). Unrest and Legitimacy are separate 0–100 values. Unrest moves toward a pressure target from the month's actual food, heating and housing shortfalls (at most +10 or −6 a month); Legitimacy grows in fully supplied months and falls with recurring hardship and actual household diversion. At every Seal the game resolves the month and then makes one overthrow check: the risk is exactly 0 below Unrest 80 and at most 50 %. Everything else follows P6.
 

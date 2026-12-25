@@ -11,7 +11,7 @@ var _current_calls := 0
 func _run() -> void:
 	_suite = "test_p5_ui_flow"
 	_check(ResourceLoader.exists("res://ui/p4_main.tscn"), "P4 remains loadable")
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p8_main.tscn", "player entry is P8; P5 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p9_main.tscn", "player entry is P9; P5 retained")
 	await _play_heating()
 	await _play_construction()
 	await _failure_and_restart()

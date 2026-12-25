@@ -10,7 +10,7 @@ const P7_SCENE := "res://ui/p7_main.tscn"
 
 func _run() -> void:
 	_suite = "test_p7_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p8_main.tscn", "player entry is P8; P7 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p9_main.tscn", "player entry is P9; P7 retained")
 	_check(ResourceLoader.exists(P7_SCENE), "P7 player scene retained")
 	for scene in [P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
@@ -100,7 +100,7 @@ func _check_political_report(ui) -> String:
 	else:
 		_check_has(result, "No overthrow risk", "safe month in words")
 	var text := _report_text(ui)
-	_check(not text.to_lower().contains("roll") and not text.contains(str(month.roll)), "the roll itself is never shown")
+	_check(RegEx.create_from_string("\\broll\\b").search(text.to_lower()) == null and not text.contains(str(month.roll)), "the roll itself is never shown")
 	await _close_report(ui)
 	return shown
 

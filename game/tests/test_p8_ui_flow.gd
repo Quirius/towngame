@@ -1,8 +1,8 @@
 extends "res://tests/test_p7_ui_flow.gd"
-## Mount the configured P8 player scene with only the save location, storage
-## and viewport injected. Same paired touch and emulated mouse stream as the
-## P4-P7 suites; the P6 popup, guard and scroll helpers and the P7 political
-## card and report checks are reused unchanged.
+## Mount the P8 player scene (since P9 the crisis archive) with only the save
+## location, storage and viewport injected. Same paired touch and emulated
+## mouse stream as the P4-P7 suites; the P6 popup, guard and scroll helpers
+## and the P7 political card and report checks are reused unchanged.
 const P8 := preload("res://app/p8_month_controller.gd")
 const Crises := preload("res://domain/p8_crises.gd")
 const CrisisFeedback := preload("res://ui/p8_feedback.gd")
@@ -21,7 +21,7 @@ const NORMAL_OUTLOOK := "World pressure 0, year 1 · Low: new crises are very un
 
 func _run() -> void:
 	_suite = "test_p8_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), P8_SCENE, "player entry is P8")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p9_main.tscn", "player entry is P9; P8 retained")
 	for scene in [P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _play_normal_p8()
@@ -41,7 +41,7 @@ func _launch(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vect
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(view)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load(P8_SCENE)
 	var ui = scene.instantiate()
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir
@@ -115,13 +115,13 @@ func _play_normal_p8() -> void:
 	var ui = await _launch(dir)
 	for key in ["normal", "compound", "legacy"]:
 		_check(_visible(ui, "Choose_" + key), "selector offers " + key)
-	_check(_node(ui, "Slot_legacy") == null and _node(ui, "Slot_crisis") == null and _node(ui, "BackToCurrent") == null, "the archive is not a card")
+	_check(_node(ui, "Slot_legacy") == null and _node(ui, "Slot_crisis") == null and _visible(ui, "BackToCurrent"), "the archive is not a card; the crisis archive offers a way back")
 	_check_eq(_text(ui, "Choose_compound"), "Compound crisis", "compound slot named")
 	_check(_node(ui, "Choose_legacy").get("style") == "quiet" and _node(ui, "Choose_legacy").size.x < _node(ui, "Choose_compound").size.x, "Archive is quiet and compact")
 	await _tap_node(ui, "Choose_legacy")
 	_check_eq(_legacy_calls, 1, "the political archive opens through its own scene")
 	ui.go_back()
-	_check_eq(_quit_calls, 1, "Back on the current selector asks to close")
+	_check_eq([_current_calls, _quit_calls], [1, 0], "Back on the crisis archive returns to the current settlements")
 	await _tap_node(ui, "Choose_normal")
 	_check_eq(_controller(ui).get_directory(), dir + "/normal", "Normal slot path")
 	_check_eq(_text(ui, "HeaderMonth"), "Mar 1250", "header date")

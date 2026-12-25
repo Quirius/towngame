@@ -135,6 +135,11 @@ const MODIFIER_KEYS := ["food_output_pct", "heating_need_pct"]
 ## committed crises (sorted). Neutral values (100, 100, 0) reproduce the
 ## climate-only month exactly.
 const CRISIS_MODIFIER_KEYS := ["absent_pct", "food_crisis_pct", "food_output_pct", "heating_need_pct", "wood_output_pct"]
+## P9 policy modifiers: the crisis keys plus the effects of the month's
+## governing policies (sorted). Neutral values (0, 100, 100, 100) reproduce
+## the crisis month exactly; see _validate_policy_modifiers().
+const POLICY_MODIFIER_KEYS := ["absent_pct", "coin_flow_delta", "food_crisis_pct", "food_output_pct", "heating_need_pct",
+	"immigration_pct", "ration_pct", "topup_pct", "wood_output_pct"]
 const MODIFIER_PCT_MAX := 1000
 ## Role of the adults assigned to nothing in absent_shares() (they build homes).
 const IDLE_ROLE := "idle"
@@ -496,7 +501,8 @@ static func validate_inputs(inputs: Variant) -> Array[String]:
 ## Each is one rounding of the aggregate; 100/100 reproduces the defaults
 ## exactly. Other jobs, the food need and every other rule are unchanged.
 ## Since P8 the exact CRISIS_MODIFIER_KEYS set is also accepted (see
-## _validate_crisis_modifiers); no other key set is.
+## _validate_crisis_modifiers) and since P9 the exact POLICY_MODIFIER_KEYS
+## set (see _validate_policy_modifiers); no other key set is.
 static func validate_modifiers(modifiers: Variant) -> Array[String]:
 	var errors: Array[String] = []
 	if typeof(modifiers) != TYPE_DICTIONARY:
@@ -507,6 +513,8 @@ static func validate_modifiers(modifiers: Variant) -> Array[String]:
 		return errors
 	if d.size() == CRISIS_MODIFIER_KEYS.size() and d.has_all(CRISIS_MODIFIER_KEYS):
 		return _validate_crisis_modifiers(d)
+	if d.size() == POLICY_MODIFIER_KEYS.size() and d.has_all(POLICY_MODIFIER_KEYS):
+		return _validate_policy_modifiers(d)
 	if d.size() != MODIFIER_KEYS.size() or not d.has_all(MODIFIER_KEYS):
 		errors.append("modifiers: expected exactly keys %s" % [MODIFIER_KEYS])
 		return errors
@@ -536,6 +544,35 @@ static func _validate_crisis_modifiers(d: Dictionary) -> Array[String]:
 	return errors
 
 
+## P9 policy modifiers (POLICY_MODIFIER_KEYS), exact integers: the crisis
+## keys as above, plus
+##   coin_flow_delta -FLOW_LIMIT..FLOW_LIMIT: added to the coin background
+##     flow (taxation; 0 = the fixture's flow);
+##   topup_pct 1..MODIFIER_PCT_MAX: household food and heating need scaled
+##     before the single ceiling (taxation):
+##       food    = ceil(people * need.food * topup_pct / 10000)
+##       heating = ceil(people * need.heating * heating_need_pct * topup_pct / 1000000)
+##   ration_pct 0..100: food provision cap = floor(food need * ration_pct / 100);
+##     the need, and so the unmet food, stay the true requirement (rationing);
+##   immigration_pct 0..MODIFIER_PCT_MAX: monthly immigration limit =
+##     floor(immigration_max_per_month * immigration_pct / 100) (immigration).
+## 0, 100, 100 and 100 are the crisis month exactly.
+static func _validate_policy_modifiers(d: Dictionary) -> Array[String]:
+	var crisis := {}
+	for key in CRISIS_MODIFIER_KEYS:
+		crisis[key] = d[key]
+	var errors := _validate_crisis_modifiers(crisis)
+	var flow_limit: int = P3RulesScript.FLOW_LIMIT
+	if typeof(d["coin_flow_delta"]) != TYPE_INT or d["coin_flow_delta"] < -flow_limit or d["coin_flow_delta"] > flow_limit:
+		errors.append("modifiers.coin_flow_delta: must be an integer %d..%d" % [-flow_limit, flow_limit])
+	for key in ["immigration_pct", "ration_pct", "topup_pct"]:
+		var low := 1 if key == "topup_pct" else 0
+		var high := 100 if key == "ration_pct" else MODIFIER_PCT_MAX
+		if typeof(d[key]) != TYPE_INT or d[key] < low or d[key] > high:
+			errors.append("modifiers.%s: must be an integer %d..%d" % [key, low, high])
+	return errors
+
+
 ## floor(value * pct / 100) for non-negative value and pct; empty on overflow.
 @warning_ignore("integer_division")
 static func _scaled_output(value: int, pct: int) -> PackedInt64Array:
@@ -554,7 +591,7 @@ static func job_output(job: String, workers: int, inputs: Dictionary, modifiers:
 	var made := checked_mul(workers, inputs["job_output_per_worker"][job])
 	if not made.is_empty() and not modifiers.is_empty() and resource == "food":
 		made = _scaled_output(made[0], modifiers["food_output_pct"])
-	if not made.is_empty() and modifiers.size() == CRISIS_MODIFIER_KEYS.size():
+	if not made.is_empty() and modifiers.has("absent_pct"):
 		if resource == "food":
 			made = _scaled_output(made[0], modifiers["food_crisis_pct"])
 		elif resource == "wood":
@@ -829,7 +866,9 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 	var commission: Dictionary = pl["commission"]
 	var commissioning: bool = commission["kind"] != NO_KIND
 	# P8 epidemic: absent adults per role; all zero without crisis modifiers.
-	var crisis: bool = modifiers.size() == CRISIS_MODIFIER_KEYS.size()
+	var crisis: bool = modifiers.has("absent_pct")
+	# P9 governing policies; without policy modifiers every step below is P8's.
+	var policy: bool = modifiers.has("ration_pct")
 	var absent := absent_shares(o, pl, absent_count(adults, modifiers["absent_pct"]) if crisis else 0)
 	if absent.is_empty():
 		errors.append("simulation: absent workers out of range")
@@ -866,6 +905,8 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 	for r in RESOURCE_IDS:
 		var opening_stock: int = o["stocks"][r]
 		var flow: int = inputs["background_flow"][r]
+		if policy and r == "coin":
+			flow += modifiers["coin_flow_delta"]
 		var made: int = production[r]
 		var gross := opening_stock + flow + made
 		if gross > STOCK_MAX:
@@ -915,8 +956,24 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 					errors.append("simulation: heating need out of range")
 					return {}
 				required = P3RulesScript.ceil_div(heat[0], 10000)
-			var supplied: int = mini(required, available[r])
-			var by_default: int = mini(required, unreserved[r])
+				if policy:
+					heat = checked_mul(heat[0], modifiers["topup_pct"])
+					if heat.is_empty():
+						errors.append("simulation: heating need out of range")
+						return {}
+					required = P3RulesScript.ceil_div(heat[0], 1000000)
+			elif policy:
+				var food := checked_mul(demand[0], modifiers["topup_pct"])
+				if food.is_empty():
+					errors.append("simulation: food need out of range")
+					return {}
+				required = P3RulesScript.ceil_div(food[0], 10000)
+			# Rationing caps only what the stockpile provides; required stays the true need.
+			var cap := required
+			if policy and need == "food":
+				cap = _scaled_output(required, modifiers["ration_pct"])[0]
+			var supplied: int = mini(cap, available[r])
+			var by_default: int = mini(cap, unreserved[r])
 			available[r] -= supplied
 			unreserved[r] -= by_default
 			ledger[r]["household_topup"] += supplied
@@ -969,8 +1026,13 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 		"project_workers_unused": project_workers - working, "project_workers_working": working,
 	}
 
-	# 6. Migration after the month's resources and housing (P3 model).
-	var migration := P3RulesScript._migrate(population, total_before, o["hardship_streak"], housing["units_after"], needs, inputs, errors)
+	# 6. Migration after the month's resources and housing (P3 model); P9
+	#    immigration policy scales only the monthly immigration limit.
+	var migration_inputs := inputs
+	if policy:
+		migration_inputs = inputs.duplicate()
+		migration_inputs["immigration_max_per_month"] = _scaled_output(inputs["immigration_max_per_month"], modifiers["immigration_pct"])[0]
+	var migration := P3RulesScript._migrate(population, total_before, o["hardship_streak"], housing["units_after"], needs, migration_inputs, errors)
 	if migration.is_empty():
 		return {}
 
