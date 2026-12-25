@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M2 - P8 physical acceptance"
+phase: "M2 - next packet scope review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Install P8 v0.8.0, test Compound crisis, update to v0.8.1 without uninstalling; verify save retention and Debug MATCH dab0a490."
-updated_at: "2026-12-25T00:05:24Z"
+next_action: "P8 accepted. Review and approve the next M2 governing policies packet before implementation."
+updated_at: "2026-12-25T00:08:47Z"
 source:
   branch: "main"
-  commit: "51eb46d0b7b3050a008e8ba3987e10fc91794700"
-  verified_at: "2026-12-25T00:05:24Z"
+  commit: "45ec99aee86e5b90ff8dac739f12311d75b8cb16"
+  verified_at: "2026-12-25T00:08:47Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -34,10 +34,12 @@ summary:
     - "Owner completed Hard winter and confirmed the seasonal diagnostic; v0.6.2 archive and monthly report UI patch passed 33,406 automated checks in staging and checkout, 642 native GPU checks, Windows and signed ARM64 export; owner accepted the targeted phone retest on 2026-12-24. P6 complete."
     - "P7 owner approved and implemented: proportional hardship, gradual Unrest recovery, long-term Legitimacy, actual diversion cost, zero overthrow risk below 80 Unrest, one deterministic political roll per Seal, fixed Political crisis recovery test. All 36,361 automated checks in staging and checkout, 10,201 independent probability checks and 693 native GPU checks; P4/P6/P7 MATCH, signed ARM64 v0.7.0/v0.7.1 and Windows verified. Owner confirmed all worked and replay MATCH; P7 complete."
   in_progress:
-    - "P8 approved and implemented: three crisis types, gradually escalating world pressure and existing economy responses. All 40,597 automated checks passed in staging and actual checkout; 807 native render checks, all four replay pins, Windows and signed ARM64 v0.8.0/v0.8.1 verified and APKs delivered. Physical Android acceptance pending."
+    - "P8 approved and implemented: three crisis types, gradually escalating world pressure and existing economy responses. All 40,597 automated checks passed in staging and actual checkout; 807 native render checks, all four replay pins, Windows and signed ARM64 v0.8.0/v0.8.1 verified and APKs delivered. Owner confirmed everything worked and Debug MATCH on 2026-12-25. P8 complete."
+  in_progress:
+    - "Next M2 governing policies scope review awaits owner direction and approval."
   blockers: []
   open_questions:
-    - "M1, P6 and P7 accepted. P8 physical gate pending; further M2 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and P6-P8 accepted. Further M2 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -119,3 +121,6 @@ evidence:
   - path: "docs/P8_CRISES_ESCALATION.md"
     ref: "51eb46d0b7b3050a008e8ba3987e10fc91794700"
     note: "Owner-approved P8 scope, local verification and signed release evidence; physical phone gate pending."
+  - path: "docs/P8_CRISES_ESCALATION.md"
+    ref: "45ec99aee86e5b90ff8dac739f12311d75b8cb16"
+    note: "Owner confirmed physical Android acceptance and replay MATCH; P8 complete."
