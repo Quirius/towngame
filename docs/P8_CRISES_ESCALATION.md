@@ -25,5 +25,8 @@ Run `pwsh -File scripts/verify_p8.ps1` from checkout or `-Only test_p8_rules,tes
 - Native render checks 269 each at 1280x590,1600x900,2772x1280 = 807 checks, no failures. Compact crisis card, report and People screen inspected; wrapped notes prevent narrow-layout clipping.
 - Windows export startup/reopen, prior local save bytes unchanged and all four replay diagnostics match.
 - Both ARM64 landscape signed builds use package com.towngame.game, established signer SHA-256 45d5f96061f00b8c3904ff656a132da293ab26060cfb63c4629e8108ebaa887b, signature schemes v2/v3 and no requested permissions. Both 28,149,053 bytes. v0.8.0 code19 SHA-256 2982B363A460870A30229D767046C860F7B30484A83357DD6423CF7B906214DE; v0.8.1 code20 SHA-256 61BC3384351D79E597B0CA1D6BB474021C204C67BFDFEA1E639C046168D84717.
-- Physical phone acceptance pending: try both compound routes, verify saved month and active crises retained across signed update, Debug MATCH dab0a490.
+- Physical phone acceptance: owner reported everything worked well and obtained MATCH on 2026-12-25 at 01:08 CET. Overall acceptance confirmed; individual checks were not independently observed.
 - Actual Cukipuki checkout independently reran all 40,597 automated checks successfully, including previous packet and pinned replay checks.
+
+## Delivery note
+The owner asked why two APKs are delivered. Both include Debug; the second was solely for physical in-place update/save retention. For future routine packets, prefer one signed APK with Debug and test upgrade compatibility separately when needed, rather than routinely asking the owner to install two.
