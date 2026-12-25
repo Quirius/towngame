@@ -10,12 +10,12 @@ progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "P9 accepted. Review the Chronicle, scoring and minimal Legacy scope before implementation."
-updated_at: "2026-12-25T11:34:57Z"
+next_action: "P10 accepted. Review and approve P11 minimal Legacy progression before implementation."
+updated_at: "2026-12-25T13:51:21Z"
 source:
   branch: "main"
-  commit: "27eb6f367ea734e1e44e8e6b2d831f858e47e7df"
-  verified_at: "2026-12-25T11:34:57Z"
+  commit: "ff10d30cb7be7ccd1919665af97568c9b8f5965f"
+  verified_at: "2026-12-25T13:51:21Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -35,11 +35,12 @@ summary:
     - "P7 owner approved and implemented: proportional hardship, gradual Unrest recovery, long-term Legitimacy, actual diversion cost, zero overthrow risk below 80 Unrest, one deterministic political roll per Seal, fixed Political crisis recovery test. All 36,361 automated checks in staging and checkout, 10,201 independent probability checks and 693 native GPU checks; P4/P6/P7 MATCH, signed ARM64 v0.7.0/v0.7.1 and Windows verified. Owner confirmed all worked and replay MATCH; P7 complete."
     - "P8 approved and implemented: three crisis types, gradually escalating world pressure and existing economy responses. All 40,597 automated checks passed in staging and actual checkout; 807 native render checks, all four replay pins, Windows and signed ARM64 v0.8.0/v0.8.1 verified and APKs delivered. Owner confirmed everything worked and Debug MATCH on 2026-12-25. P8 complete."
     - "P9 governing policies implemented: taxation, rationing, immigration, separate three-month cooldowns, gradual expectations and transition shock. 44,707 checks in staging and checkout, 711 native layout checks, independent references and all five replay pins, Windows and one signed ARM64 v0.9.0 APK. Owner completed Governance challenge and confirmed replay MATCH on 2026-12-25. P9 complete."
+    - "P10 Chronicle and scoring implemented: sustained residents and development weighted by household coverage and World Pressure, survived months only, persistent Chronicle and terminal records, fixed Score challenge. 46,347 automated checks in staging and checkout, 756 native layout checks, independent references and six replay pins, Windows and one signed ARM64 v0.10.0 APK. Owner confirmed Score challenge and Debug MATCH on 2026-12-25. P10 complete."
   in_progress:
-    - "Chronicle, scoring and minimal Legacy scope review awaits owner approval."
+    - "P11 minimal Legacy scope review awaits owner approval."
   blockers: []
   open_questions:
-    - "M1 and P6-P9 accepted. Further M2 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and P6-P10 accepted. Further M2 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -127,3 +128,6 @@ evidence:
   - path: "docs/P9_GOVERNING_POLICIES.md"
     ref: "27eb6f367ea734e1e44e8e6b2d831f858e47e7df"
     note: "Owner-approved scope, verified source and signed release; owner completed Governance challenge and replay MATCH."
+  - path: "docs/P10_CHRONICLE_SCORING.md"
+    ref: "ff10d30cb7be7ccd1919665af97568c9b8f5965f"
+    note: "Approved scope, full checkout verification, signed APK and owner phone acceptance."
