@@ -1,7 +1,8 @@
 extends "res://tests/test_p6_ui_flow.gd"
-## Mount the configured P7 player scene with only the save location, storage
-## and viewport injected. Same paired touch and emulated mouse stream as the
-## P4-P6 suites; the P6 popup, guard and scroll helpers are reused unchanged.
+## Mount the P7 player scene (since P8 the political archive) with only the
+## save location, storage and viewport injected. Same paired touch and
+## emulated mouse stream as the P4-P6 suites; the P6 popup, guard and scroll
+## helpers are reused unchanged.
 const P7 := preload("res://app/p7_month_controller.gd")
 const Politics := preload("res://domain/p7_politics.gd")
 const P7_SCENE := "res://ui/p7_main.tscn"
@@ -9,7 +10,8 @@ const P7_SCENE := "res://ui/p7_main.tscn"
 
 func _run() -> void:
 	_suite = "test_p7_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), P7_SCENE, "player entry is P7")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p8_main.tscn", "player entry is P8; P7 retained")
+	_check(ResourceLoader.exists(P7_SCENE), "P7 player scene retained")
 	for scene in [P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _play_normal_p7()
@@ -29,12 +31,13 @@ func _launch(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vect
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(view)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load(P7_SCENE)
 	var ui = scene.instantiate()
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir
 	ui.storage_io = io
 	ui.legacy_handler = _on_legacy
+	ui.current_handler = _on_current
 	viewport.add_child(ui)
 	await _frames(4)
 	_check(_visible(ui, "ScenarioSelector") and not _visible(ui, "SealButton"), "selector is the opening page")
@@ -135,8 +138,11 @@ func _play_normal_p7() -> void:
 	_check(_node(ui, "Choose_legacy").get("style") == "quiet" and _node(ui, "Choose_legacy").size.x < _node(ui, "Choose_crisis").size.x, "Archive is quiet and compact")
 	await _tap_node(ui, "Choose_legacy")
 	_check_eq(_legacy_calls, 1, "the seasonal archive opens through its own scene")
+	_check_eq(_text(ui, "ArchiveHeading"), "Political archive", "political archive is named")
 	ui.go_back()
-	_check_eq(_quit_calls, 1, "Back on the current selector asks to close")
+	_check_eq([_current_calls, _quit_calls], [1, 0], "Back on the political archive returns to the current settlements")
+	await _tap_node(ui, "BackToCurrent")
+	_check_eq(_current_calls, 2, "Back to current settlements returns to the current settlements")
 	await _tap_node(ui, "Choose_normal")
 	_check_eq(_controller(ui).get_directory(), dir + "/normal", "Normal slot path")
 	_check_eq(_text(ui, "HeaderMonth"), "Mar 1250", "header date")

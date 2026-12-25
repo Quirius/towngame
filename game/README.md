@@ -473,3 +473,9 @@ editor Android SDK/JDK and debug signing configuration; do not commit signing ke
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
 presets. The current Android preset is v0.7.1-p7 (code 18).
+
+## P8 crises and gradual world pressure
+
+P8 builds on P7. The default selector offers Normal and Compound crisis, with independent saves; Archive retains P7/P6/P5. Run `scripts/verify_p8.ps1` using PowerShell from the repository. See [the approved packet](../docs/P8_CRISES_ESCALATION.md) for formulas, test routes and scope. Physical Android acceptance remains a separate gate.
+
+Local verification: 40,597 automated checks, 807 native render checks, P8 replay MATCH dab0a490, Windows and signed ARM64 v0.8.0/v0.8.1 verified. Physical acceptance pending.

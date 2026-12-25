@@ -1,7 +1,7 @@
 extends "res://tests/p4_ui_test_base.gd"
 ## Run twice in different processes with the SAME new, disposable user data,
 ## after tests/p5_cold_reopen.gd and tests/p6_cold_reopen.gd. No path override
-## on the configured player scene. Never touch an existing player run. The P4,
+## on the P7 player scene. Never touch an existing player run. The P4,
 ## P5 and P6 saves must stay byte-identical.
 const P7 := preload("res://app/p7_month_controller.gd")
 const P6 := preload("res://app/p6_month_controller.gd")
@@ -33,7 +33,8 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	# Since P8 the P7 selector is the political archive; load it directly.
+	var scene: PackedScene = load("res://ui/p7_main.tscn")
 	var ui = scene.instantiate()
 	viewport.add_child(ui)
 	await _frames(3)

@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame political stability: Unrest, Legitimacy and monthly overthrow over the seasonal settlement. The P6 seasonal settlements and the P1 to P5 scenes are retained."
+config/description="TownGame crises and world pressure: drought, storms and epidemic over the political, seasonal settlement. The P7 political settlements and the P1 to P6 scenes are retained."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p7_main.tscn"
+run/main_scene="res://ui/p8_main.tscn"
 
 [display]
 

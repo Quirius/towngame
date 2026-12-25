@@ -93,7 +93,7 @@ func _check_player_text(ui, tag: String) -> void:
 # --- Tests ----------------------------------------------------------------------------
 
 func _test_project_settings() -> void:
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p7_main.tscn", "main scene is P7")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p8_main.tscn", "main scene is P8")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app title unchanged")
 	_check_eq(ProjectSettings.get_setting("display/window/handheld/orientation"), 0, "landscape orientation (0)")
 	_check_eq(ProjectSettings.get_setting("display/window/stretch/mode"), "canvas_items", "canvas_items stretch")

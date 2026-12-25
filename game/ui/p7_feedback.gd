@@ -51,11 +51,11 @@ static func pressure_reasons(month: Dictionary) -> PackedStringArray:
 		out.append("Hardship %d months running: pressure +%d%%." % [month.streak_before + 1, month.amplify_pct - 100])
 	var target: int = month.target
 	if target > month.unrest_before:
-		out.append("Pressure %d pulls Unrest up, by at most %d a month." % [target, Politics.RISE_MAX])
+		out.append("Hardship pressure %d pulls Unrest up, by at most %d a month." % [target, Politics.RISE_MAX])
 	elif target < month.unrest_before:
-		out.append("Pressure %d is lower than Unrest, so it still eases a little (at most %d)." % [target, Politics.FALL_MAX])
+		out.append("Hardship pressure %d is lower than Unrest, so it still eases a little (at most %d)." % [target, Politics.FALL_MAX])
 	else:
-		out.append("Pressure %d holds Unrest where it is." % target)
+		out.append("Hardship pressure %d holds Unrest where it is." % target)
 	return out
 
 

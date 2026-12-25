@@ -131,7 +131,13 @@ const STATUS_COMPLETED := "completed"
 ## Optional per-month climate modifiers (P6 seasons). An empty dictionary is
 ## the historical P4 rule set exactly; see validate_modifiers().
 const MODIFIER_KEYS := ["food_output_pct", "heating_need_pct"]
+## P8 crisis modifiers: the climate keys plus the effects of the month's
+## committed crises (sorted). Neutral values (100, 100, 0) reproduce the
+## climate-only month exactly.
+const CRISIS_MODIFIER_KEYS := ["absent_pct", "food_crisis_pct", "food_output_pct", "heating_need_pct", "wood_output_pct"]
 const MODIFIER_PCT_MAX := 1000
+## Role of the adults assigned to nothing in absent_shares() (they build homes).
+const IDLE_ROLE := "idle"
 
 const STOCK_MAX := P3RulesScript.STOCK_MAX
 const JOB_CAPACITY_MAX := P3RulesScript.JOB_CAPACITY_MAX
@@ -489,6 +495,8 @@ static func validate_inputs(inputs: Variant) -> Array[String]:
 ##   heating need    = ceil(people * need_per_100_people.heating * heating_need_pct / 10000)
 ## Each is one rounding of the aggregate; 100/100 reproduces the defaults
 ## exactly. Other jobs, the food need and every other rule are unchanged.
+## Since P8 the exact CRISIS_MODIFIER_KEYS set is also accepted (see
+## _validate_crisis_modifiers); no other key set is.
 static func validate_modifiers(modifiers: Variant) -> Array[String]:
 	var errors: Array[String] = []
 	if typeof(modifiers) != TYPE_DICTIONARY:
@@ -497,6 +505,8 @@ static func validate_modifiers(modifiers: Variant) -> Array[String]:
 	var d: Dictionary = modifiers
 	if d.is_empty():
 		return errors
+	if d.size() == CRISIS_MODIFIER_KEYS.size() and d.has_all(CRISIS_MODIFIER_KEYS):
+		return _validate_crisis_modifiers(d)
 	if d.size() != MODIFIER_KEYS.size() or not d.has_all(MODIFIER_KEYS):
 		errors.append("modifiers: expected exactly keys %s" % [MODIFIER_KEYS])
 		return errors
@@ -507,6 +517,25 @@ static func validate_modifiers(modifiers: Variant) -> Array[String]:
 	return errors
 
 
+## P8 crisis modifiers (CRISIS_MODIFIER_KEYS), exact integers:
+##   food_output_pct 1..MODIFIER_PCT_MAX and heating_need_pct 0..MODIFIER_PCT_MAX
+##     as for the climate modifiers;
+##   food_crisis_pct 1..100: food job output after the season (drought);
+##   wood_output_pct 1..100: wood job output (storms);
+##   absent_pct 0..100: adults absent this month (epidemic),
+##     absent = ceil(adults * absent_pct / 100), split over every role by
+##     absent_shares(). Absent adults keep their assignments; they do no work.
+## 100, 100 and 0 are the climate-only month exactly.
+static func _validate_crisis_modifiers(d: Dictionary) -> Array[String]:
+	var errors: Array[String] = []
+	for key in CRISIS_MODIFIER_KEYS:
+		var low := 0 if key in ["absent_pct", "heating_need_pct"] else 1
+		var high := MODIFIER_PCT_MAX if key in ["food_output_pct", "heating_need_pct"] else 100
+		if typeof(d[key]) != TYPE_INT or d[key] < low or d[key] > high:
+			errors.append("modifiers.%s: must be an integer %d..%d" % [key, low, high])
+	return errors
+
+
 ## floor(value * pct / 100) for non-negative value and pct; empty on overflow.
 @warning_ignore("integer_division")
 static func _scaled_output(value: int, pct: int) -> PackedInt64Array:
@@ -514,6 +543,60 @@ static func _scaled_output(value: int, pct: int) -> PackedInt64Array:
 	if product.is_empty():
 		return product
 	return PackedInt64Array([product[0] / 100])
+
+
+## Output of one job's working staff (step 1 of simulate()): workers x output
+## per worker; food scaled by the season (food_output_pct) and, with crisis
+## modifiers, then by the drought (food_crisis_pct); wood scaled by the storms
+## (wood_output_pct). Each scaling floors once. Empty on overflow.
+static func job_output(job: String, workers: int, inputs: Dictionary, modifiers: Dictionary) -> PackedInt64Array:
+	var resource: String = P3RulesScript.JOB_RESOURCES[job]
+	var made := checked_mul(workers, inputs["job_output_per_worker"][job])
+	if not made.is_empty() and not modifiers.is_empty() and resource == "food":
+		made = _scaled_output(made[0], modifiers["food_output_pct"])
+	if not made.is_empty() and modifiers.size() == CRISIS_MODIFIER_KEYS.size():
+		if resource == "food":
+			made = _scaled_output(made[0], modifiers["food_crisis_pct"])
+		elif resource == "wood":
+			made = _scaled_output(made[0], modifiers["wood_output_pct"])
+	return made
+
+
+## Adults absent in a month: ceil(adults * absent_pct / 100), at most adults.
+static func absent_count(adults: int, absent_pct: int) -> int:
+	return mini(adults, P3RulesScript.ceil_div(adults * absent_pct, 100))
+
+
+## Splits absent adults (0..adults) over every role in proportion to its
+## planned workers, by largest remainder (P3 apportion: equal remainders in
+## role order). Stable role order: the food, stone and wood jobs, the
+## committed projects in id order, the new commission (COMMISSION_STEP), then
+## the adults assigned to nothing (IDLE_ROLE; they build homes). Each share is
+## at most its role's count and the shares sum to absent, so working plus
+## absent labor is exactly the adults. Assignments are never changed. {} when
+## absent or the plan's total is out of range. plan: plan_schema().
+static func absent_shares(opening: Dictionary, plan: Dictionary, absent: int) -> Dictionary:
+	var counts := {}
+	var roles := []
+	var assigned := 0
+	for job in JOB_IDS:
+		counts[job] = plan["assignments"][job]
+		roles.append(job)
+		assigned += counts[job]
+	for p in plan["projects"]:
+		counts[p["id"]] = p["workers"]
+		roles.append(p["id"])
+		assigned += p["workers"]
+	if plan["commission"]["kind"] != NO_KIND:
+		counts[COMMISSION_STEP] = plan["commission"]["workers"]
+		roles.append(COMMISSION_STEP)
+		assigned += plan["commission"]["workers"]
+	var idle: int = opening["population"][WORKING_GROUP] - assigned
+	if idle < 0:
+		return {}
+	counts[IDLE_ROLE] = idle
+	roles.append(IDLE_ROLE)
+	return P3RulesScript.apportion(counts, roles, absent)
 
 
 ## Job capacity with the bonuses of completed buildings (inputs and
@@ -745,6 +828,12 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 	var capacity := effective_capacity(inputs, o["buildings"])
 	var commission: Dictionary = pl["commission"]
 	var commissioning: bool = commission["kind"] != NO_KIND
+	# P8 epidemic: absent adults per role; all zero without crisis modifiers.
+	var crisis: bool = modifiers.size() == CRISIS_MODIFIER_KEYS.size()
+	var absent := absent_shares(o, pl, absent_count(adults, modifiers["absent_pct"]) if crisis else 0)
+	if absent.is_empty():
+		errors.append("simulation: absent workers out of range")
+		return {}
 
 	# 1. Workforce and staffed production (opening capacity).
 	var assigned := {}
@@ -755,9 +844,7 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 		production[r] = 0
 	for job in JOB_IDS:
 		var count: int = pl["assignments"][job]
-		var made := checked_mul(count, inputs["job_output_per_worker"][job])
-		if not made.is_empty() and not modifiers.is_empty() and P3RulesScript.JOB_RESOURCES[job] == "food":
-			made = _scaled_output(made[0], modifiers["food_output_pct"])
+		var made := job_output(job, count - absent[job], inputs, modifiers)
 		if made.is_empty():
 			errors.append("simulation: %s output out of range" % job)
 			return {}
@@ -770,7 +857,8 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 		project_workers += p["workers"]
 	if commissioning:
 		project_workers += commission["workers"]
-	var idle_before_housing := adults - assigned_total - project_workers
+	# Absent adults assigned to nothing cannot build homes either.
+	var idle_before_housing: int = adults - assigned_total - project_workers - absent[IDLE_ROLE]
 
 	# 2. Ledger opening, background flow and production.
 	var ledger := {}
@@ -837,11 +925,13 @@ static func simulate(opening: Dictionary, inputs: Dictionary, plan: Dictionary, 
 				"supplied": supplied, "unmet": required - supplied,
 			}
 		elif step_id == COMMISSION_STEP:
-			commission_result = _commission_step(o, commission, kinds[commission["kind"]], available, ledger, errors)
+			commission_result = _commission_step(o, commission, kinds[commission["kind"]], available, ledger, errors,
+				commission["workers"] - absent[COMMISSION_STEP])
 			if commission_result.is_empty():
 				return {}
 		else:
-			var result := _project_step(committed_by_id[step_id], planned_by_id[step_id], kinds[committed_by_id[step_id]["kind"]], available, ledger, errors)
+			var result := _project_step(committed_by_id[step_id], planned_by_id[step_id], kinds[committed_by_id[step_id]["kind"]], available, ledger, errors,
+				planned_by_id[step_id]["workers"] - absent[step_id])
 			if result.is_empty():
 				return {}
 			results[step_id] = result
@@ -1026,8 +1116,11 @@ static func _zero_materials() -> Dictionary:
 	return materials
 
 
-static func _project_step(committed: Dictionary, planned: Dictionary, spec: Dictionary, available: Dictionary, ledger: Dictionary, errors: Array[String]) -> Dictionary:
-	var work := _work(spec, planned["workers"], committed["progress"], available, ledger, errors)
+## working: the planned workers less the absent ones (all of them without an
+## epidemic); the planned workers stay assigned and are reported.
+static func _project_step(committed: Dictionary, planned: Dictionary, spec: Dictionary, available: Dictionary, ledger: Dictionary, errors: Array[String],
+		working: int) -> Dictionary:
+	var work := _work(spec, working, committed["progress"], available, ledger, errors)
 	if work.is_empty():
 		return {}
 	return {
@@ -1042,7 +1135,8 @@ static func _project_step(committed: Dictionary, planned: Dictionary, spec: Dict
 
 ## The new commission at its step: the whole upfront bundle or nothing, then
 ## its work in the same step.
-static func _commission_step(opening: Dictionary, commission: Dictionary, spec: Dictionary, available: Dictionary, ledger: Dictionary, errors: Array[String]) -> Dictionary:
+static func _commission_step(opening: Dictionary, commission: Dictionary, spec: Dictionary, available: Dictionary, ledger: Dictionary, errors: Array[String],
+		working: int) -> Dictionary:
 	var result := {
 		"blocked_by": [], "commissioned_month": opening["month"], "id": project_id(opening["next_project_seq"]),
 		"kind": commission["kind"], "limited_by": [], "materials": _zero_materials(), "new": true,
@@ -1063,7 +1157,7 @@ static func _commission_step(opening: Dictionary, commission: Dictionary, spec: 
 	for r in RESOURCE_IDS:
 		available[r] -= cost[r]
 		ledger[r]["project_upfront_paid"] += cost[r]
-	var work := _work(spec, commission["workers"], 0, available, ledger, errors)
+	var work := _work(spec, working, 0, available, ledger, errors)
 	if work.is_empty():
 		return {}
 	result["limited_by"] = work["limited_by"]
@@ -1331,7 +1425,10 @@ static func describe_warnings(record: Dictionary) -> Array[String]:
 		all_results.append(commission)
 	for res in all_results:
 		var limited: Array = res["limited_by"]
-		if res["status"] == STATUS_STALLED:
+		if res["status"] == STATUS_STALLED and limited.is_empty():
+			# Only with crisis modifiers: every planned worker is absent this month.
+			lines.append("%s: no work this month; all %d of its workers are sick." % [_result_label(res), res["workers"]])
+		elif res["status"] == STATUS_STALLED:
 			lines.append("%s: %d workers wait; not enough %s for any work this month." % [_result_label(res), res["workers"], " or ".join(PackedStringArray(limited))])
 		elif not limited.is_empty() and res["work_done"] < res["work_wanted"]:
 			lines.append("%s: only %d of %d work units can be paid for; not enough %s." % [_result_label(res), res["work_done"], res["work_wanted"], " or ".join(PackedStringArray(limited))])

@@ -306,12 +306,12 @@ func _wheel_down(ui, point: Vector2) -> void:
 # --- Tests ----------------------------------------------------------------------
 
 func _test_project_settings() -> void:
-	# P7 is the default scene. This suite still mounts P2.
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p7_main.tscn", "main scene is P7")
+	# P8 is the default scene. This suite still mounts P2.
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p8_main.tscn", "main scene is P8")
 	_check(ResourceLoader.exists("res://ui/p3_main.tscn"), "P3 scene retained")
 	_check(ResourceLoader.exists("res://ui/p2_main.tscn"), "P2 scene retained")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app name unchanged")
-	_check(str(ProjectSettings.get_setting("application/config/description")).contains("political stability"), "description names current P7 political stability packet")
+	_check(str(ProjectSettings.get_setting("application/config/description")).contains("crises and world pressure"), "description names current P8 crises packet")
 	_check(ResourceLoader.exists("res://ui/main.tscn"), "P1 scene retained")
 	_check_eq(ControllerScript.DEFAULT_DIRECTORY, "user://towngame/p2_active_run", "P2 data path")
 	_check_eq(StoreScript.DEFAULT_DIRECTORY, "user://towngame/active_run", "P1 data path untouched")

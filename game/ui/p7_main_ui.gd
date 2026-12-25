@@ -7,13 +7,16 @@ extends "res://ui/p6_main_ui.gd"
 ## controls; only the existing decisions change it. The single overthrow roll
 ## happens only at an actual Seal and is never shown. The P6 seasonal
 ## settlements open unchanged in their own scene through the quiet Archive
-## button; that scene's Back returns here.
+## button; that scene's Back returns here. Since P8 this selector is itself
+## archived: Back to current settlements and Android Back on it change scene
+## to the P8 selector.
 const Political := preload("res://app/p7_month_controller.gd")
 const PoliticalSlot := preload("res://domain/p7_state.gd")
 const Politics := preload("res://domain/p7_politics.gd")
 const PoliticalFeedback := preload("res://ui/p7_feedback.gd")
 const PoliticalReplay := preload("res://app/p7_replay_diagnostic.gd")
 const ARCHIVE_SCENE := "res://ui/p6_main.tscn"
+const POLITICAL_CURRENT_SCENE := "res://ui/p8_main.tscn"
 const POLITICAL_DESCRIPTIONS := {
 	"normal": "Endless, from March 1250. Shortages raise Unrest; keep the town supplied and calm.",
 	"crisis": "March 1250. Unrest 92, Legitimacy 25: calm the town for three safe, fully supplied months in a row.",
@@ -55,12 +58,13 @@ func _build_selector() -> Control:
 	var heading := _hbox(12)
 	heading.add_child(_icon("home", ThemeScript.ACCENT, 34))
 	heading.add_child(_label("TownGame", "NumberLabel"))
-	heading.add_child(_label("Choose a settlement", "SectionLabel"))
+	heading.add_child(_label("Political archive", "SectionLabel", "ArchiveHeading"))
 	heading.add_child(_spacer())
 	# Compact and quiet: the seasonal settlements are an archive, not a third choice.
 	heading.add_child(_button("Archive", "Choose_legacy", _open_legacy, "quiet", "next"))
+	heading.add_child(_button("Back to current settlements", "BackToCurrent", _open_current, "normal", "home"))
 	list.add_child(heading)
-	list.add_child(_label("Each settlement saves separately. Choose one to start or continue from its last save.", "MutedLabel", "", true))
+	list.add_child(_label("Each settlement saves separately and is never changed by going back. Choose one to start or continue from its last save.", "MutedLabel", "", true))
 	for key in PoliticalSlot.SLOTS:
 		var normal: bool = key == "normal"
 		list.add_child(_slot_card(key, PoliticalSlot.SLOTS[key], "SANDBOX" if normal else "CHALLENGE", POLITICAL_DESCRIPTIONS[key],
@@ -129,10 +133,20 @@ func _open_legacy() -> void:
 		get_tree().change_scene_to_file(ARCHIVE_SCENE)
 
 
-## This is the current selector: Back on it asks to close, as before P7.
+## Navigation only: opens, writes, migrates or deletes no save.
+func _open_current() -> void:
+	if not _selector.visible:
+		return
+	if current_handler.is_valid():
+		current_handler.call()
+	else:
+		get_tree().change_scene_to_file(POLITICAL_CURRENT_SCENE)
+
+
+## Since P8 this selector is an archive: Back on it returns to the current settlements.
 func go_back() -> void:
 	if _selector != null and _selector.visible and not _report_open():
-		_quit()
+		_open_current()
 		return
 	super.go_back()
 

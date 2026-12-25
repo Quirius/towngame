@@ -4,7 +4,8 @@ extends RefCounted
 ## the rect; y points down.
 ##
 ## Kinds: food, wood, stone, coin, people, home, check, cross, warn, up, down,
-## flat, next; added for the P4 scene (unused by P3): build, pause, ap.
+## flat, next; added for the P4 scene (unused by P3): build, pause, ap; added
+## for the P8 crises (unused before P8): drought, storm, epidemic.
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -66,6 +67,21 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 		"ap":  # action point token: diamond with a centre mark
 			_line(ci, c, r, [Vector2(0, -0.9), Vector2(0.9, 0), Vector2(0, 0.9), Vector2(-0.9, 0), Vector2(0, -0.9)], color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.22, 0.0, TAU, color, width)
+		"drought":  # sun with rays
+			_arc(ci, c, r, Vector2.ZERO, 0.38, 0.0, TAU, color, width)
+			for i in 8:
+				var a := TAU * i / 8.0
+				var d := Vector2(cos(a), sin(a))
+				_line(ci, c, r, [d * 0.58, d * 0.92], color, width)
+		"storm":  # cloud with a lightning bolt
+			_arc(ci, c, r, Vector2(-0.35, -0.25), 0.35, PI * 0.5, PI * 1.6, color, width)
+			_arc(ci, c, r, Vector2(0.15, -0.4), 0.42, PI * 1.05, PI * 1.95, color, width)
+			_line(ci, c, r, [Vector2(-0.7, 0.1), Vector2(0.75, 0.1)], color, width)
+			_line(ci, c, r, [Vector2(0.1, 0.1), Vector2(-0.15, 0.5), Vector2(0.15, 0.5), Vector2(-0.1, 0.95)], color, width)
+		"epidemic":  # medical cross in a circle
+			_arc(ci, c, r, Vector2.ZERO, 0.88, 0.0, TAU, color, width)
+			_line(ci, c, r, [Vector2(0, -0.5), Vector2(0, 0.5)], color, width)
+			_line(ci, c, r, [Vector2(-0.5, 0), Vector2(0.5, 0)], color, width)
 
 
 static func _line(ci: CanvasItem, c: Vector2, r: float, unit_points: Array, color: Color, width: float) -> void:
