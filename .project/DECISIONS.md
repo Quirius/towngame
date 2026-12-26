@@ -240,6 +240,17 @@ decisions:
         ref: "94cb95748d0620050d0ec1d454c258969e97c046"
         note: "Owner-approved P4 construction and AP decisions."
 
+  - id: "towngame-decision-023"
+    title: "P12 systemic balance before M3"
+    context: "Owner observed excessive stockpiling, easy crises, too little sustained tax pressure, workforce replacement limits and oversized first-run Legacy rewards."
+    state: "resolved"
+    resolution: "Finite expandable storage, no spoilage or maintenance for now; logging camp and rising expansion costs; housing follows immigration policy; manual replacements, working and reduced idle contribution to taxes, lasting High/Very high burden; escalating crisis frequency/severity/duration; development milestones and diminishing supplied-month survival payouts. P12 baseline accepted provisionally; later balance updates based on feedback."
+    decided_at: "2026-12-26T16:54:54Z"
+    evidence:
+      - path: "docs/P12_BALANCE.md"
+        ref: "f6a860d5539611678c5096f7e9b4fb3819058d17"
+        note: "Owner-approved balance packet and final verification."
+
 ---
 
 # TownGame decisions

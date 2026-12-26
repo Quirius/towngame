@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M2 complete - pre-M3 balance review"
+phase: "M2 complete - P12 balance accepted; M3 scope review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Review full-run balance findings and agree a pre-M3 corrective packet; implement only after scope approval."
-updated_at: "2026-12-26T02:38:46Z"
+next_action: "Choose first M3 economic development packet; detail and approve its scope before implementation."
+updated_at: "2026-12-26T20:14:41Z"
 source:
   branch: "main"
-  commit: "7c9b65d6631eabe7e3d1b2b36007d821e4136b7b"
-  verified_at: "2026-12-26T02:38:46Z"
+  commit: "f6a860d5539611678c5096f7e9b4fb3819058d17"
+  verified_at: "2026-12-26T20:14:41Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -38,11 +38,12 @@ summary:
     - "P10 Chronicle and scoring implemented: sustained residents and development weighted by household coverage and World Pressure, survived months only, persistent Chronicle and terminal records, fixed Score challenge. 46,347 automated checks in staging and checkout, 756 native layout checks, independent references and six replay pins, Windows and one signed ARM64 v0.10.0 APK. Owner confirmed Score challenge and Debug MATCH on 2026-12-25. P10 complete."
     - "P11 Legacy progression and grouped Challenges menu implemented: one reward per eligible ended Normal run, four permanent ranked talents, separate practice profile, flat scenario access. 49,064 automated checks in staging and actual checkout, 774 native checks, seven replay pins, independent reference, Windows and signed ARM64 v0.11.0 verified. Owner completed the Legacy challenge and confirmed Debug MATCH on Windows on 2026-12-25. P11 and M2 complete; physical Android P11 testing not reported."
     - "Owner accepted UI v0.11.1 on Android after a seven-year run on 2026-12-26. Presentation-only changes: 49,266 automated checks, 1,086 native layout checks and seven replay pins; signed Android and Windows builds verified."
+    - "P12 balance implemented, 50,203 automated checks in staging and checkout, 432 native layout checks, eight replay pins incl. a1a6be21; signed Android and Windows verified and delivered. Twenty-four completed resolver runs; adaptive mean 9 LP versus previous excessive rewards. Owner accepted the provisional baseline and will report future balance feedback; physical challenge completion and on-device replay not explicitly reported."
   in_progress:
-    - "Review housing, epidemic replacement staffing, persistent tax unrest, stockpiling and Legacy reward pacing before M3."
+    - "Review first M3 economic development packet; no implementation until owner approval."
   blockers: []
   open_questions:
-    - "M1 and M2 accepted; UI patch accepted. Full-run balance review and subsequent M3 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and M2 accepted; UI and P12 balance baseline accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -139,3 +140,6 @@ evidence:
   - path: "docs/UI_POLISH.md"
     ref: "7c9b65d6631eabe7e3d1b2b36007d821e4136b7b"
     note: "Owner Android UI acceptance and seven-year balance playtest findings."
+  - path: "docs/P12_BALANCE.md"
+    ref: "f6a860d5539611678c5096f7e9b4fb3819058d17"
+    note: "P12 owner-approved rules, calibration, verified exports and provisional baseline acceptance."
