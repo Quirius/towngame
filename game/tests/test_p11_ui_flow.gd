@@ -20,7 +20,16 @@ const LegacyCodec := preload("res://persistence/p11_generation_codec.gd")
 const LegacyPrep := preload("res://app/p11_legacy_challenge.gd")
 const P9Opening := preload("res://domain/p9_state.gd")
 const P11UI := preload("res://ui/p11_main_ui.gd")
+const LedgerIcons := preload("res://ui/p3_icons.gd")
+const LedgerIconControl := preload("res://ui/p3_icon.gd")
+const LedgerTapBase := preload("res://ui/p3_tap_button.gd")
+const LedgerTap := preload("res://ui/p11_tap_button.gd")
+const LedgerP3Theme := preload("res://ui/p3_theme.gd")
 const P11_SCENE := "res://ui/p11_main.tscn"
+## Icon kinds added for the P11 ledger polish.
+const LEDGER_ICONS := ["back", "more", "less", "book", "crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout",
+	"leaf", "snow", "info"]
+const LEDGER_TABS := ["NavOverview", "NavPeople", "NavProjects", "NavEconomy", "NavGovernance", "NavChronicle", "NavDebug"]
 const CHALLENGES := ["legacy", "scoring", "governance", "compound", "crisis", "winter", "heating", "construction"]
 const ARCHIVED := ["p10", "p9", "p8", "p7", "p6", "p5"]
 
@@ -38,6 +47,7 @@ func _run() -> void:
 	await _normal_legacy_p11()
 	await _award_failure_p11()
 	await _debug_p11()
+	await _ledger_p11()
 	await _layout_p11(BASE, 1.0, Vector4.ZERO)
 	await _layout_p11(DESKTOP_16_9, 1.0, Vector4.ZERO)
 	await _layout_p11(POCO, POCO_SCALE, Vector4(48, 20, 60, 24))
@@ -251,7 +261,10 @@ func _legacy_challenge_p11() -> void:
 	_check_eq(_text(ui, "RestartScenario"), "Restart challenge", "the challenge restarts")
 	var total := controller.get_score()
 	_check(total > 0, "with a scored history")
+	_check(not _visible(ui, "ScoreLine") and _visible(ui, "ScoreEstimateChip"), "prepared score compact by default")
+	await _tap_node(ui, "Details_score")
 	_check_score_card(ui, "prepared turn")
+	await _tap_node(ui, "Details_score")
 	await _seal_exact(ui)
 	_check(controller.is_terminal() and _visible(ui, "RunEndCard"), "the prepared Seal ends the run")
 	_check_eq(_text(ui, "RunEndTitle"), "Overthrown · final score %s" % ChronicleFeedback.number(total), "the final surviving score")
@@ -277,6 +290,7 @@ func _legacy_challenge_p11() -> void:
 	_check_has(_text(ui, "ConfirmLabel"), "no refund or respec", "permanent")
 	await _tap_node(ui, "ConfirmOk")
 	_check_eq([_text(ui, "LegacyBalance"), _text(ui, "TalentRank_preparedness")], ["%d LP" % (lp - 5), "Rank 1 of 5"], "5 LP spent on Preparedness")
+	_check_eq(_owned_pips(ui, "preparedness"), 1, "one of five rank pips filled")
 	_check_eq(_text(ui, "Buy_preparedness"), "Buy rank 2 · 10 LP", "the next price")
 	_check_eq(_text(ui, "LegacyPlay"), "Start next settlement", "then start the next settlement")
 	await _tap_menu(ui, "LegacyPlay")
@@ -402,6 +416,161 @@ func _debug_p11() -> void:
 	await _unmount(ui)
 
 
+## Filled rank pips of one talent on the Legacy screen.
+func _owned_pips(ui, talent: String) -> int:
+	var pips = _node(ui, "TalentPips_" + talent)
+	var count := 0
+	if pips == null:
+		return -1
+	for segment in pips.segments:
+		if segment[1] == LedgerP3Theme.ACCENT:
+			count += 1
+	return count
+
+
+## Drawn icon kinds in the scene that the icon library does not know.
+func _unknown_icons(ui) -> Array:
+	var out := []
+	for node in _descendants(ui):
+		var kind := ""
+		if node.get_script() == LedgerIconControl:
+			kind = node.kind
+		elif node is LedgerTapBase:
+			kind = node.icon_kind
+		if not kind.is_empty() and not LedgerIcons.KINDS.has(kind):
+			out.append("%s:%s" % [node.name, kind])
+	return out
+
+
+## The P11 ledger polish, presentation only: the new drawn icons, the
+## ledger theme and buttons (the Seal unchanged), the status bar's exact
+## signed changes, the Overview leading with what needs attention, compact
+## chips with exact values, and secondary text opening and closing on
+## request with its exact unchanged wording, never touching the plan or a
+## save.
+func _ledger_p11() -> void:
+	var strip_view := SubViewport.new()
+	strip_view.size = Vector2i(720, 60)
+	root.add_child(strip_view)
+	var strip := HBoxContainer.new()
+	strip_view.add_child(strip)
+	for kind in LEDGER_ICONS:
+		_check(LedgerIcons.KINDS.has(kind), "icon kind listed: " + kind)
+		strip.add_child(LedgerIconControl.new(kind, Color.WHITE, 40.0))
+	await _frames(2)
+	_check_eq(strip.get_child_count(), LEDGER_ICONS.size(), "every new icon is drawn")
+	strip_view.queue_free()
+	await _frames(1)
+
+	var dir := _fresh_dir("p11_ledger")
+	var ui = await _launch_p11(dir)
+	var ledger: Theme = ui.theme
+	_check(ledger != null and ledger.has_stylebox("panel", "ChipPanel") and ledger.has_stylebox("panel", "DetailsPanel")
+		and ledger.get_type_variation_base("KickerLabel") == &"Label", "the P11 scene uses the ledger theme")
+	_check(_node(ui, "Home_normal") is LedgerTap and _node(ui, "MenuBack") is LedgerTap, "menu buttons are ledger buttons")
+	_check_eq(_unknown_icons(ui), [], "every drawn icon on the menus is a known kind")
+	# Menu cards: one line first, the full guidance on request.
+	await _tap_menu(ui, "Home_challenges")
+	for entry in P11UI.CHALLENGE_ENTRIES:
+		var id: String = "Challenge_" + entry[0]
+		_check(_visible(ui, id + "_summary") and not _text(ui, id + "_summary").is_empty(), id + ": one-line summary")
+		_check(not _visible(ui, id + "_info") and _visible(ui, "Details_menu_" + id), id + ": full description waits behind Details")
+		_check((_node(ui, "Details_menu_" + id) as Control).get_global_rect().size.y >= 58.0 - 1.0, id + ": Details is a full touch target")
+	var first: String = "Challenge_" + P11UI.CHALLENGE_ENTRIES[0][0]
+	await _tap_menu(ui, "Details_menu_" + first)
+	_check(_visible(ui, first + "_info"), "Details shows the full description")
+	_check_eq(_text(ui, first + "_info"), P11UI.CHALLENGE_ENTRIES[0][6], "the full description is unchanged")
+	_check_eq(_text(ui, "Details_menu_" + first), "Hide", "the open toggle says Hide")
+	_check_eq(ui.current_view(), "challenges", "Details opens nothing else")
+	await _tap_menu(ui, "Details_menu_" + first)
+	_check(not _visible(ui, first + "_info") and _text(ui, "Details_menu_" + first) == "Details", "Hide folds it again")
+	_check_eq(_menu_files(dir), 0, "details never open or write a save")
+	await _tap_menu(ui, "MenuBack")
+	_check(_node(ui, "Card_Home_legacy").is_ancestor_of(_node(ui, "HomeLegacy")), "the Legacy balance sits on the Legacy card")
+	# The settlement: status bar, rail and the decision-first Overview.
+	await _tap_menu(ui, "Home_normal")
+	var controller := _p11(ui)
+	_check(_node(ui, "HeaderRow").is_ancestor_of(_node(ui, "Scenarios")) and _text(ui, "Scenarios") == "Menu", "the way back is Menu in the status bar")
+	for nav in LEDGER_TABS:
+		var icon: String = _node(ui, nav).icon_kind
+		_check(not icon.is_empty() and LedgerIcons.KINDS.has(icon) and not _text(ui, nav).is_empty(), nav + ": icon and short label")
+	_check_eq(_node(ui, "NavOverview").style, "nav_active", "the open tab is marked")
+	_check_eq(_node(ui, "HeaderSeasonIcon").kind, P11UI.SEASON_ICONS[controller.get_climate().season], "the season icon of the month")
+	var ov: Dictionary = controller.get_overview()
+	for r in RESOURCES:
+		var change: int = ov.stocks[r].expected_change
+		_check_eq(_text(ui, "HeaderRes_" + r), str(controller.get_baseline().stocks[r]), "status bar keeps the saved stock: " + r)
+		_check_eq(_text(ui, "HeaderDelta_" + r), _delta_text(change), "status bar shows the exact change if sealed: " + r)
+		_check_eq(_node(ui, "HeaderDeltaIcon_" + r).kind, "up" if change > 0 else ("down" if change < 0 else "flat"), "a drawn direction, not only colour: " + r)
+		_check(_visible(ui, "HeaderDelta_" + r), "the change is visible at the base size: " + r)
+	_check(_node(ui, "WarningsCard").get_index() < _node(ui, "ScoreCard").get_index(), "what needs attention comes before the standing cards")
+	var seal = _node(ui, "SealButton")
+	_check_eq([seal.style, (seal as Control).custom_minimum_size, seal.font_size], ["primary", Vector2(250, 62), 22], "the Seal button is unchanged")
+	_check_eq(LedgerTap.LedgerTheme.button_box("primary", false, false, false, 1.0), LedgerP3Theme.button_box("primary", false, false, false, 1.0),
+		"the Seal keeps the P3 drawing")
+	_check_eq(_unknown_icons(ui), [], "every drawn icon in the settlement is a known kind")
+	# Chips carry the exact values of this plan.
+	var estimate: Dictionary = controller.get_score_estimate()
+	_check_eq(_text(ui, "ScoreEstimateChipText"), "+%s if the Seal survives" % ChronicleFeedback.number(estimate.points), "score chip is the exact estimate")
+	var month: Dictionary = controller.get_political_forecast()
+	_check_eq(_text(ui, "UnrestChipText"), "Unrest %d → %d (%s)" % [month.unrest_before, month.unrest_after, _delta_text(month.unrest_after - month.unrest_before)],
+		"Unrest chip is the exact forecast")
+	_check_eq(_text(ui, "LegitimacyChipText"), "Legitimacy %d → %d (%s)" % [month.legitimacy_before, month.legitimacy_after,
+		_delta_text(month.legitimacy_after - month.legitimacy_before)], "Legitimacy chip is the exact forecast")
+	_check(_visible(ui, "RiskChip"), "the overthrow risk is a chip")
+	var climate: Dictionary = controller.get_climate()
+	_check_eq(_text(ui, "SeasonFoodChipText"), "Food work %d%%" % climate.food_pct, "season chip is the exact food-work rate")
+	_check_eq(_text(ui, "PolicyCoinChipText"), "Taxes +%d Coin" % controller.get_policy_effects().coin, "policy chip is the exact tax income")
+	_check_has(_text(ui, "LegacyAwardChipText"), LegacyText.lp(LegacyRule.award_lp(controller.get_score())), "Legacy chip is the exact award now")
+	# The one-line goal first; the full goal and reasons on request.
+	var plan := controller.get_plan_values()
+	var token := controller.get_seal_token()
+	_check(not _visible(ui, "ScoreLine") and _visible(ui, "ScoreEstimateChip"), "score formula folded, exact contingent estimate visible")
+	await _tap_node(ui, "Details_score")
+	_check(_visible(ui, "ScoreLine"), "score Details opens the full formula")
+	_check_eq(_text(ui, "ScoreLine"), ChronicleFeedback.estimate_line(estimate), "unchanged exact contingent formula")
+	await _tap_node(ui, "Details_score")
+	_check(not _visible(ui, "ScoreLine"), "score Details folds again")
+	_check(_visible(ui, "ObjectiveShort") and not _text(ui, "ObjectiveShort").is_empty() and not _visible(ui, "Objective"), "one-line goal first")
+	await _tap_node(ui, "Details_goal")
+	_check(_visible(ui, "Objective"), "Details shows the full goal")
+	_check_has(_text(ui, "Objective"), "Endless scored run with your Legacy talents", "the full goal text is unchanged")
+	await _tap_node(ui, "Details_goal")
+	_check(not _visible(ui, "Objective"), "Hide folds the goal")
+	_check(not _visible(ui, "PoliticsReasons") and not _visible(ui, "PoliticsForecast"), "political reasons wait behind Details")
+	await _tap_node(ui, "Details_politics")
+	_check(_visible(ui, "PoliticsReasons") and _visible(ui, "PoliticsForecast"), "Details shows the political sentences")
+	_check_eq(_text(ui, "PoliticsForecast"), "After this Seal: " + "Unrest %d → %d (%s), Legitimacy %d → %d (%s)" % [month.unrest_before, month.unrest_after,
+		_delta_text(month.unrest_after - month.unrest_before), month.legitimacy_before, month.legitimacy_after,
+		_delta_text(month.legitimacy_after - month.legitimacy_before)] + ".", "the full political sentence is unchanged")
+	await _tap_node(ui, "NavPeople")
+	await _tap_node(ui, "NavOverview")
+	_check(_visible(ui, "PoliticsReasons"), "an open Details stays open across tabs")
+	await _tap_node(ui, "Details_politics")
+	_check(not _visible(ui, "PoliticsReasons"), "and closes again")
+	_check_eq([controller.get_plan_values(), controller.get_seal_token()], [plan, token], "Details change no plan and never seal")
+	# Governance and Chronicle explanations, Economy need bars.
+	await _tap_node(ui, "NavGovernance")
+	_check(not _visible(ui, "GovernanceIntro") and _visible(ui, "PolicyFamilies"), "Governance: how policies work under Details")
+	await _tap_node(ui, "Details_governance")
+	_check(_visible(ui, "GovernanceIntro"), "Governance: Details shows how policies work")
+	await _tap_node(ui, "NavEconomy")
+	for need in ["food", "heating"]:
+		var bar = _node(ui, "EcoNeedBar_" + need)
+		var entry: Dictionary = controller.get_overview().needs[need]
+		_check(bar != null and bar.total == entry.required and bar.segments[0][0] == entry.supplied and bar.segments[1][0] == entry.unmet,
+			"Economy: exact supplied / short bar for " + need)
+	await _tap_node(ui, "NavChronicle")
+	_check(not _visible(ui, "ChronicleRule"), "Chronicle: the scoring rule under Details")
+	await _tap_node(ui, "NavOverview")
+	await _tap_node(ui, "Scenarios")
+	await _tap_menu(ui, "Home_legacy")
+	for talent in LegacyRule.TALENTS:
+		_check_eq([_owned_pips(ui, talent), (_node(ui, "TalentPips_" + talent).segments as Array).size()], [0, 5], talent + ": five empty rank pips")
+	_check(not _visible(ui, "LegacyRules") and _visible(ui, "Details_legacy_rules"), "Legacy: the rules under Details")
+	await _unmount(ui)
+
+
 func _layout_p11(view: Vector2, scale: float, insets: Vector4) -> void:
 	var dir := _fresh_dir("p11_layout")
 	var ui = await _launch_p11(dir, view, scale, insets)
@@ -439,6 +608,10 @@ func _layout_p11(view: Vector2, scale: float, insets: Vector4) -> void:
 	_check(_node(ui, "MenuPages").get_combined_minimum_size().x <= menu.size.x + 1, "no horizontal clipping on Legacy at %s" % view)
 	await _tap_menu(ui, "MenuBack")
 	await _tap_menu(ui, "Home_challenges")
+	var details := _node(ui, "Details_menu_Challenge_legacy") as Control
+	menu.ensure_control_visible(details)
+	await _frames(2)
+	_check(safe.encloses(details.get_global_rect()) and details.get_global_rect().size.y >= 58.0 * scale - 1.0, "menu Details reachable and touchable at %s" % view)
 	await _tap_menu(ui, "Challenge_legacy")
 	for nav in ["NavChronicle", "NavGovernance", "NavProjects", "NavPeople", "NavEconomy", "NavDebug", "NavOverview"]:
 		await _tap_node(ui, nav)
@@ -446,8 +619,17 @@ func _layout_p11(view: Vector2, scale: float, insets: Vector4) -> void:
 			if _visible(ui, fixed):
 				_check(safe.encloses(_node(ui, fixed).get_global_rect()), "%s %s safe at %s rect=%s bounds=%s" % [nav, fixed, view, _node(ui, fixed).get_global_rect(), safe])
 		_check(_node(ui, "Pages").get_combined_minimum_size().x <= _scroll(ui).size.x + 1, "no horizontal clipping " + nav)
+	# Seven tabs and Menu keep the full 58 px touch target, all inside the safe area.
+	for nav in LEDGER_TABS + ["Scenarios"]:
+		var rect := (_node(ui, nav) as Control).get_global_rect()
+		_check(rect.size.y >= 58.0 * scale - 1.0 and safe.encloses(rect), "%s is a full 58 px touch target at %s (%s)" % [nav, view, rect])
+	for key in ["goal", "score", "politics"]:
+		var toggle := _node(ui, "Details_" + key) as Control
+		_check(toggle != null and toggle.is_visible_in_tree() and toggle.get_global_rect().size.y >= 58.0 * scale - 1.0, "Overview Details %s is a full touch target at %s" % [key, view])
 	var card := _node(ui, "LegacyCard") as Control
 	_check(card.get_combined_minimum_size().x <= _scroll(ui).size.x + 1, "Legacy card fits at %s" % view)
+	var conditions := _node(ui, "ConditionsGrid") as Control
+	_check(conditions.get_combined_minimum_size().x <= _scroll(ui).size.x + 1, "politics, policies and season fit side by side at %s" % view)
 	await _seal_via_ui(ui)
 	await _check_modal_scroll(ui, view, scale, insets, view.y < 700.0)
 	await _unmount(ui)

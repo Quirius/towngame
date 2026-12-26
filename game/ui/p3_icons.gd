@@ -6,7 +6,14 @@ extends RefCounted
 ## Kinds: food, wood, stone, coin, people, home, check, cross, warn, up, down,
 ## flat, next; added for the P4 scene (unused by P3): build, pause, ap; added
 ## for the P8 crises (unused before P8): drought, storm, epidemic; added for
-## the P9 Governance tab (unused before P9): policy.
+## the P9 Governance tab (unused before P9): policy; added for the P11 ledger
+## polish (unused before P11): back, more, less, book, crown, gear, scales,
+## laurel, calendar, hourglass, sprout, leaf, snow, info.
+
+## Every kind draw() knows (tests check that no scene asks for another one).
+const KINDS: Array[String] = ["food", "wood", "stone", "coin", "people", "home", "check", "cross", "warn", "up", "down",
+	"flat", "next", "build", "pause", "ap", "drought", "storm", "epidemic", "policy", "back", "more", "less", "book",
+	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info"]
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -89,6 +96,73 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 			for y in [-0.5, -0.2, 0.1]:
 				_line(ci, c, r, [Vector2(-0.4, y), Vector2(0.4, y)], color, width)
 			_arc(ci, c, r, Vector2(0.15, 0.55), 0.2, 0.0, TAU, color, width)
+		"back":  # arrow pointing left (leave, return)
+			_line(ci, c, r, [Vector2(0.85, 0), Vector2(-0.85, 0)], color, width)
+			_line(ci, c, r, [Vector2(-0.25, -0.55), Vector2(-0.85, 0), Vector2(-0.25, 0.55)], color, width)
+		"more":  # chevron down: show details
+			_line(ci, c, r, [Vector2(-0.6, -0.25), Vector2(0, 0.35), Vector2(0.6, -0.25)], color, width)
+		"less":  # chevron up: hide details
+			_line(ci, c, r, [Vector2(-0.6, 0.25), Vector2(0, -0.35), Vector2(0.6, 0.25)], color, width)
+		"book":  # open chronicle: two pages on a spine
+			_line(ci, c, r, [Vector2(0, -0.6), Vector2(0, 0.8)], color, width)
+			_line(ci, c, r, [Vector2(0, -0.6), Vector2(-0.35, -0.8), Vector2(-0.9, -0.75), Vector2(-0.9, 0.6), Vector2(-0.35, 0.62),
+				Vector2(0, 0.8)], color, width)
+			_line(ci, c, r, [Vector2(0, -0.6), Vector2(0.35, -0.8), Vector2(0.9, -0.75), Vector2(0.9, 0.6), Vector2(0.35, 0.62),
+				Vector2(0, 0.8)], color, width)
+		"crown":  # the lord's legacy
+			_line(ci, c, r, [Vector2(-0.85, 0.5), Vector2(-0.85, -0.45), Vector2(-0.42, 0.05), Vector2(0, -0.7), Vector2(0.42, 0.05),
+				Vector2(0.85, -0.45), Vector2(0.85, 0.5), Vector2(-0.85, 0.5)], color, width)
+			_line(ci, c, r, [Vector2(-0.85, 0.82), Vector2(0.85, 0.82)], color, width)
+		"gear":  # cog: ring, hub and eight teeth
+			_arc(ci, c, r, Vector2.ZERO, 0.52, 0.0, TAU, color, width)
+			_arc(ci, c, r, Vector2.ZERO, 0.18, 0.0, TAU, color, width)
+			for i in 8:
+				var a := TAU * i / 8.0
+				var d := Vector2(cos(a), sin(a))
+				_line(ci, c, r, [d * 0.55, d * 0.9], color, width * 1.6)
+		"scales":  # balance of Unrest and Legitimacy
+			_line(ci, c, r, [Vector2(0, -0.85), Vector2(0, 0.8)], color, width)
+			_line(ci, c, r, [Vector2(-0.5, 0.82), Vector2(0.5, 0.82)], color, width)
+			_line(ci, c, r, [Vector2(-0.8, -0.55), Vector2(0.8, -0.55)], color, width)
+			_line(ci, c, r, [Vector2(-0.8, -0.55), Vector2(-1.0, 0.05), Vector2(-0.6, 0.05), Vector2(-0.8, -0.55)], color, width)
+			_line(ci, c, r, [Vector2(0.8, -0.55), Vector2(0.6, 0.05), Vector2(1.0, 0.05), Vector2(0.8, -0.55)], color, width)
+		"laurel":  # score wreath: two leafy branches
+			_arc(ci, c, r, Vector2(0, 0.05), 0.78, PI * 0.55, PI * 1.4, color, width)
+			_arc(ci, c, r, Vector2(0, 0.05), 0.78, -PI * 0.4, PI * 0.45, color, width)
+			for y in [-0.3, 0.15, 0.55]:
+				var x := sqrt(maxf(0.0, 0.78 * 0.78 - (y - 0.05) * (y - 0.05)))
+				_line(ci, c, r, [Vector2(-x, y), Vector2(-x + 0.32, y - 0.2)], color, width)
+				_line(ci, c, r, [Vector2(x, y), Vector2(x - 0.32, y - 0.2)], color, width)
+		"calendar":  # month page with binding rings
+			_line(ci, c, r, [Vector2(-0.8, -0.6), Vector2(0.8, -0.6), Vector2(0.8, 0.85), Vector2(-0.8, 0.85), Vector2(-0.8, -0.6)], color, width)
+			_line(ci, c, r, [Vector2(-0.8, -0.2), Vector2(0.8, -0.2)], color, width)
+			_line(ci, c, r, [Vector2(-0.4, -0.88), Vector2(-0.4, -0.42)], color, width)
+			_line(ci, c, r, [Vector2(0.4, -0.88), Vector2(0.4, -0.42)], color, width)
+		"hourglass":  # time: the next month
+			_line(ci, c, r, [Vector2(-0.6, -0.85), Vector2(0.6, -0.85)], color, width)
+			_line(ci, c, r, [Vector2(-0.6, 0.85), Vector2(0.6, 0.85)], color, width)
+			_line(ci, c, r, [Vector2(-0.45, -0.85), Vector2(-0.45, -0.55), Vector2(0.45, 0.55), Vector2(0.45, 0.85)], color, width)
+			_line(ci, c, r, [Vector2(0.45, -0.85), Vector2(0.45, -0.55), Vector2(-0.45, 0.55), Vector2(-0.45, 0.85)], color, width)
+		"sprout":  # spring: a shoot with two leaves
+			_line(ci, c, r, [Vector2(0, 0.85), Vector2(0, -0.2)], color, width)
+			_line(ci, c, r, [Vector2(0, 0.15), Vector2(-0.55, -0.1), Vector2(-0.75, -0.55), Vector2(-0.3, -0.4), Vector2(0, 0.15)], color, width)
+			_line(ci, c, r, [Vector2(0, -0.2), Vector2(0.5, -0.5), Vector2(0.7, -0.9), Vector2(0.25, -0.78), Vector2(0, -0.2)], color, width)
+			_line(ci, c, r, [Vector2(-0.6, 0.85), Vector2(0.6, 0.85)], color, width)
+		"leaf":  # autumn: a falling leaf with its vein
+			_line(ci, c, r, [Vector2(-0.75, 0.75), Vector2(-0.6, -0.1), Vector2(-0.1, -0.7), Vector2(0.8, -0.8), Vector2(0.7, 0.1),
+				Vector2(0.1, 0.6), Vector2(-0.75, 0.75)], color, width)
+			_line(ci, c, r, [Vector2(-0.9, 0.9), Vector2(0.55, -0.55)], color, width)
+		"snow":  # winter: six-armed flake
+			for i in 3:
+				var a := PI * i / 3.0
+				var d := Vector2(cos(a), sin(a)) * 0.85
+				_line(ci, c, r, [-d, d], color, width)
+			for side in [-1.0, 1.0]:
+				_line(ci, c, r, [Vector2(-0.2, -0.62 * side), Vector2(0, -0.42 * side), Vector2(0.2, -0.62 * side)], color, width)
+		"info":  # a note in the margin
+			_arc(ci, c, r, Vector2.ZERO, 0.88, 0.0, TAU, color, width)
+			_line(ci, c, r, [Vector2(0, -0.1), Vector2(0, 0.5)], color, width)
+			_line(ci, c, r, [Vector2(0, -0.45), Vector2(0, -0.4)], color, width)
 
 
 static func _line(ci: CanvasItem, c: Vector2, r: float, unit_points: Array, color: Color, width: float) -> void:

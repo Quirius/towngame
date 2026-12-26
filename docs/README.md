@@ -15,6 +15,7 @@ linked document.
 | [Initial setup](INITIAL_SETUP.md) | Why the documentation is structured this way |
 | [Development roadmap](DEVELOPMENT_ROADMAP.md) | Proposed milestones, feature detailing workflow and acceptance gates |
 | [P1–P6 implementation](../game/README.md) | Build, tests, validation evidence and known limits |
+| [P11 UI polish](UI_POLISH.md) | Pre-M3 presentation-only ledger look, scope, unchanged contracts and test instructions |
 | [P6 seasonal survival](P6_SEASONAL_SURVIVAL.md) | Approved calendar, seasonal effects, winter challenge, saves and verification |
 | [P5 playable loop](P5_PLAYABLE_LOOP.md) | Approved slots, challenges, reports and acceptance |
 | [P4 projects and AP](P4_PROJECTS_AP.md) | Approved construction/AP rules, interface and acceptance |
