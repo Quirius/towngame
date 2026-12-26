@@ -1,6 +1,32 @@
 # TownGame playable settlement
 
-## P11 Legacy progression (default entry)
+## P12 balance (default entry, 0.12.0)
+
+[Owner-approved P12 rules, coefficients, verification and calibration](../docs/P12_BALANCE.md). The default [player scene](ui/p12_main.tscn) is the P11 ledger scene with P12 settlements: **Normal** (March 1250 under the P12 rules: finite Food/Stone/Wood storage with visible overflow, Granary, Stockyard and Logging camp, rising locked expansion costs, homes for the immigration openings, cover for the sick, taxes earned by work with a lasting High/Very high burden, a harder crisis curve, milestone and survival score; an overthrow earns floor(score / 100) LP once in the P12 profile), **Legacy** (the P12 profile), **Challenges** (the P12 Sick harvest first, then every earlier challenge) and **Archive** (P11 Legacy Normal under its old rules first, then P10 down to P5). Each earlier settlement opens directly in its own scene and save; Back returns here. Saves: `user://towngame/p12/<normal|harvest>`, `records`, `profile`; nothing earlier is read, migrated or changed. Debug adds the pinned P12 balance replay MATCH (a1a6be21).
+
+**Status:** implemented and verified in staging and the actual checkout (50,203 automated checks, zero failures; 432 native layout checks). Windows packaged replay and signed landscape ARM64 APK verified. Owner accepted the provisional balance baseline; physical challenge completion and on-device replay were not explicitly reported.
+
+```powershell
+.\scripts\verify_p12.ps1
+.\scripts\verify_p12.ps1 -Only test_p12_rules,test_p12_persistence,test_p12_ui_flow
+.\scripts\verify_p12.ps1 -Only test_p12_ui_flow -Native
+.\scripts\calibrate_p12.ps1
+```
+
+**New files**
+- `domain/`: p12_rules.gd, p12_town.gd, p12_state.gd, p12_plan.gd, p12_forecast.gd, p12_month.gd, p12_crises.gd, p12_policy.gd, p12_score.gd
+- `app/`: p12_run_kind.gd, p12_month_controller.gd, p12_record_book.gd, p12_strategy.gd, p12_replay_diagnostic.gd
+- `persistence/`: p12_generation_codec.gd, p12_records_codec.gd
+- `ui/`: p12_main.tscn, p12_main_ui.gd, p12_feedback.gd
+- `tests/`: test_p12_rules.gd, test_p12_persistence.gd, test_p12_ui_flow.gd, p12_cold_reopen.gd, p12_layout_probe.gd, run_p12_calibration.gd, run_p12_reference.gd, reference/p12_balance_reference.py
+- scripts/verify_p12.ps1, scripts/calibrate_p12.ps1
+
+**Changed files**
+- project.godot: entry scene and description; export_presets.cfg: Android code 25, `0.12.0-p12`, `build/android/TownGame-P12-v0.12.0-debug.apk` (package and signing unchanged).
+- ui/p11_main_ui.gd: additive hooks only (controller factory, slot keys, return scene) and route entries that name a slot open it directly; key-less entries behave as before.
+- The default-entry assertions of the P2-P11 UI suites; test_p11_ui_flow and p11_cold_reopen now mount `res://ui/p11_main.tscn` directly.
+
+## P11 Legacy progression (archived as Legacy Normal)
 
 [Owner-approved P11 rules and phone procedure](../docs/P11_LEGACY_PROGRESSION.md). A defeated Normal run earns floor(score/100) permanent LP exactly once; spend it between runs on four ranked talents. A separate Legacy challenge tests defeat, reward, purchase and another town. One flat Challenges menu reaches every previous scenario and Back returns directly; Archive retains prior Normal settlements. The real Legacy starts fresh and practice does not change it. Debug remains included. Staging and actual checkout verification: 49,064 automated checks, 774 native render/route checks, P11 replay MATCH b5e85ffa, Windows and signed ARM64 v0.11.0 verified; owner accepted P11 on Windows on 2026-12-25, confirming the challenge completed and Debug MATCH. Physical Android testing of P11 was not reported. M2 complete.
 
@@ -543,7 +569,7 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.7.1-p7 (code 18).
+presets. The current Android preset is v0.12.0-p12 (code 25), output build/android/TownGame-P12-v0.12.0-debug.apk.
 
 ## P8 crises and gradual world pressure
 

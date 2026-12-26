@@ -79,6 +79,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Calendar, seasons, outlook information and pacing (refines Decision 001) | Accepted revision — Calendar, seasons and run pacing (P6) | 3394 |
 | Monthly score, Chronicle, run records (first form of Decision 010 and System 19's Chronicle) | Accepted revision — Chronicle and monthly score (P10) | 3428 |
 | Legacy Points award, four permanent talents, practice profile, Challenges menu (first form of Decisions 010–011 and System 16 conversion) | Accepted revision — Legacy Points and talents (P11) | 3437 |
+| Pre-M3 balance for P12 runs: finite storage, rising costs and Logging camp, housing target, cover for the sick, work-based taxes with lasting burden, crisis curve, milestone and survival score | Accepted revision — balance pass (P12) | 3447 |
 
 ## System table
 
@@ -124,6 +125,10 @@ later section explicitly overrides an earlier rule.
 | Earlier Church control possibilities | Accepted System 18A–18E consolidation | Autonomy, independent tithes, Lord-funded buildings, service leverage and exclusive Religious Center pilgrimage are settled |
 | Initial warfare/territory proposal (22A) | Accepted System 22A–22K consolidation | Strategic warfare; basic tributaries; no second town |
 | Early tentative material-priority concept | Resource shortages and project priority | Default household priority with override; persistent per-project material priority |
+| P10 monthly linear score (Accepted revision — Chronicle and monthly score (P10), line 3428), for P12 runs only | Accepted revision — balance pass (P12) (line 3447) | Milestones and bounded survival rewards; P10/P11 runs keep p10_score_v1 |
+| P9 flat tax Coin 1/2/3/5/7 (line 3419), for P12 runs only | Accepted revision — balance pass (P12) | Coin from actual work; High/Very high lasting burden; Very high Legitimacy erosion |
+| P3/P4 one-home vacancy housing target and fixed 40 wood places, for P12 runs only | Accepted revision — balance pass (P12) | Homes follow immigration openings (two a month); Logging camp; tiered costs |
+| P8 crisis chance, severity, effect and duration coefficients (line 3415), for P12 runs only | Accepted revision — balance pass (P12) | Same protocol, P12 curve and own event stream |
 
 ## Known numbering hazards
 

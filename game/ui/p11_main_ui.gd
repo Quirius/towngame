@@ -409,21 +409,46 @@ func _open_elsewhere(scene: String, key: String, view: String) -> void:
 	if not _selector.visible or _overlay.visible:
 		return
 	_leave_view = view
-	Route.go(self, route_handler, scene, key, SELF_SCENE, view)
+	Route.go(self, route_handler, scene, key, _self_scene(), view)
 
 
-## A P11 entry: the menu an earlier settlement returns to.
+## The scene an opened earlier settlement returns to.
+func _self_scene() -> String:
+	return SELF_SCENE
+
+
+## A P11 entry: the menu an earlier settlement returns to. Since P12 an
+## entry that names one of this scene's slots (opened from the P12 menus)
+## opens it directly, and its Back returns to the P12 menu; an entry without
+## a key behaves exactly as before.
 func _follow_route_entry() -> void:
 	var entry := Route.take(self)
-	if not entry.is_empty():
-		_show_view(str(entry.get("view", HOME)))
+	if entry.is_empty():
+		return
+	var key := str(entry.get("key", ""))
+	if not key.is_empty() and _is_slot_key(key):
+		_choose(key)
+		if _scenario != null:
+			_route_back = entry
+		return
+	_show_view(str(entry.get("view", HOME)))
+
+
+## Slot keys this scene opens (P11: the Legacy profiles).
+func _is_slot_key(key: String) -> bool:
+	return Legacy.PROFILES.has(key)
+
+
+## The controller of one of this scene's slots (P11 Legacy).
+func _new_legacy_desk(key: String) -> LegacyController:
+	return LegacyController.new(key, save_root, storage_io)
 
 
 func _choose(key: String) -> void:
-	if not _selector.visible or not Legacy.PROFILES.has(key) or _overlay.visible:
+	if not _selector.visible or not _is_slot_key(key) or _overlay.visible:
 		return
 	_leave_view = HOME if key == "normal" else CHALLENGES
-	_scenario = LegacyController.new(key, save_root, storage_io)
+	_scenario = _new_legacy_desk(key)
 	_controller = _scenario
 	_scenario.open()
 	_selector.hide()
@@ -485,7 +510,7 @@ func _show_legacy(key: String) -> void:
 ## Reads the profile and its settlement (never creating a run; an ended run's
 ## record and award are saved here if they were interrupted).
 func _render_legacy() -> void:
-	_legacy_desk = LegacyController.new(_legacy_key, save_root, storage_io)
+	_legacy_desk = _new_legacy_desk(_legacy_key)
 	var readable := _legacy_desk.inspect()
 	var view := _legacy_desk.get_profile_view()
 	var status := _legacy_desk.get_slot_status()

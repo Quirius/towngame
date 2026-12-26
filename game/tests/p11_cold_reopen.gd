@@ -48,7 +48,8 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var ui = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	# Since P12 the P11 scene is retained and mounted directly.
+	var ui = load(P11_SCENE).instantiate()
 	viewport.add_child(ui)
 	await _frames(3)
 	_check_eq(ui.current_view(), "home", "the P11 menu opens")

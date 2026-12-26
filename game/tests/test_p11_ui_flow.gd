@@ -38,7 +38,8 @@ var _routes: Array = []
 
 func _run() -> void:
 	_suite = "test_p11_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), P11_SCENE, "player entry is P11")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p12_main.tscn", "player entry is P12; P11 retained")
+	_check(ResourceLoader.exists(P11_SCENE), "P11 scene retained and mounted directly")
 	for scene in [P10_SCENE, P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _menus_p11()
@@ -59,11 +60,16 @@ func _on_route(scene: String, entry: Dictionary) -> void:
 	_routes.append([scene, entry])
 
 
+## The scene this suite mounts (since P12 the retained P11 scene directly).
+func _mounted_scene() -> String:
+	return P11_SCENE
+
+
 func _launch_p11(dir: String, view: Vector2 = BASE, scale: float = 1.0, insets: Vector4 = Vector4.ZERO, io: StorageIO = null):
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(view)
 	root.add_child(viewport)
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var scene: PackedScene = load(_mounted_scene())
 	var ui = scene.instantiate()
 	ui.setup(null, _on_quit_requested, scale, insets)
 	ui.save_root = dir
