@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M2 complete - M3 scope review"
+phase: "M2 complete - pre-M3 balance review"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "M2 complete. Review the M3 economic development roadmap and approve the next feature packet before implementation."
-updated_at: "2026-12-25T17:53:36Z"
+next_action: "Review full-run balance findings and agree a pre-M3 corrective packet; implement only after scope approval."
+updated_at: "2026-12-26T02:38:46Z"
 source:
   branch: "main"
-  commit: "7329112bfe770462f85cb9c21798db70ab9ebde6"
-  verified_at: "2026-12-25T17:53:36Z"
+  commit: "7c9b65d6631eabe7e3d1b2b36007d821e4136b7b"
+  verified_at: "2026-12-26T02:38:46Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -37,11 +37,12 @@ summary:
     - "P9 governing policies implemented: taxation, rationing, immigration, separate three-month cooldowns, gradual expectations and transition shock. 44,707 checks in staging and checkout, 711 native layout checks, independent references and all five replay pins, Windows and one signed ARM64 v0.9.0 APK. Owner completed Governance challenge and confirmed replay MATCH on 2026-12-25. P9 complete."
     - "P10 Chronicle and scoring implemented: sustained residents and development weighted by household coverage and World Pressure, survived months only, persistent Chronicle and terminal records, fixed Score challenge. 46,347 automated checks in staging and checkout, 756 native layout checks, independent references and six replay pins, Windows and one signed ARM64 v0.10.0 APK. Owner confirmed Score challenge and Debug MATCH on 2026-12-25. P10 complete."
     - "P11 Legacy progression and grouped Challenges menu implemented: one reward per eligible ended Normal run, four permanent ranked talents, separate practice profile, flat scenario access. 49,064 automated checks in staging and actual checkout, 774 native checks, seven replay pins, independent reference, Windows and signed ARM64 v0.11.0 verified. Owner completed the Legacy challenge and confirmed Debug MATCH on Windows on 2026-12-25. P11 and M2 complete; physical Android P11 testing not reported."
+    - "Owner accepted UI v0.11.1 on Android after a seven-year run on 2026-12-26. Presentation-only changes: 49,266 automated checks, 1,086 native layout checks and seven replay pins; signed Android and Windows builds verified."
   in_progress:
-    - "Review M3 economic development scope before further implementation."
+    - "Review housing, epidemic replacement staffing, persistent tax unrest, stockpiling and Legacy reward pacing before M3."
   blockers: []
   open_questions:
-    - "M1 and M2 accepted. M3 packets require separate scope approval. Scroll-speed tuning deferred; P11 physical Android testing remains optional."
+    - "M1 and M2 accepted; UI patch accepted. Full-run balance review and subsequent M3 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -135,3 +136,6 @@ evidence:
   - path: "docs/P11_LEGACY_PROGRESSION.md"
     ref: "7329112bfe770462f85cb9c21798db70ab9ebde6"
     note: "Approved scope, full checkout verification, signed Android APK, Windows owner acceptance and M2 completion."
+  - path: "docs/UI_POLISH.md"
+    ref: "7c9b65d6631eabe7e3d1b2b36007d821e4136b7b"
+    note: "Owner Android UI acceptance and seven-year balance playtest findings."
