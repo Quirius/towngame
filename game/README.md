@@ -1,10 +1,36 @@
 # TownGame playable settlement
 
-## P13 Regional Market (default entry, 0.13.0)
+## P14 Production and Market upgrades (default entry, 0.14.0)
 
-[Owner-approved P13 rules, coefficients, Trade challenge route and verification](../docs/P13_REGIONAL_MARKET.md). The default [player scene](ui/p13_main.tscn) is the P12 ledger scene with P13 settlements: **Normal** (March 1250, exactly P12 Normal plus the Regional Market: one standing order per Food, Wood and Stone, monthly quotes and availability, one shared trade capacity that Markets raise; an overthrow earns floor(score / 100) LP once in the P13 profile), **Legacy** (the P13 profile), **Challenges** (the P13 Trade challenge first, then the P12 Sick harvest in the P12 scene and every earlier challenge) and **Archive** (P12 Normal under the P12 rules first, then P11 down to P5). Each earlier settlement opens directly in its own scene and save; Back returns here. Saves: `user://towngame/p13/<normal|trade>`, `records`, `profile`; nothing earlier is read, migrated or changed. Economy has the Regional Market card; Debug adds the P13 market replay (MATCH a158cea2).
+[Owner-approved P14 rules, coefficients, Production challenge route and verification](../docs/P14_PRODUCTION_MARKET_UPGRADES.md). The default [player scene](ui/p14_main.tscn) is the P13 ledger scene with P14 settlements: **Normal** (March 1250, exactly P13 Normal plus production: a Sawmill turns surplus Wood into Planks above a Wood reserve, Planks trade with one more standing order and pay for one Market upgrade per finished Market; an overthrow earns floor(score / 100) LP once in the P14 profile), **Legacy** (the P14 profile), **Challenges** (the P14 Production challenge first, then the P13 Trade challenge in the P13 scene and every earlier challenge) and **Archive** (P13 Normal under the P13 rules first, then P12 down to P5). Saves: `user://towngame/p14/<normal|production>`, `records`, `profile`; nothing earlier is read, migrated or changed. Planks are the fifth top-bar resource; People has a Sawmill card; Economy a Planks market row and a Sawmill and Planks card; Debug adds the P14 production replay (MATCH aaf1579e).
 
-**Status:** implemented in a staging archive; not yet run or verified (tests, references, native probes, calibration and export are pending).
+**Status:** implemented, tested and owner-accepted on 2026-12-27. 51,607 automated and 2,088 native checks, 36 calibration runs, all ten pinned replays, Windows and signed Android exports. Production challenge complete; Debug MATCH aaf1579e.
+
+```powershell
+.\scripts\verify_p14.ps1
+.\scripts\verify_p14.ps1 -Only test_p14_rules,test_p14_persistence,test_p14_ui_flow
+.\scripts\verify_p14.ps1 -Only test_p14_ui_flow -Native
+.\scripts\calibrate_p14.ps1
+```
+
+**New files**
+- `domain/`: p14_market.gd, p14_rules.gd, p14_town.gd, p14_state.gd, p14_plan.gd, p14_forecast.gd, p14_month.gd, p14_score.gd
+- `app/`: p14_run_kind.gd, p14_month_controller.gd, p14_record_book.gd, p14_strategy.gd, p14_replay_diagnostic.gd
+- `persistence/`: p14_generation_codec.gd, p14_records_codec.gd
+- `ui/`: p14_main.tscn, p14_main_ui.gd, p14_feedback.gd
+- `tests/`: test_p14_rules.gd, test_p14_persistence.gd, test_p14_ui_flow.gd, p14_cold_reopen.gd, p14_layout_probe.gd, run_p14_calibration.gd, run_p14_reference.gd, reference/p14_production_reference.py
+- scripts/verify_p14.ps1, scripts/calibrate_p14.ps1
+
+**Changed files**
+- project.godot: entry scene; export_presets.cfg: Android code 27, `0.14.0-p14`, `build/android/TownGame-P14-v0.14.0-debug.apk` (package and signing unchanged).
+- ui/p3_icons.gd (one added icon kind, `planks`) and ui/p3_theme.gd (one added resource colour); nothing existing changed.
+- The default-entry assertions of the P2-P13 UI suites; p13_cold_reopen now mounts `res://ui/p13_main.tscn` directly.
+
+## P13 Regional Market (archived as Market Normal, 0.13.0)
+
+[Owner-approved P13 rules, coefficients, Trade challenge route and verification](../docs/P13_REGIONAL_MARKET.md). The [P13 player scene](ui/p13_main.tscn) is the P12 ledger scene with P13 settlements: **Normal** (March 1250, exactly P12 Normal plus the Regional Market: one standing order per Food, Wood and Stone, monthly quotes and availability, one shared trade capacity that Markets raise; an overthrow earns floor(score / 100) LP once in the P13 profile), **Legacy** (the P13 profile), **Challenges** (the P13 Trade challenge first, then the P12 Sick harvest in the P12 scene and every earlier challenge) and **Archive** (P12 Normal under the P12 rules first, then P11 down to P5). Each earlier settlement opens directly in its own scene and save; Back returns here. Saves: `user://towngame/p13/<normal|trade>`, `records`, `profile`; nothing earlier is read, migrated or changed. Economy has the Regional Market card; Debug adds the P13 market replay (MATCH a158cea2).
+
+**Status:** implemented, verified and owner-accepted on 2026-12-27; Trade challenge complete and Debug MATCH a158cea2.
 
 ```powershell
 .\scripts\verify_p13.ps1
@@ -594,7 +620,7 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.13.0-p13 (code 26), output build/android/TownGame-P13-v0.13.0-debug.apk.
+presets. The current Android preset is v0.14.0-p14 (code 27), output build/android/TownGame-P14-v0.14.0-debug.apk.
 
 ## P8 crises and gradual world pressure
 

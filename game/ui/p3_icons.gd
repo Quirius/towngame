@@ -8,12 +8,13 @@ extends RefCounted
 ## for the P8 crises (unused before P8): drought, storm, epidemic; added for
 ## the P9 Governance tab (unused before P9): policy; added for the P11 ledger
 ## polish (unused before P11): back, more, less, book, crown, gear, scales,
-## laurel, calendar, hourglass, sprout, leaf, snow, info.
+## laurel, calendar, hourglass, sprout, leaf, snow, info; added for the P14
+## Planks (unused before P14): planks.
 
 ## Every kind draw() knows (tests check that no scene asks for another one).
 const KINDS: Array[String] = ["food", "wood", "stone", "coin", "people", "home", "check", "cross", "warn", "up", "down",
 	"flat", "next", "build", "pause", "ap", "drought", "storm", "epidemic", "policy", "back", "more", "less", "book",
-	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info"]
+	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info", "planks"]
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -29,6 +30,10 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 			_arc(ci, c, r, Vector2.ZERO, 0.88, 0.0, TAU, color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.52, 0.2, TAU - 0.9, color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.16, 0.0, TAU, color, width)
+		"planks":  # three sawn boards, staggered
+			for b in [[-0.95, 0.65, -0.85, -0.4], [-0.65, 0.95, -0.2, 0.25], [-0.95, 0.65, 0.45, 0.9]]:
+				_line(ci, c, r, [Vector2(b[0], b[2]), Vector2(b[1], b[2]), Vector2(b[1], b[3]), Vector2(b[0], b[3]), Vector2(b[0], b[2])], color, width)
+			_line(ci, c, r, [Vector2(-0.35, 0.02), Vector2(0.45, 0.02)], color, width)
 		"stone":  # faceted rock
 			_line(ci, c, r, [Vector2(-0.95, 0.6), Vector2(-0.65, -0.35), Vector2(-0.1, -0.85), Vector2(0.55, -0.6),
 				Vector2(0.95, 0.1), Vector2(0.75, 0.6), Vector2(-0.95, 0.6)], color, width)

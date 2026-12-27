@@ -81,6 +81,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Legacy Points award, four permanent talents, practice profile, Challenges menu (first form of Decisions 010–011 and System 16 conversion) | Accepted revision — Legacy Points and talents (P11) | 3437 |
 | Pre-M3 balance for P12 runs: finite storage, rising costs and Logging camp, housing target, cover for the sick, work-based taxes with lasting burden, crisis curve, milestone and survival score | Accepted revision — balance pass (P12) | 3447 |
 | Regional Market for P13 runs (first slice of Decision 015): standing import/export orders, monthly quotes and availability, shared trade capacity, Market building | Accepted revision — Regional Market (P13) | 3460 |
+| Production for P14 runs: Planks, the Sawmill (persistent jobs, surplus milling above a Wood reserve), the Plank order, the Market upgrade | Accepted revision — Production and Market upgrades (P14) | 3470 |
 
 ## System table
 
@@ -103,7 +104,7 @@ top of TOWNGAME_DESIGN.md. These are design statuses, not working software.
 | 12 | 1371 | Mostly settled | Thresholds and content open |
 | 13 | 1453 | Mostly settled | Formula balance open |
 | 14 | 1516 | Mostly settled | Catalogue and costs open |
-| 15 | 1588 | Mostly settled | Price model open; first provisional Regional Market slice accepted for P13 (line 3460); contracts, geography and uncertainty open |
+| 15 | 1588 | Mostly settled | Price model open; first provisional Regional Market slice accepted for P13 (line 3460) and Planks trade for P14 (line 3470); contracts, geography and uncertainty open |
 | 16 | 1663 | Mostly settled | Multipliers and pacing open |
 | 17 | 1735 | Mostly settled | Archetypes and scaling open |
 | 18 | 1807 | Mostly settled | Independent tithes, control, religious construction and pilgrimage boundary |

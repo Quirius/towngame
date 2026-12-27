@@ -3466,3 +3466,14 @@ Owner approved 2026-12-25: time pressure plus existing vulnerabilities, gradual 
 - **Order of the month.** Imports after production and overrides, before households, toward the reserve above the protected household claim (ration cap and override respected), paid only from opening Coin left after the commission's up-front Coin; imports never pay a commission. Exports after every local use, only true surplus above the reserve and never a good households lack that month. Integer Coin, no lending, the store cap last.
 - **Deferred.** Contracts, geography, regional investment, information uncertainty beyond the open month, research and new production chains.
 - **Versioning.** A fresh P13 Normal and a short Trade practice challenge with their own saves, records and profile; P12 Normal joins the Archive; one consolidated Challenges menu; one APK with Debug.
+
+## Accepted revision — Production and Market upgrades (P14)
+
+**Status: Accepted (owner-approved P14 packet, 2026-12-27 17:14:50 CET).** One processing chain and one building upgrade for new P14 runs only; P14 is the P13 rule set plus Planks, the Sawmill and the Market upgrade, and every P1–P13 rule, save and challenge keeps its own rules. It supersedes nothing (the "new production chains" deferred by the P13 revision gain exactly this one chain). Numbers are provisional. [P14 packet rules, coefficients and the Production challenge](P14_PRODUCTION_MARKET_UPGRADES.md).
+
+- **Planks.** A separate stored good with its own finite store (Stockyards add room); no spoilage, no feeding or heating, initial stock zero; no change to any existing store or quantity.
+- **Sawmill.** A repeatable project (rising locked cost, completion next month) opening persistent Sawmill places; workers are a standing job inside the exact workforce (sickness, manual cover, proportional shrink), never filled automatically. Throughput is linear in healthy workers; 1 Wood → 1 Plank, no extra draw.
+- **Order of the month.** Milling after imports and every household, home and project step, before exports: never while heating is short, always above a persistent Wood reserve that later Wood exports also keep, bounded by healthy labour, input and Plank room. New Planks can be sold that month and built with from the next; forecast milling and imports never fund a commission.
+- **Plank trade.** One more standing order in the shared trade capacity, with a locked monthly quote above Wood's and buy always above sell.
+- **Market upgrade.** At most one per finished Market (finished plus queued), paid in Planks and Coin; cancel frees the Market with no refund; +trade capacity from the month after completion. No other building upgrades.
+- **Versioning.** A fresh P14 Normal and a short Production practice challenge with their own saves, records and profile; P13 Normal joins the Archive; one consolidated Challenges menu; one APK with Debug.

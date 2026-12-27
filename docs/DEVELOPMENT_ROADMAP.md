@@ -148,6 +148,8 @@ M0 engine validation and selection and [P1 monthly transaction and saved state](
 
 **M3 first packet (P13):** owner approved the [P13 Regional Market](P13_REGIONAL_MARKET.md) on 2026-12-27 at 02:18 CET. Implemented; full regression, 36-run calibration, signed Android/Windows export and synchronized checkout verification passed. Owner confirmed Trade challenge completion and Debug MATCH on 2026-12-27 at 16:59 CET; P13 is accepted. Next M3 packet: review development and production choices separately before implementation.
 
+**M3 second packet (P14):** owner approved [P14 Production and Market upgrades](P14_PRODUCTION_MARKET_UPGRADES.md) on 2026-12-27 at 17:14:50 CET (Planks, the Sawmill, the Plank order, the Market upgrade, the Production challenge). Implemented, verified and owner-accepted on 2026-12-27 (Production challenge complete and Debug MATCH). 51,607 automated and 2,088 native checks, 36 calibration runs, 10 replay pins, Windows and signed Android exports. Next: review the next bounded M3 packet, including contextual research, before implementation.
+
 **Android presentation:** owner requested landscape for future releases on 2026-12-23; P2 keeps the verified portrait fixture, and P3 targets landscape and validates layout and engine touch input, with physical device acceptance reported by the owner. Owner accepted inertial scrolling and deferred scroll speed tuning to later UI polish. Keep Android text/UI only; future Windows 3D remains separate.
 
 Keep the report and Notion dashboard synchronized only with verified, authorized repository publication.

@@ -25,6 +25,7 @@ const DANGER_FILL := Color("4a2a24")
 
 const RESOURCE_COLORS := {
 	"food": Color("cdb55c"), "wood": Color("c0864f"), "stone": Color("a9b0b3"), "coin": Color("e4c552"),
+	"planks": Color("dcae74"),
 }
 
 const FS_CAPTION := 16
