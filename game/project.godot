@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame P12 balance: an endless Normal run with finite stores, rising building costs, taxes earned by work, cover for the sick and harder crises, scored by milestones and survived years; an overthrow earns Legacy Points in the P12 profile. One Challenges menu (the P12 Sick harvest and every earlier challenge) and an Archive of earlier Normal settlements, P11 Legacy Normal included. The P1 to P11 scenes are retained."
+config/description="TownGame P13 Regional Market: the P12 balance rules plus standing import and export orders, monthly quotes and a shared trade capacity that Markets raise, in an endless Normal run scored by milestones and survived years; an overthrow earns Legacy Points in the P13 profile. One Challenges menu (the P13 Trade challenge, the P12 Sick harvest and every earlier challenge) and an Archive of earlier Normal settlements, P12 Normal included. The P1 to P12 scenes are retained."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p12_main.tscn"
+run/main_scene="res://ui/p13_main.tscn"
 
 [display]
 

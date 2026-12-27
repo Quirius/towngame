@@ -3456,3 +3456,13 @@ Owner approved 2026-12-25: time pressure plus existing vulnerabilities, gradual 
 - **Crises.** Rare in the first year, regular by years 3–4, frequent, harsher and overlapping from year 5, through the same draw protocol; small stable towns remain valid.
 - **Score and Legacy.** One-time milestones for sustained residents and actually staffed production places, plus diminishing, bounded survival rewards; only survived months score, only an actual defeat earns Legacy Points (floor(score / 100)) in a separate P12 profile; abandonment forfeits; practice is isolated. Target: a good first run of roughly 5–9 LP, with no guaranteed grant.
 - **Versioning.** A fresh P12 Normal with its own saves, records and profile; the P11 settlement and profile stay in the Archive unchanged; one flat Challenges menu adds a P12 economy challenge; one APK with Debug.
+
+## Accepted revision — Regional Market (P13)
+
+**Status: Accepted (owner-approved P13 packet, 2026-12-27 02:18 CET).** The first implemented slice of Decision 015 for new P13 runs only; P13 is the P12 rule set plus trade, and every P1–P12 rule, save and challenge keeps its own rules. It supersedes nothing. Numbers are provisional. [P13 packet rules, coefficients and the Trade challenge](P13_REGIONAL_MARKET.md).
+
+- **Standing orders.** One order per Food, Wood and Stone: Off, Import toward a reserve or Export above it, with a monthly limit, High/Normal/Low priority and an optional price cap or floor. Never both sides of one good; free edits; the orders persist like other standing choices.
+- **Quotes and capacity.** Visible monthly buy and sell quotes and finite supply and demand per good, fixed for the open month by the season, drought (Food) or storms (Wood) and bounded, decaying momentum from sustained trade; buy always above sell; no draw. One shared trade capacity for all imports and exports, raised by a repeatable Market building (rising locked cost, no maintenance) from the month after completion.
+- **Order of the month.** Imports after production and overrides, before households, toward the reserve above the protected household claim (ration cap and override respected), paid only from opening Coin left after the commission's up-front Coin; imports never pay a commission. Exports after every local use, only true surplus above the reserve and never a good households lack that month. Integer Coin, no lending, the store cap last.
+- **Deferred.** Contracts, geography, regional investment, information uncertainty beyond the open month, research and new production chains.
+- **Versioning.** A fresh P13 Normal and a short Trade practice challenge with their own saves, records and profile; P12 Normal joins the Archive; one consolidated Challenges menu; one APK with Debug.

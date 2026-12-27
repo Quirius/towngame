@@ -49,7 +49,8 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var ui = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	# The player entry is P13 since 0.13.0; the P12 scene is mounted explicitly.
+	var ui = load(P12_SCENE).instantiate()
 	viewport.add_child(ui)
 	await _frames(3)
 	_check_eq(ui.current_view(), "home", "the P12 menu opens")

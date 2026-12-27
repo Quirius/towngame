@@ -1,6 +1,31 @@
 # TownGame playable settlement
 
-## P12 balance (default entry, 0.12.0)
+## P13 Regional Market (default entry, 0.13.0)
+
+[Owner-approved P13 rules, coefficients, Trade challenge route and verification](../docs/P13_REGIONAL_MARKET.md). The default [player scene](ui/p13_main.tscn) is the P12 ledger scene with P13 settlements: **Normal** (March 1250, exactly P12 Normal plus the Regional Market: one standing order per Food, Wood and Stone, monthly quotes and availability, one shared trade capacity that Markets raise; an overthrow earns floor(score / 100) LP once in the P13 profile), **Legacy** (the P13 profile), **Challenges** (the P13 Trade challenge first, then the P12 Sick harvest in the P12 scene and every earlier challenge) and **Archive** (P12 Normal under the P12 rules first, then P11 down to P5). Each earlier settlement opens directly in its own scene and save; Back returns here. Saves: `user://towngame/p13/<normal|trade>`, `records`, `profile`; nothing earlier is read, migrated or changed. Economy has the Regional Market card; Debug adds the P13 market replay (MATCH a158cea2).
+
+**Status:** implemented in a staging archive; not yet run or verified (tests, references, native probes, calibration and export are pending).
+
+```powershell
+.\scripts\verify_p13.ps1
+.\scripts\verify_p13.ps1 -Only test_p13_rules,test_p13_persistence,test_p13_ui_flow
+.\scripts\verify_p13.ps1 -Only test_p13_ui_flow -Native
+.\scripts\calibrate_p13.ps1
+```
+
+**New files**
+- `domain/`: p13_market.gd, p13_rules.gd, p13_town.gd, p13_state.gd, p13_plan.gd, p13_forecast.gd, p13_month.gd, p13_score.gd
+- `app/`: p13_run_kind.gd, p13_month_controller.gd, p13_record_book.gd, p13_strategy.gd, p13_replay_diagnostic.gd
+- `persistence/`: p13_generation_codec.gd, p13_records_codec.gd
+- `ui/`: p13_main.tscn, p13_main_ui.gd, p13_feedback.gd
+- `tests/`: test_p13_rules.gd, test_p13_persistence.gd, test_p13_ui_flow.gd, p13_cold_reopen.gd, p13_layout_probe.gd, run_p13_calibration.gd, run_p13_reference.gd, reference/p13_market_reference.py
+- scripts/verify_p13.ps1, scripts/calibrate_p13.ps1
+
+**Changed files**
+- project.godot: entry scene; export_presets.cfg: Android code 26, `0.13.0-p13`, `build/android/TownGame-P13-v0.13.0-debug.apk` (package and signing unchanged).
+- The default-entry assertions of the P2-P12 UI suites; p12_cold_reopen now mounts `res://ui/p12_main.tscn` directly.
+
+## P12 balance (archived as Balanced Normal, 0.12.0)
 
 [Owner-approved P12 rules, coefficients, verification and calibration](../docs/P12_BALANCE.md). The default [player scene](ui/p12_main.tscn) is the P11 ledger scene with P12 settlements: **Normal** (March 1250 under the P12 rules: finite Food/Stone/Wood storage with visible overflow, Granary, Stockyard and Logging camp, rising locked expansion costs, homes for the immigration openings, cover for the sick, taxes earned by work with a lasting High/Very high burden, a harder crisis curve, milestone and survival score; an overthrow earns floor(score / 100) LP once in the P12 profile), **Legacy** (the P12 profile), **Challenges** (the P12 Sick harvest first, then every earlier challenge) and **Archive** (P11 Legacy Normal under its old rules first, then P10 down to P5). Each earlier settlement opens directly in its own scene and save; Back returns here. Saves: `user://towngame/p12/<normal|harvest>`, `records`, `profile`; nothing earlier is read, migrated or changed. Debug adds the pinned P12 balance replay MATCH (a1a6be21).
 
@@ -569,7 +594,7 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.12.0-p12 (code 25), output build/android/TownGame-P12-v0.12.0-debug.apk.
+presets. The current Android preset is v0.13.0-p13 (code 26), output build/android/TownGame-P13-v0.13.0-debug.apk.
 
 ## P8 crises and gradual world pressure
 

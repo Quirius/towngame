@@ -1,0 +1,237 @@
+param(
+    [string]$Godot = 'C:\Dev\_scratch\TownGame_M0_tools_4_8\editor\Godot_v4.8-stable_win64_console.exe',
+    [string[]]$Only = @(),
+    # Also run the windowed native layout probes (P12 and P13) at 1280x590, 1600x900 and POCO 2772x1280 (needs a GPU window).
+    [switch]$Native,
+    # Also run the headless fixed-seed P13 calibration (24 paired no-trade runs plus market and stress runs; several minutes).
+    [switch]$Calibrate,
+    [int]$CalibrationMonths = 240,
+    # Also run the P12 calibration (tests/run_p12_calibration.gd) as before.
+    [switch]$CalibrateP12
+)
+# P13 verification. Follows verify_p12.ps1: every run uses a new, confirmed
+# disposable user data directory (APPDATA, LOCALAPPDATA, TEMP, TMP and
+# TOWNGAME_TEST_ROOT point into game/build/verify-<GUID>), so no real player
+# save is ever listed, read or written. Runs every P1-P12 suite and the P13
+# rules, persistence and UI suites, the separate create/reopen processes for
+# P5-P13 (the P13 pair adds Archive -> P12 Normal -> Android Back), the
+# entry-point replay diagnostics (P4, P6, P7, P8, P9, P10, P11 and P12
+# pinned, P12 at a1a6be21; P13 a158cea2) and the independent
+# Python references (P2/P3/P4 replays, P7 politics, P8 crises, P9 policies,
+# P10 chronicle, P11 Legacy, P12 balance, P13 market).
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$game = Join-Path $root 'game'
+$testDir = Join-Path $game ('build\verify-' + [guid]::NewGuid().ToString('N'))
+$previous = @{}
+foreach ($name in 'APPDATA','LOCALAPPDATA','TEMP','TMP','TOWNGAME_TEST_ROOT') {
+    $previous[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+}
+function Invoke-TownGameHeadless([string]$Label, [string[]]$Options) {
+    $log = Join-Path $testDir ($Label + '.log')
+    $output = & $Godot --headless --path $game --log-file $log @Options 2>&1
+    $code = $LASTEXITCODE
+    $lines = @($output | ForEach-Object { "$_" })
+    if ($code -ne 0 -or ($lines -match 'SCRIPT ERROR|Parse Error|^ERROR:|^FAIL:')) {
+        $lines | Select-Object -First 70 | Out-Host
+        throw "$Label failed ($code). See $log"
+    }
+    return $lines
+}
+function Invoke-TownGameWindowed([string]$Label, [string[]]$Options) {
+    $log = Join-Path $testDir ($Label + '.log')
+    $output = & $Godot --path $game --position -4000,-4000 --resolution 320x200 --log-file $log @Options 2>&1
+    $code = $LASTEXITCODE
+    $lines = @($output | ForEach-Object { "$_" })
+    if ($code -ne 0 -or ($lines -match 'SCRIPT ERROR|Parse Error|^ERROR:|^FAIL:')) {
+        $lines | Select-Object -First 70 | Out-Host
+        throw "$Label failed ($code). See $log"
+    }
+    return $lines
+}
+function Invoke-ColdPair([string]$Script, [string]$Prefix, [int]$Slots) {
+    $created = Invoke-TownGameHeadless "$Prefix-create" @('--script', $Script, '--', 'create')
+    $reopened = Invoke-TownGameHeadless "$Prefix-reopen" @('--script', $Script, '--', 'reopen')
+    $reports = @($created -match '^Saved ')
+    if ($reports.Count -ne $Slots -or ($reports -join ',') -cne (($reopened -match '^Saved ') -join ',')) {
+        throw "$Prefix reports changed across processes"
+    }
+    if ((@($created -match '^legacy ') -join ',') -cne (@($reopened -match '^legacy ') -join ',')) {
+        throw "$Prefix earlier saves changed across processes"
+    }
+    $counted = 0
+    foreach ($run in @($created + $reopened) -match '^cold ') {
+        if ($run -notmatch ': ([1-9]\d*) checks, 0 failures$') { throw "$Prefix cold checks incomplete: $run" }
+        $counted += [int]$Matches[1]
+        $run | Out-Host
+    }
+    if ($counted -eq 0 -or @(@($created + $reopened) -match '^cold ').Count -ne 2) { throw "$Prefix cold summaries missing" }
+    $reports | Out-Host
+    return $counted
+}
+function Compare-Reference([string]$Label, [string]$Script, [string]$Python, [int]$MinLines) {
+    $godotLines = Invoke-TownGameHeadless $Label @('--script', $Script)
+    $expected = @(python -I (Join-Path $game $Python) --quiet)
+    if ($LASTEXITCODE -ne 0 -or $expected.Count -lt $MinLines) { throw "$Label Python reference failed" }
+    foreach ($line in $expected) {
+        if ($line -cnotin $godotLines) { throw "$Label reference differs: $line" }
+    }
+    return $expected[-1]
+}
+try {
+    New-Item -ItemType Directory -Path $testDir | Out-Null
+    New-Item -ItemType File -Path (Join-Path $testDir '.gdignore') | Out-Null
+    foreach ($name in $previous.Keys) {
+        [Environment]::SetEnvironmentVariable($name, $testDir, 'Process')
+    }
+    $probe = Invoke-TownGameHeadless 'isolation' @('--script','res://tests/p5_verify_directory.gd')
+    if (-not ($probe -match 'Disposable user data confirmed')) { throw 'User data probe failed' }
+    $probe | Out-Host
+    Invoke-TownGameHeadless 'import' @('--import','--quit') | Out-Null
+    Write-Output 'Headless import passed'
+    $suites = @(Get-ChildItem -LiteralPath (Join-Path $game 'tests') -Filter 'test_*.gd' |
+        Sort-Object { if ($_.Name.StartsWith('test_p13')) { 0 } elseif ($_.Name.StartsWith('test_p12')) { 1 } elseif ($_.Name.StartsWith('test_p11')) { 2 } elseif ($_.Name.StartsWith('test_p10')) { 3 } elseif ($_.Name.StartsWith('test_p9')) { 4 } elseif ($_.Name.StartsWith('test_p8')) { 5 } elseif ($_.Name.StartsWith('test_p7')) { 6 } elseif ($_.Name.StartsWith('test_p6')) { 7 } elseif ($_.Name.StartsWith('test_p5')) { 8 } else { 9 } }, Name)
+    if ($Only.Count) {
+        $suites = @($suites | Where-Object { $_.BaseName -in $Only })
+        if ($suites.Count -ne $Only.Count) { throw 'Unmatched suite name' }
+    } elseif ($suites.Count -lt 42) { throw 'Missing regression suites' }
+    $total = 0
+    foreach ($suite in $suites) {
+        $lines = Invoke-TownGameHeadless $suite.BaseName @('--script', ('res://tests/' + $suite.Name))
+        $result = @($lines -match '([1-9]\d*) checks, 0 failures$')
+        if ($result.Count -ne 1 -or $result[0] -notmatch '([1-9]\d*) checks, 0 failures$') {
+            throw "Missing passing summary for $suite"
+        }
+        $total += [int]$Matches[1]
+        Write-Output $result[0]
+        $lines | Where-Object { $_ -match '^P(5|6|7|8|9|10|11|12|13) .* replay SHA-256' } | Out-Host
+    }
+    Write-Output "$($suites.Count) suites, $total checks, 0 failures"
+    $cold = 0
+    # P5 first: its create step requires user data without any TownGame saves.
+    if (-not $Only.Count -or 'test_p5_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p5_cold_reopen.gd' 'cold-p5' 3
+    }
+    if (-not $Only.Count -or 'test_p6_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p6_cold_reopen.gd' 'cold-p6' 2
+    }
+    if (-not $Only.Count -or 'test_p7_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p7_cold_reopen.gd' 'cold-p7' 2
+    }
+    if (-not $Only.Count -or 'test_p8_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p8_cold_reopen.gd' 'cold-p8' 2
+    }
+    if (-not $Only.Count -or 'test_p9_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p9_cold_reopen.gd' 'cold-p9' 2
+    }
+    if (-not $Only.Count -or 'test_p10_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p10_cold_reopen.gd' 'cold-p10' 2
+    }
+    if (-not $Only.Count -or 'test_p11_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p11_cold_reopen.gd' 'cold-p11' 2
+    }
+    if (-not $Only.Count -or 'test_p12_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p12_cold_reopen.gd' 'cold-p12' 2
+    }
+    if (-not $Only.Count -or 'test_p13_ui_flow' -in $Only) {
+        $cold += Invoke-ColdPair 'res://tests/p13_cold_reopen.gd' 'cold-p13' 2
+    }
+    if ($cold -gt 0) { Write-Output "Separate create/reopen processes: $cold checks, 0 failures" }
+    if (-not $Only.Count) {
+        Invoke-TownGameHeadless 'startup' @('--quit-after','6') | Out-Null
+        $cli = Invoke-TownGameHeadless 'diagnostic' @('--','--towngame-replay-diagnostic')
+        if (-not ($cli -match 'MATCH \(bba281d0\)')) { throw 'Entry P4 diagnostic failed' }
+        if (-not ($cli -match 'P6 seasonal replay: MATCH \(8c603b11')) { throw 'Entry P6 diagnostic failed' }
+        if (-not ($cli -match 'P7 political replay: MATCH \(6dc7f959')) { throw 'Entry P7 diagnostic failed' }
+        if (-not ($cli -match 'P8 crisis replay: MATCH \(dab0a490')) { throw 'Entry P8 diagnostic failed' }
+        if (@($cli -match 'P9 policy replay: MATCH \(94650074\)').Count -ne 1) { throw 'Entry P9 diagnostic failed' }
+        if (@($cli -match 'P10 chronicle replay: MATCH \(f4d1c061').Count -ne 1) { throw 'Entry P10 diagnostic failed' }
+        if (@($cli -match 'P11 legacy replay: MATCH \(b5e85ffa\)').Count -ne 1) { throw 'Entry P11 diagnostic failed' }
+        if (@($cli -match 'P12 balance replay: MATCH \(a1a6be21\)').Count -ne 1) { throw 'Entry P12 diagnostic failed' }
+        # P13 independently observed in two separate disposable processes (both agreed internally).
+        $p13 = @($cli -match 'P13 market replay: MATCH \(a158cea2\)')
+        if ($p13.Count -ne 1 -or $p13[0] -notmatch '"sha256":"a158cea21e7924c17582f7cad135b089c39434b80e13ebd9a746d8fa74b5cdc9"' -or $p13[0] -notmatch '"pinned":true') { throw 'Entry P13 diagnostic failed' }
+        Write-Output "P13 market replay digest a158cea21e7924c17582f7cad135b089c39434b80e13ebd9a746d8fa74b5cdc9"
+        $cli | Where-Object { $_ -match 'diagnostic' } | Out-Host
+        $pins = @{
+            'p2' = 'ef4ea62c4020e96169c9d3dd4bb633672ff05202b1b00e1a1e7e4dc0eacabe5b'
+            'p3' = 'd5c118ee2278f8bc69d9bfc8744f67d5aab24e3bfd7cf3b04bbdbbe564a60a22'
+        }
+        foreach ($version in $pins.Keys) {
+            $ref = @(python -I (Join-Path $game "tests/reference/${version}_replay_reference.py") --quiet)
+            if ($LASTEXITCODE -ne 0 -or $ref[-1] -cne $pins[$version]) { throw "$version Python reference failed" }
+            Write-Output "$version Python replay match $($ref[-1])"
+        }
+        $replay = Invoke-TownGameHeadless 'replay' @('--script','res://tests/run_p4_replay.gd')
+        $reference = @(python -I (Join-Path $game 'tests/reference/p4_replay_reference.py') --quiet)
+        if ($LASTEXITCODE -ne 0 -or $reference.Count -ne 3) { throw 'Python reference failed' }
+        foreach ($line in $reference) {
+            if ($line -cnotin $replay) { throw 'Replay coverage, state or digest differs' }
+        }
+        Write-Output "P4 Python/Godot coverage, state and SHA-256 match $($reference[-1])"
+    }
+    if (-not $Only.Count -or 'test_p7_rules' -in $Only) {
+        $digest = Compare-Reference 'p7-reference' 'res://tests/run_p7_reference.gd' 'tests/reference/p7_politics_reference.py' 9
+        Write-Output "P7 Python/Godot political reference match $digest"
+    }
+    if (-not $Only.Count -or 'test_p8_rules' -in $Only) {
+        $digest = Compare-Reference 'p8-reference' 'res://tests/run_p8_reference.gd' 'tests/reference/p8_crises_reference.py' 14
+        Write-Output "P8 Python/Godot crisis reference match $digest"
+    }
+    if (-not $Only.Count -or 'test_p9_rules' -in $Only) {
+        $digest = Compare-Reference 'p9-reference' 'res://tests/run_p9_reference.gd' 'tests/reference/p9_policies_reference.py' 17
+        Write-Output "P9 Python/Godot policy reference match $digest"
+    }
+    if (-not $Only.Count -or 'test_p10_rules' -in $Only) {
+        $digest = Compare-Reference 'p10-reference' 'res://tests/run_p10_reference.gd' 'tests/reference/p10_chronicle_reference.py' 10
+        Write-Output "P10 Python/Godot chronicle reference match $digest"
+    }
+    if (-not $Only.Count -or 'test_p11_rules' -in $Only) {
+        $digest = Compare-Reference 'p11-reference' 'res://tests/run_p11_reference.gd' 'tests/reference/p11_legacy_reference.py' 70
+        Write-Output "P11 Python/Godot Legacy reference match $digest"
+    }
+    if (-not $Only.Count -or 'test_p12_rules' -in $Only) {
+        $digest = Compare-Reference 'p12-reference' 'res://tests/run_p12_reference.gd' 'tests/reference/p12_balance_reference.py' 400
+        Write-Output "P12 Python/Godot balance reference match $digest"
+    }
+    if (-not $Only.Count -or 'test_p13_rules' -in $Only) {
+        # Independent P13 reference: quotes, bounds, momentum, capacity, Coin
+        # rounding, the owner's import/export fixtures and the Trade route.
+        $digest = Compare-Reference 'p13-reference' 'res://tests/run_p13_reference.gd' 'tests/reference/p13_market_reference.py' 900
+        Write-Output "P13 Python/Godot market reference match $digest"
+    }
+    if ($Native) {
+        foreach ($probe in @(@('p12', 'res://tests/p12_layout_probe.gd'), @('p13', 'res://tests/p13_layout_probe.gd'))) {
+            $layout = 0
+            foreach ($size in @(@('1280x590','1','0,0,0,0'), @('1600x900','1','0,0,0,0'), @('2772x1280','2.166','48,20,60,24'))) {
+                $lines = Invoke-TownGameWindowed ("probe-$($probe[0])-" + $size[0]) @('--script', $probe[1], '--',
+                    "--size=$($size[0])", "--scale=$($size[1])", "--insets=$($size[2])")
+                $summary = @($lines -match "^$($probe[0]) probe \S+: ([1-9]\d*) checks, 0 failures$")
+                if ($summary.Count -ne 1 -or $summary[0] -notmatch ': ([1-9]\d*) checks, 0 failures$') { throw "Native $($probe[0]) probe $($size[0]) failed" }
+                $layout += [int]$Matches[1]
+                $summary[0] | Out-Host
+                $lines | Where-Object { $_ -match "^$($probe[0]) probe png " } | Out-Host
+            }
+            Write-Output "Native $($probe[0].ToUpper()) layout probe: $layout checks, 0 failures (screenshots listed above for visual review)"
+        }
+    }
+    if ($Calibrate) {
+        $lines = Invoke-TownGameHeadless 'calibration-p13' @('--script','res://tests/run_p13_calibration.gd','--',"--months=$CalibrationMonths")
+        $lines | Where-Object { $_ -match '^calibration' } | Out-Host
+        if (-not ($lines -match '^calibration: \d+ runs, 0 failures$')) { throw 'P13 calibration failed' }
+        $pairs = @($lines -match '^calibration summary pairs=(\d+) identical=(\d+) ')
+        if ($pairs.Count -ne 1 -or $pairs[0] -notmatch 'pairs=(\d+) identical=(\d+) ' -or $Matches[1] -ne $Matches[2] -or [int]$Matches[1] -lt 24) {
+            throw 'P13 paired no-trade runs are not all identical'
+        }
+        Write-Output "P13 calibration log: $(Join-Path $testDir 'calibration-p13.log')"
+    }
+    if ($CalibrateP12) {
+        $lines = Invoke-TownGameHeadless 'calibration' @('--script','res://tests/run_p12_calibration.gd','--',"--months=240")
+        $lines | Where-Object { $_ -match '^calibration' } | Out-Host
+        if (-not ($lines -match '^calibration: \d+ runs, 0 failures$')) { throw 'P12 calibration failed' }
+    }
+} finally {
+    foreach ($name in $previous.Keys) {
+        [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process')
+    }
+}

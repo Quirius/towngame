@@ -13,7 +13,7 @@ var _current_calls := 0
 
 func _run() -> void:
 	_suite = "test_p6_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p12_main.tscn", "player entry is P12; P6 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p13_main.tscn", "player entry is P13; P6 retained")
 	_check(ResourceLoader.exists(P6_SCENE), "P6 player scene retained")
 	_check(ResourceLoader.exists("res://ui/p5_main.tscn"), "P5 player scene retained")
 	await _play_normal()

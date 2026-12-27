@@ -20,7 +20,7 @@ const TECHNICAL := ["roll", "rng", "seed", "draw", "stream", "random", "generati
 
 func _run() -> void:
 	_suite = "test_p10_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p12_main.tscn", "player entry is P12; P10 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p13_main.tscn", "player entry is P13; P10 retained")
 	for scene in [P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _play_normal_p10()
