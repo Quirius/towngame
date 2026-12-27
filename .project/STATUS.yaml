@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M3 underway - P14 Production and Market upgrades accepted"
+phase: "M3 underway - P15 Research and Knowledge accepted"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Review the next bounded M3 packet (contextual research is a candidate); detail choices and obtain owner approval before implementation."
-updated_at: "2026-12-27T18:17:37Z"
+next_action: "Review the next bounded M3 packet (geography and settlement specialization are candidates); obtain owner scope approval before implementation."
+updated_at: "2026-12-27T22:49:16Z"
 source:
   branch: "main"
-  commit: "8e6c3480d169591358e0b21a625e6d62efa54bf1"
-  verified_at: "2026-12-27T18:17:37Z"
+  commit: "42c74796a7b466872da8426a359481f07140ce30"
+  verified_at: "2026-12-27T22:49:16Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -41,11 +41,12 @@ summary:
     - "P12 balance implemented, 50,203 automated checks in staging and checkout, 432 native layout checks, eight replay pins incl. a1a6be21; signed Android and Windows verified and delivered. Twenty-four completed resolver runs; adaptive mean 9 LP versus previous excessive rewards. Owner accepted the provisional baseline and will report future balance feedback; physical challenge completion and on-device replay not explicitly reported."
     - "P13 Regional Market implemented and verified: 50,825 automated checks, 1,038 native layout checks, nine pinned replay diagnostics, 36 calibration runs with 24 exact no-trade pairs, Windows and signed ARM64 v0.13.0. Owner confirmed Trade challenge complete and Debug MATCH a158cea2 on 2026-12-27. P13 accepted."
     - "P14 production and Market upgrades implemented: persistent Sawmill jobs, 1 Wood to 1 Plank after household and project needs with protected reserve, Plank standing orders, separate Stockyard-expanded capacity and optional Market upgrades. 51,607 automated and 2,088 native checks, 36 calibrated runs, all ten pins; Windows and signed ARM64 v0.14.0. Owner completed Production challenge and confirmed Debug MATCH aaf1579e on 2026-12-27. P14 accepted."
+    - "P15 Research and Knowledge implemented: Scholar Hall and persistent scholars, contextual Irrigation works, Improved granaries and Infirmary discoveries, shared AP and upfront/monthly Coin, pause/switch progress, and signed treasury arrears for ongoing costs only. 52,436 automated checks in staging and checkout, 3,231 native layout checks, 36 calibrated runs with 24 exact no-research pairs, all eleven replay pins; signed ARM64 v0.15.0 and Windows verified. Owner confirmed Research challenge and Debug MATCH a388c579 on 2026-12-27. P15 accepted."
   in_progress:
     - "Review the next M3 packet; no implementation until owner approval."
   blockers: []
   open_questions:
-    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market and P14 Production accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market, P14 Production and P15 Research accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -151,3 +152,6 @@ evidence:
   - path: "docs/P14_PRODUCTION_MARKET_UPGRADES.md"
     ref: "8e6c3480d169591358e0b21a625e6d62efa54bf1"
     note: "Owner-approved production and Market upgrade rules, full verified builds, calibration and owner acceptance."
+  - path: "docs/P15_RESEARCH_KNOWLEDGE.md"
+    ref: "42c74796a7b466872da8426a359481f07140ce30"
+    note: "Owner-approved research and debt rules, complete verification, calibrated balance, signed builds and owner acceptance."

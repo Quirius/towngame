@@ -273,6 +273,17 @@ decisions:
         ref: "8e6c3480d169591358e0b21a625e6d62efa54bf1"
         note: "Owner-approved scope, verified implementation and owner acceptance."
 
+  - id: "towngame-decision-026"
+    title: "P15 Research and Knowledge and treasury arrears"
+    context: "Owner approved institutional research and requested that ongoing costs may take Coin negative rather than blocking all work on insolvency."
+    state: "resolved"
+    resolution: "Scholar Hall and persistent scholar jobs; one AP to commission, opening Coin for upfront cost, monthly work costs, one discovery focus with pause/switch retaining progress. Three contextual discoveries unlock Irrigation works, Granary upgrades and Infirmaries; completed upgrades apply next month. Unlimited arrears for ongoing obligations only; new commissions and imports require available funds, debt depth and duration add political pressure, taxes and exports repay debt. No banks or loans yet. Owner confirmed Research challenge and Debug MATCH."
+    decided_at: "2026-12-27T19:30:11Z"
+    evidence:
+      - path: "docs/P15_RESEARCH_KNOWLEDGE.md"
+        ref: "42c74796a7b466872da8426a359481f07140ce30"
+        note: "Owner-approved scope, verified implementation, calibration and owner acceptance."
+
 ---
 
 # TownGame decisions
