@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame P14 Production and Market upgrades: the P13 Regional Market rules plus a Sawmill that turns surplus Wood into Planks, a Plank order at the market and Market upgrades paid in Planks, in an endless Normal run scored by milestones and survived years; an overthrow earns Legacy Points in the P14 profile. One Challenges menu (the P14 Production challenge, the P13 Trade challenge and every earlier challenge) and an Archive of earlier Normal settlements, P13 Normal included. The P1 to P13 scenes are retained."
+config/description="TownGame P15 Research and Knowledge: the P14 Production rules plus a Scholar's Hall, scholars and three contextual discoveries (Irrigation works, Improved granaries, Infirmary) that unlock real construction, and a signed treasury that may close below zero under political debt pressure, in an endless Normal run scored by milestones and survived years; an overthrow earns Legacy Points in the P15 profile. One Challenges menu (the P15 Research challenge, the P14 Production challenge and every earlier challenge) and an Archive of earlier Normal settlements, P14 Normal included. The P1 to P14 scenes are retained."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p14_main.tscn"
+run/main_scene="res://ui/p15_main.tscn"
 
 [display]
 

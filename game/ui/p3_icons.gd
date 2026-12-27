@@ -9,12 +9,13 @@ extends RefCounted
 ## the P9 Governance tab (unused before P9): policy; added for the P11 ledger
 ## polish (unused before P11): back, more, less, book, crown, gear, scales,
 ## laurel, calendar, hourglass, sprout, leaf, snow, info; added for the P14
-## Planks (unused before P14): planks.
+## Planks (unused before P14): planks; added for the P15 Research (unused
+## before P15): research.
 
 ## Every kind draw() knows (tests check that no scene asks for another one).
 const KINDS: Array[String] = ["food", "wood", "stone", "coin", "people", "home", "check", "cross", "warn", "up", "down",
 	"flat", "next", "build", "pause", "ap", "drought", "storm", "epidemic", "policy", "back", "more", "less", "book",
-	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info", "planks"]
+	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info", "planks", "research"]
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -30,6 +31,12 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 			_arc(ci, c, r, Vector2.ZERO, 0.88, 0.0, TAU, color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.52, 0.2, TAU - 0.9, color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.16, 0.0, TAU, color, width)
+		"research":  # open book with a quill across it
+			_line(ci, c, r, [Vector2(-0.95, 0.75), Vector2(-0.95, -0.35), Vector2(0, -0.05), Vector2(0.95, -0.35), Vector2(0.95, 0.75),
+				Vector2(0, 0.95), Vector2(-0.95, 0.75)], color, width)
+			_line(ci, c, r, [Vector2(0, -0.05), Vector2(0, 0.95)], color, width)
+			_line(ci, c, r, [Vector2(-0.35, 0.35), Vector2(0.75, -0.95)], color, width)
+			_line(ci, c, r, [Vector2(0.75, -0.95), Vector2(0.45, -0.35), Vector2(0.05, -0.15)], color, width)
 		"planks":  # three sawn boards, staggered
 			for b in [[-0.95, 0.65, -0.85, -0.4], [-0.65, 0.95, -0.2, 0.25], [-0.95, 0.65, 0.45, 0.9]]:
 				_line(ci, c, r, [Vector2(b[0], b[2]), Vector2(b[1], b[2]), Vector2(b[1], b[3]), Vector2(b[0], b[3]), Vector2(b[0], b[2])], color, width)

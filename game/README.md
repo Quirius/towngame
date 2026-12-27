@@ -1,8 +1,20 @@
 # TownGame playable settlement
 
-## P14 Production and Market upgrades (default entry, 0.14.0)
+## P15 Research and Knowledge (default entry, 0.15.0)
 
-[Owner-approved P14 rules, coefficients, Production challenge route and verification](../docs/P14_PRODUCTION_MARKET_UPGRADES.md). The default [player scene](ui/p14_main.tscn) is the P13 ledger scene with P14 settlements: **Normal** (March 1250, exactly P13 Normal plus production: a Sawmill turns surplus Wood into Planks above a Wood reserve, Planks trade with one more standing order and pay for one Market upgrade per finished Market; an overthrow earns floor(score / 100) LP once in the P14 profile), **Legacy** (the P14 profile), **Challenges** (the P14 Production challenge first, then the P13 Trade challenge in the P13 scene and every earlier challenge) and **Archive** (P13 Normal under the P13 rules first, then P12 down to P5). Saves: `user://towngame/p14/<normal|production>`, `records`, `profile`; nothing earlier is read, migrated or changed. Planks are the fifth top-bar resource; People has a Sawmill card; Economy a Planks market row and a Sawmill and Planks card; Debug adds the P14 production replay (MATCH aaf1579e).
+[Owner-approved rules, coefficients, challenge route and verification](../docs/P15_RESEARCH_KNOWLEDGE.md). The default [player scene](ui/p15_main.tscn) extends the P14 economy with a Scholar's Hall, persistent scholars and three contextual discoveries that unlock construction (Irrigation works, Granary upgrades, Infirmaries). Commissioning shares the monthly action point with construction, uses opening Coin, and work charges Coin as it is done. Ongoing research costs can take the treasury below zero; new commissions and imports cannot use credit. Tax and exports repay arrears; depth and duration of debt add political pressure. Research is shown in Projects, scholar assignments in People, the signed treasury in Economy and the top bar. P14 Normal is archived with its original save and rules, and all prior challenge scenes remain in one Challenges menu. P15 saves are isolated under `user://towngame/p15/<normal|research>`, records and profile.
+
+**Status:** implemented; 52,436 automated checks, 36 calibration runs, independent reference and all eleven replay pins passed. Debug MATCH a388c579. 3,231 native layout checks passed. Windows and signed Android exports verified; owner confirmed the Research challenge and Debug MATCH a388c579 on 2026-12-27. P15 accepted.
+
+```powershell
+.\scripts\verify_p15.ps1 -Native
+.\scripts\verify_p15.ps1 -Only test_p15_rules,test_p15_persistence,test_p15_ui_flow
+.\scripts\calibrate_p15.ps1
+```
+
+## P14 Production and Market upgrades (archived, 0.14.0)
+
+[Owner-approved P14 rules, coefficients, Production challenge route and verification](../docs/P14_PRODUCTION_MARKET_UPGRADES.md). The archived [P14 player scene](ui/p14_main.tscn) is the P13 ledger scene with P14 settlements: **Normal** (March 1250, exactly P13 Normal plus production: a Sawmill turns surplus Wood into Planks above a Wood reserve, Planks trade with one more standing order and pay for one Market upgrade per finished Market; an overthrow earns floor(score / 100) LP once in the P14 profile), **Legacy** (the P14 profile), **Challenges** (the P14 Production challenge first, then the P13 Trade challenge in the P13 scene and every earlier challenge) and **Archive** (P13 Normal under the P13 rules first, then P12 down to P5). Saves: `user://towngame/p14/<normal|production>`, `records`, `profile`; nothing earlier is read, migrated or changed. Planks are the fifth top-bar resource; People has a Sawmill card; Economy a Planks market row and a Sawmill and Planks card; Debug adds the P14 production replay (MATCH aaf1579e).
 
 **Status:** implemented, tested and owner-accepted on 2026-12-27. 51,607 automated and 2,088 native checks, 36 calibration runs, all ten pinned replays, Windows and signed Android exports. Production challenge complete; Debug MATCH aaf1579e.
 

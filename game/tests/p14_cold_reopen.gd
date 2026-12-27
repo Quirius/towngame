@@ -1,7 +1,8 @@
 extends "res://tests/test_p6_ui_flow.gd"
 ## Run twice in different processes with the SAME new, disposable user data,
-## after tests/p5_cold_reopen.gd ... p13_cold_reopen.gd. The configured
-## player scene (P14) is mounted with no path override. Never touch an
+## after tests/p5_cold_reopen.gd ... p13_cold_reopen.gd. The P14 scene is
+## mounted explicitly (the configured entry is P15 since P15) with no path
+## override. Never touch an
 ## existing player run. Every P4-P13 save, record and profile file must stay
 ## byte-identical.
 ##
@@ -52,7 +53,7 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var ui = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	var ui = load(P14_SCENE).instantiate()
 	viewport.add_child(ui)
 	await _frames(3)
 	_check_eq(ui.current_view(), "home", "the P14 menu opens")
