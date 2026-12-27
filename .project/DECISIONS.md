@@ -251,6 +251,17 @@ decisions:
         ref: "f6a860d5539611678c5096f7e9b4fb3819058d17"
         note: "Owner-approved balance packet and final verification."
 
+  - id: "towngame-decision-024"
+    title: "P13 Regional Market"
+    context: "Owner chose regional trade as first M3 packet and approved the detailed scope."
+    state: "resolved"
+    resolution: "One standing order per Food, Wood and Stone; target/reserve with monthly limit, priority and optional price limit; imports before household settlement using opening Coin after costs, exports after local uses; shared finite capacity expandable by Markets, dynamic visible locked prices and availability, no circular funding. P12 retained as Archive; no contracts, geography or research. Owner confirmed Trade challenge and Debug MATCH."
+    decided_at: "2026-12-27T01:18:27Z"
+    evidence:
+      - path: "docs/P13_REGIONAL_MARKET.md"
+        ref: "b03385d6d1a89f78c88aca310e15445816a81e23"
+        note: "Owner-approved scope, tested implementation and acceptance."
+
 ---
 
 # TownGame decisions

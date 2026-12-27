@@ -400,23 +400,40 @@ plans:
         ref: "f6a860d5539611678c5096f7e9b4fb3819058d17"
         note: "Approved scope, full checkout regression, calibration and provisional acceptance."
   - id: "towngame-plan-021"
-    title: "Review and choose first M3 economic development packet"
+    title: "Implement P13 Regional Market"
+    state: "completed"
+    window: "Backlog"
+    priority: "medium"
+    due_date: null
+    completed_at: "2026-12-27T15:59:35Z"
+    details: "Owner approved standing orders, monthly targets and limits, dynamic locked quotes, shared expandable market capacity, priority and optional price limits, early imports and late exports. 50,825 automated checks, 1,038 native checks, 36 calibrated runs, nine replay pins, signed Windows/Android packages. Owner confirmed challenge complete and replay MATCH."
+    acceptance_criteria:
+      - "Owner approves detailed market scope."
+      - "No-trade parity, exact market accounting, save and replay verification pass."
+      - "Owner completes Trade challenge and confirms Debug MATCH."
+    blocked_by: []
+    evidence:
+      - path: "docs/P13_REGIONAL_MARKET.md"
+        ref: "b03385d6d1a89f78c88aca310e15445816a81e23"
+        note: "Approved scope, full verification, calibrated trade and owner acceptance."
+  - id: "towngame-plan-022"
+    title: "Review next M3 development and production packet"
     state: "planned"
     window: "Backlog"
     priority: "medium"
     due_date: null
     completed_at: null
-    details: "M3 adds development, basic regional trade, contextual research, geography and specialization in discrete packets. Select the first dependency, detail the rules and obtain owner approval before coding."
+    details: "Review development and production choices following Regional Market; decide the next bounded packet before implementation. Research, geography and specialization remain later."
     acceptance_criteria:
-      - "Owner chooses initial M3 scope and approves detailed packet."
+      - "Owner approves detailed next packet scope."
     blocked_by: []
     evidence:
       - path: "docs/DEVELOPMENT_ROADMAP.md"
-        ref: "f6a860d5539611678c5096f7e9b4fb3819058d17"
-        note: "Approved milestone sequence; detailed M3 scope undecided."
+        ref: "b03385d6d1a89f78c88aca310e15445816a81e23"
+        note: "P13 complete; next development and production scope not approved."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented, verified and physically accepted, including the archive and report UI patch. P7 political stability is approved, implemented, verified and physically accepted. P8, P9 and P10 approved, implemented, verified and physically accepted. P11 Legacy progression and grouped Challenges menu are approved, implemented, verified and accepted on Windows; physical Android testing of P11 was not reported. M2 complete. UI polish accepted on Android; P12 balance is verified and accepted as a provisional baseline. M3 economic development awaits initial packet scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented, verified and physically accepted, including the archive and report UI patch. P7 political stability is approved, implemented, verified and physically accepted. P8, P9 and P10 approved, implemented, verified and physically accepted. P11 Legacy progression and grouped Challenges menu are approved, implemented, verified and accepted on Windows; physical Android testing of P11 was not reported. M2 complete. UI polish accepted on Android; P12 balance is verified and accepted as a provisional baseline. M3 Regional Market P13 is accepted; next development and production packet awaits scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.

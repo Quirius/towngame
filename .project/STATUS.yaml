@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M2 complete - P12 balance accepted; M3 scope review"
+phase: "M3 underway - P13 Regional Market accepted"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Choose first M3 economic development packet; detail and approve its scope before implementation."
-updated_at: "2026-12-26T20:14:41Z"
+next_action: "Review the next M3 development and production packet, detail choices and obtain owner approval before implementation."
+updated_at: "2026-12-27T16:02:08Z"
 source:
   branch: "main"
-  commit: "f6a860d5539611678c5096f7e9b4fb3819058d17"
-  verified_at: "2026-12-26T20:14:41Z"
+  commit: "b03385d6d1a89f78c88aca310e15445816a81e23"
+  verified_at: "2026-12-27T16:02:08Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -39,11 +39,12 @@ summary:
     - "P11 Legacy progression and grouped Challenges menu implemented: one reward per eligible ended Normal run, four permanent ranked talents, separate practice profile, flat scenario access. 49,064 automated checks in staging and actual checkout, 774 native checks, seven replay pins, independent reference, Windows and signed ARM64 v0.11.0 verified. Owner completed the Legacy challenge and confirmed Debug MATCH on Windows on 2026-12-25. P11 and M2 complete; physical Android P11 testing not reported."
     - "Owner accepted UI v0.11.1 on Android after a seven-year run on 2026-12-26. Presentation-only changes: 49,266 automated checks, 1,086 native layout checks and seven replay pins; signed Android and Windows builds verified."
     - "P12 balance implemented, 50,203 automated checks in staging and checkout, 432 native layout checks, eight replay pins incl. a1a6be21; signed Android and Windows verified and delivered. Twenty-four completed resolver runs; adaptive mean 9 LP versus previous excessive rewards. Owner accepted the provisional baseline and will report future balance feedback; physical challenge completion and on-device replay not explicitly reported."
+    - "P13 Regional Market implemented and verified: 50,825 automated checks, 1,038 native layout checks, nine pinned replay diagnostics, 36 calibration runs with 24 exact no-trade pairs, Windows and signed ARM64 v0.13.0. Owner confirmed Trade challenge complete and Debug MATCH a158cea2 on 2026-12-27. P13 accepted."
   in_progress:
-    - "Review first M3 economic development packet; no implementation until owner approval."
+    - "Review development and production choices for the next M3 packet; no implementation until owner approval."
   blockers: []
   open_questions:
-    - "M1 and M2 accepted; UI and P12 balance baseline accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -143,3 +144,6 @@ evidence:
   - path: "docs/P12_BALANCE.md"
     ref: "f6a860d5539611678c5096f7e9b4fb3819058d17"
     note: "P12 owner-approved rules, calibration, verified exports and provisional baseline acceptance."
+  - path: "docs/P13_REGIONAL_MARKET.md"
+    ref: "b03385d6d1a89f78c88aca310e15445816a81e23"
+    note: "Owner-approved trade rules, full regression/calibration, signed package and owner playtest acceptance."
