@@ -262,6 +262,17 @@ decisions:
         ref: "b03385d6d1a89f78c88aca310e15445816a81e23"
         note: "Owner-approved scope, tested implementation and acceptance."
 
+  - id: "towngame-decision-025"
+    title: "P14 Production and Market upgrades"
+    context: "Owner approved a single processing chain, Planks, and optional upgrades to existing Markets."
+    state: "resolved"
+    resolution: "Dedicated persistent Sawmill jobs and manual replacements; 1 Wood to 1 Plank, after household/housing/project uses and protected reserve. Planks share trade capacity as a fourth order, with separate storage expanded by Stockyards. Market upgrades consume Planks and expand capacity next month; one upgrade per existing Market. Ordinary Markets remain available. Owner accepted completed Production challenge and Debug MATCH."
+    decided_at: "2026-12-27T16:14:50Z"
+    evidence:
+      - path: "docs/P14_PRODUCTION_MARKET_UPGRADES.md"
+        ref: "8e6c3480d169591358e0b21a625e6d62efa54bf1"
+        note: "Owner-approved scope, verified implementation and owner acceptance."
+
 ---
 
 # TownGame decisions
