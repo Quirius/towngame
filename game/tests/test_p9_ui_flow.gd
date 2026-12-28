@@ -14,7 +14,7 @@ const JUNE_1252 := 1252 * 12 + 5
 
 func _run() -> void:
 	_suite = "test_p9_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p16_main.tscn", "player entry is P16; P9 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p17_main.tscn", "player entry is P17; P9 retained")
 	for scene in [P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _play_normal_p9()

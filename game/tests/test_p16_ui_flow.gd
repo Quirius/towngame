@@ -25,7 +25,8 @@ const P16_ARCHIVED := ["p15", "p14", "p13", "p12", "p11", "p10", "p9", "p8", "p7
 
 func _run() -> void:
 	_suite = "test_p16_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p16_main.tscn", "player entry is P16")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p17_main.tscn", "player entry is P17; P16 retained")
+	_check(ResourceLoader.exists(P16_SCENE), "the P16 scene is retained")
 	for scene in [P15_SCENE, P14_SCENE, P13_SCENE, P12_SCENE, P11_SCENE, P10_SCENE, P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _menus_p16()

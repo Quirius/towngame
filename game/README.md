@@ -1,10 +1,21 @@
 # TownGame playable settlement
 
-## P16 Starting Geography (default entry, 0.16.0)
+## P17 Milestone Cards (default entry, 0.17.0-p17)
 
-[Owner-approved rules, coefficients, Timber Road route and verification](../docs/P16_STARTING_GEOGRAPHY.md). The default [player scene](ui/p16_main.tscn) is the P15 ledger with P16 settlements: **Normal** (March 1250, exactly P15 Normal in a starting region drawn once for the run: Fertile plains, Wooded uplands or River crossroads, each with one of two traits) revealed on Overview before the first month (Begin, no reroll). The region scales job output (with an exact carry), Market capacity and per-good import and export availability, and crisis harm; it never adds score. **Challenges** lists Timber Road first, then the P15 Research challenge (P15 scene) and every earlier challenge. **Archive** opens P15 Normal first under its own rules, saves and profile. Saves: `user://towngame/p16/<normal|geography>`, `records`, `profile`; nothing earlier is read, migrated or changed. Debug adds the P16 geography replay (MATCH 429063c2).
+[Owner-approved rules, catalogue, Charter Year route and verification](../docs/P17_MILESTONE_CARDS.md). The [P17 player scene](ui/p17_main.tscn) uses a single three-card pop-up at the founding and each new peak population milestone; one free building, individual upgrade, permanent technology, reroll or fortune card, then choose before Seal. Automatic housing, geography, economic and governance decisions remain. Projects and research queues are removed; AP hidden. Three rarity tiers, region and choice affinity weighting, seven Legacy talents. P16 Normal and earlier scenes/records stay in the Archive; all earlier challenges in one menu. P17 saves under `user://towngame/p17/<normal|charter>`, records and profile; practice has no LP. Debug adds P17 replay.
 
-**Status:** implemented in staging; verification, calibration, exports and owner acceptance pending.
+**Status:** owner-approved, implemented and verified on the installed checkout: 57 suites (64,249 checks), 1,091 cold create/reopen checks and 6,326 native layout checks, zero failures. 60 calibration runs passed. All 13 replay pins matched, including P17 MATCH 825aaa8b. Windows and signed ARM64 Android v0.17.0-p17 (code 30) packaged and verified; owner confirmed Charter Year and Debug MATCH on 2026-12-28. P17 accepted.
+
+```powershell
+.\scripts\verify_p17.ps1 -Native
+.\scripts\verify_p17.ps1 -Only test_p17_cards,test_p17_rules,test_p17_persistence,test_p17_controller,test_p17_ui_flow
+```
+
+## P16 Starting Geography (archived, 0.16.0)
+
+[Owner-approved rules, coefficients, Timber Road route and verification](../docs/P16_STARTING_GEOGRAPHY.md). The archived [player scene](ui/p16_main.tscn) is the P15 ledger with P16 settlements: **Normal** (March 1250, exactly P15 Normal in a starting region drawn once for the run: Fertile plains, Wooded uplands or River crossroads, each with one of two traits) revealed on Overview before the first month (Begin, no reroll). The region scales job output (with an exact carry), Market capacity and per-good import and export availability, and crisis harm; it never adds score. **Challenges** lists Timber Road first, then the P15 Research challenge (P15 scene) and every earlier challenge. **Archive** opens P15 Normal first under its own rules, saves and profile. Saves: `user://towngame/p16/<normal|geography>`, `records`, `profile`; nothing earlier is read, migrated or changed. Debug adds the P16 geography replay (MATCH 429063c2).
+
+**Status:** accepted 2026-12-28; 64,093 automated/native checks, 108 calibration runs; verified Windows and signed Android exports. Timber Road and Debug MATCH 429063c2 confirmed.
 
 ```powershell
 .\scripts\verify_p16.ps1 -Native
@@ -644,7 +655,7 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.14.0-p14 (code 27), output build/android/TownGame-P14-v0.14.0-debug.apk.
+presets. The current Android preset is v0.17.0-p17 (code 30), output build/android/TownGame-P17-v0.17.0-debug.apk.
 
 ## P8 crises and gradual world pressure
 

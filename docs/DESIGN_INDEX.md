@@ -83,6 +83,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Regional Market for P13 runs (first slice of Decision 015): standing import/export orders, monthly quotes and availability, shared trade capacity, Market building | Accepted revision — Regional Market (P13) | 3460 |
 | Production for P14 runs: Planks, the Sawmill (persistent jobs, surplus milling above a Wood reserve), the Plank order, the Market upgrade | Accepted revision — Production and Market upgrades (P14) | 3470 |
 | Starting geography for P16 runs (first slice of Decision 017): three archetypes with two traits each, one fixed region per run revealed before the first month, production, trade-access and crisis-severity percentages, no score bonus | Accepted revision — Starting geography (P16) | 3481 |
+| Milestone card progression for P17: three free immediate cards per peak threshold; no construction or research queues; AP deferred, tier and affinity weighting, rerolls and Progression Legacy | Accepted revision - Milestone cards (P17) | 3490 |
 
 ## System table
 
@@ -122,6 +123,7 @@ later section explicitly overrides an earlier rule.
 
 | Older rule | Superseded by | Effect |
 | --- | --- | --- |
+| Decision 003 AP-funded projects, section 3/P4 construction, Decision 014/P15 commissioned research (new P17 runs only) | Accepted revision - Milestone cards (P17), line 3490 | Peak-population choices grant buildings, individual upgrades and technology free and immediately; housing stays automatic; AP deferred. P1-P16 remain playable under their own rules. |
 | `100% Unrest = immediate Game Over on month resolution` (System 07 prototype rule) | Decision 007, "Final collapse trigger — accepted monthly political overthrow" | One roll after monthly effects resolve; maximum 50%; no roll during planning |
 | Systems 10–11 diminishing LP-conversion direction | System 16; see "Legacy Point score conversion — revised by System 16" (line 1184) and "Legacy Point economy — revised by System 16" (line 1355) | Score → Legacy Points is now linear or near-linear; pacing comes from talent cost escalation |
 | Early settlement-development proposals in Systems 1–3 | Decision 005 and Decision 006 | Organic housing, layered resources, and map-table forecasting replaced earlier development detail |
