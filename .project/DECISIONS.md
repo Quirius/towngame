@@ -284,6 +284,17 @@ decisions:
         ref: "42c74796a7b466872da8426a359481f07140ce30"
         note: "Owner-approved scope, verified implementation, calibration and owner acceptance."
 
+  - id: "towngame-decision-027"
+    title: "P16 Starting Geography"
+    context: "Owner approved one fixed starting region per new run, with meaningful, moderate economic trade-offs."
+    state: "resolved"
+    resolution: "Three archetypes and one compatible trait, revealed before the first month and persistent through reopening; no free reroll. Mixed advantages and drawbacks; regional production, Market capacity and per-good availability and active crisis severity only, no timing or price changes. Defer score bonuses until calibrated difficulty evidence. Owner confirmed Timber Road and Debug MATCH."
+    decided_at: "2026-12-28T00:51:44Z"
+    evidence:
+      - path: "docs/P16_STARTING_GEOGRAPHY.md"
+        ref: "5b45b497bad62fd18f574c59bb8c6e657179c46f"
+        note: "Owner-approved scope, verified implementation, calibration and owner acceptance."
+
 ---
 
 # TownGame decisions
