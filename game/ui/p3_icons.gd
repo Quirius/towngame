@@ -10,12 +10,13 @@ extends RefCounted
 ## polish (unused before P11): back, more, less, book, crown, gear, scales,
 ## laurel, calendar, hourglass, sprout, leaf, snow, info; added for the P14
 ## Planks (unused before P14): planks; added for the P15 Research (unused
-## before P15): research.
+## before P15): research; added for the P16 Geography (unused before P16):
+## region.
 
 ## Every kind draw() knows (tests check that no scene asks for another one).
 const KINDS: Array[String] = ["food", "wood", "stone", "coin", "people", "home", "check", "cross", "warn", "up", "down",
 	"flat", "next", "build", "pause", "ap", "drought", "storm", "epidemic", "policy", "back", "more", "less", "book",
-	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info", "planks", "research"]
+	"crown", "gear", "scales", "laurel", "calendar", "hourglass", "sprout", "leaf", "snow", "info", "planks", "research", "region"]
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width: float) -> void:
@@ -31,6 +32,9 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, color: Color, width:
 			_arc(ci, c, r, Vector2.ZERO, 0.88, 0.0, TAU, color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.52, 0.2, TAU - 0.9, color, width)
 			_arc(ci, c, r, Vector2.ZERO, 0.16, 0.0, TAU, color, width)
+		"region":  # two hills with a river winding past them
+			_line(ci, c, r, [Vector2(-0.95, 0.35), Vector2(-0.45, -0.55), Vector2(0.0, 0.05), Vector2(0.4, -0.75), Vector2(0.95, 0.35)], color, width)
+			_line(ci, c, r, [Vector2(-0.95, 0.85), Vector2(-0.35, 0.55), Vector2(0.25, 0.85), Vector2(0.95, 0.6)], color, width)
 		"research":  # open book with a quill across it
 			_line(ci, c, r, [Vector2(-0.95, 0.75), Vector2(-0.95, -0.35), Vector2(0, -0.05), Vector2(0.95, -0.35), Vector2(0.95, 0.75),
 				Vector2(0, 0.95), Vector2(-0.95, 0.75)], color, width)

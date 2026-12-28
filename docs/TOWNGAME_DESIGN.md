@@ -3477,3 +3477,12 @@ Owner approved 2026-12-25: time pressure plus existing vulnerabilities, gradual 
 - **Plank trade.** One more standing order in the shared trade capacity, with a locked monthly quote above Wood's and buy always above sell.
 - **Market upgrade.** At most one per finished Market (finished plus queued), paid in Planks and Coin; cancel frees the Market with no refund; +trade capacity from the month after completion. No other building upgrades.
 - **Versioning.** A fresh P14 Normal and a short Production practice challenge with their own saves, records and profile; P13 Normal joins the Archive; one consolidated Challenges menu; one APK with Debug.
+
+## Accepted revision — Starting geography (P16)
+
+**Status: Accepted (owner-approved P16 packet, 2026-12-28 01:51:44 CET).** The first implemented slice of Decision 017 for new P16 runs only; P16 is the P15 rule set plus one fixed starting region per run, and every P1–P15 rule, save and challenge keeps its own rules. It supersedes nothing; the rest of Decision 017 (infrastructure and connection costs, remnants, Region Challenge Bonuses, Ambitions, manual selection, depletion, specialization) stays open. Numbers are provisional. [P16 packet rules, coefficients and the Timber Road challenge](P16_STARTING_GEOGRAPHY.md).
+
+- **Region.** Three archetypes (Fertile plains, Wooded uplands, River crossroads), each with two compatible traits that carry one advantage and one drawback. Drawn once per run from its own seeded stream (no monthly draw), random by default with full reward, revealed before the first month, fixed for the run; no reroll or manual choice. A new region only comes with a new run (the existing abandonment rule).
+- **Effects.** Bounded production % on healthy job output with an exact integer carry; shared trade capacity % and per-good import and export availability %; crisis severity % on the harm only (never schedule, duration or World Pressure). Unrelated values stay exactly 100; prices, reserves, limits, Coin and household rules are unchanged.
+- **Score.** No regional score or Legacy bonus; the multiplier stays World Pressure only.
+- **Versioning.** A fresh P16 Normal and a short Timber Road practice challenge with their own saves, records and profile; P15 Normal joins the Archive; one consolidated Challenges menu; one APK with Debug.

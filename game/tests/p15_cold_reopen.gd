@@ -54,7 +54,7 @@ func _run() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(BASE)
 	root.add_child(viewport)
-	var ui = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	var ui = load(P15_SCENE).instantiate()
 	viewport.add_child(ui)
 	await _frames(3)
 	_check_eq(ui.current_view(), "home", "the P15 menu opens")

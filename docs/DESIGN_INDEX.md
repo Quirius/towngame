@@ -82,6 +82,7 @@ Sections that carry real content but are not a numbered Decision or System:
 | Pre-M3 balance for P12 runs: finite storage, rising costs and Logging camp, housing target, cover for the sick, work-based taxes with lasting burden, crisis curve, milestone and survival score | Accepted revision — balance pass (P12) | 3447 |
 | Regional Market for P13 runs (first slice of Decision 015): standing import/export orders, monthly quotes and availability, shared trade capacity, Market building | Accepted revision — Regional Market (P13) | 3460 |
 | Production for P14 runs: Planks, the Sawmill (persistent jobs, surplus milling above a Wood reserve), the Plank order, the Market upgrade | Accepted revision — Production and Market upgrades (P14) | 3470 |
+| Starting geography for P16 runs (first slice of Decision 017): three archetypes with two traits each, one fixed region per run revealed before the first month, production, trade-access and crisis-severity percentages, no score bonus | Accepted revision — Starting geography (P16) | 3481 |
 
 ## System table
 
@@ -104,9 +105,9 @@ top of TOWNGAME_DESIGN.md. These are design statuses, not working software.
 | 12 | 1371 | Mostly settled | Thresholds and content open |
 | 13 | 1453 | Mostly settled | Formula balance open |
 | 14 | 1516 | Mostly settled | Catalogue and costs open |
-| 15 | 1588 | Mostly settled | Price model open; first provisional Regional Market slice accepted for P13 (line 3460) and Planks trade for P14 (line 3470); contracts, geography and uncertainty open |
+| 15 | 1588 | Mostly settled | Price model open; first provisional Regional Market slice accepted for P13 (line 3460) and Planks trade for P14 (line 3470); regional trade access for P16 (line 3481); contracts and uncertainty open |
 | 16 | 1663 | Mostly settled | Multipliers and pacing open |
-| 17 | 1735 | Mostly settled | Archetypes and scaling open |
+| 17 | 1735 | Mostly settled | First provisional slice for P16 (line 3481): three archetypes, six traits, production, trade and crisis-severity scaling; infrastructure, remnants, challenge bonuses and manual selection open |
 | 18 | 1807 | Mostly settled | Independent tithes, control, religious construction and pilgrimage boundary |
 | 19 | 1895 | **Mostly settled** | Systems 19A–19E and structural UI decisions accepted at principle level |
 | 20 | 3187 | **Mostly settled** | Passive representative town visualization |

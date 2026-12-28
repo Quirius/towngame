@@ -1,8 +1,20 @@
 # TownGame playable settlement
 
-## P15 Research and Knowledge (default entry, 0.15.0)
+## P16 Starting Geography (default entry, 0.16.0)
 
-[Owner-approved rules, coefficients, challenge route and verification](../docs/P15_RESEARCH_KNOWLEDGE.md). The default [player scene](ui/p15_main.tscn) extends the P14 economy with a Scholar's Hall, persistent scholars and three contextual discoveries that unlock construction (Irrigation works, Granary upgrades, Infirmaries). Commissioning shares the monthly action point with construction, uses opening Coin, and work charges Coin as it is done. Ongoing research costs can take the treasury below zero; new commissions and imports cannot use credit. Tax and exports repay arrears; depth and duration of debt add political pressure. Research is shown in Projects, scholar assignments in People, the signed treasury in Economy and the top bar. P14 Normal is archived with its original save and rules, and all prior challenge scenes remain in one Challenges menu. P15 saves are isolated under `user://towngame/p15/<normal|research>`, records and profile.
+[Owner-approved rules, coefficients, Timber Road route and verification](../docs/P16_STARTING_GEOGRAPHY.md). The default [player scene](ui/p16_main.tscn) is the P15 ledger with P16 settlements: **Normal** (March 1250, exactly P15 Normal in a starting region drawn once for the run: Fertile plains, Wooded uplands or River crossroads, each with one of two traits) revealed on Overview before the first month (Begin, no reroll). The region scales job output (with an exact carry), Market capacity and per-good import and export availability, and crisis harm; it never adds score. **Challenges** lists Timber Road first, then the P15 Research challenge (P15 scene) and every earlier challenge. **Archive** opens P15 Normal first under its own rules, saves and profile. Saves: `user://towngame/p16/<normal|geography>`, `records`, `profile`; nothing earlier is read, migrated or changed. Debug adds the P16 geography replay (MATCH 429063c2).
+
+**Status:** implemented in staging; verification, calibration, exports and owner acceptance pending.
+
+```powershell
+.\scripts\verify_p16.ps1 -Native
+.\scripts\verify_p16.ps1 -Only test_p16_geography_coefficients,test_p16_rules,test_p16_persistence,test_p16_ui_flow
+.\scripts\calibrate_p16.ps1
+```
+
+## P15 Research and Knowledge (archived, 0.15.0)
+
+[Owner-approved rules, coefficients, challenge route and verification](../docs/P15_RESEARCH_KNOWLEDGE.md). The archived [P15 player scene](ui/p15_main.tscn) extends the P14 economy with a Scholar's Hall, persistent scholars and three contextual discoveries that unlock construction (Irrigation works, Granary upgrades, Infirmaries). Commissioning shares the monthly action point with construction, uses opening Coin, and work charges Coin as it is done. Ongoing research costs can take the treasury below zero; new commissions and imports cannot use credit. Tax and exports repay arrears; depth and duration of debt add political pressure. Research is shown in Projects, scholar assignments in People, the signed treasury in Economy and the top bar. P14 Normal is archived with its original save and rules, and all prior challenge scenes remain in one Challenges menu. P15 saves are isolated under `user://towngame/p15/<normal|research>`, records and profile.
 
 **Status:** implemented; 52,436 automated checks, 36 calibration runs, independent reference and all eleven replay pins passed. Debug MATCH a388c579. 3,231 native layout checks passed. Windows and signed Android exports verified; owner confirmed the Research challenge and Debug MATCH a388c579 on 2026-12-27. P15 accepted.
 

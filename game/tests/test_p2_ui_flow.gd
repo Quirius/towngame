@@ -306,14 +306,14 @@ func _wheel_down(ui, point: Vector2) -> void:
 # --- Tests ----------------------------------------------------------------------
 
 func _test_project_settings() -> void:
-	# P15 is the default scene. This suite still mounts P2.
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p15_main.tscn", "main scene is P15")
+	# P16 is the default scene. This suite still mounts P2.
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p16_main.tscn", "main scene is P16")
 	_check(ResourceLoader.exists("res://ui/p12_main.tscn"), "P12 scene retained")
 	_check(ResourceLoader.exists("res://ui/p11_main.tscn"), "P11 scene retained")
 	_check(ResourceLoader.exists("res://ui/p3_main.tscn"), "P3 scene retained")
 	_check(ResourceLoader.exists("res://ui/p2_main.tscn"), "P2 scene retained")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app name unchanged")
-	_check(str(ProjectSettings.get_setting("application/config/description")).contains("TownGame P15 Research and Knowledge"), "description names the current P15 research packet")
+	_check(str(ProjectSettings.get_setting("application/config/description")).contains("TownGame P16 Starting Geography"), "description names the current P16 geography packet")
 	_check(ResourceLoader.exists("res://ui/main.tscn"), "P1 scene retained")
 	_check_eq(ControllerScript.DEFAULT_DIRECTORY, "user://towngame/p2_active_run", "P2 data path")
 	_check_eq(StoreScript.DEFAULT_DIRECTORY, "user://towngame/active_run", "P1 data path untouched")
