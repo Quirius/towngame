@@ -295,6 +295,17 @@ decisions:
         ref: "5b45b497bad62fd18f574c59bb8c6e657179c46f"
         note: "Owner-approved scope, verified implementation, calibration and owner acceptance."
 
+  - id: "towngame-decision-028"
+    title: "P17 Milestone Cards overhaul"
+    context: "Owner wanted less tedious building and research queues and roguelite choices that drive specialization."
+    state: "resolved"
+    resolution: "One unified three-card offer at founding and increasing peak-population milestones; free immediate building or individual upgrade, permanent technology, reroll rewards. Basic option guaranteed, automatic housing, tier odds and geography/choice affinity, finite rerolls, three Progression Legacy talents; AP hidden, older settlements retained. Formal specialization deferred. Owner confirmed Charter Year and Debug MATCH."
+    decided_at: "2026-12-28T16:30:30Z"
+    evidence:
+      - path: "docs/P17_MILESTONE_CARDS.md"
+        ref: "d8fced1ce78683270a5fbd9ec894f3cb5b6ad497"
+        note: "Owner-approved scope, verified implementation, calibration and owner acceptance."
+
 ---
 
 # TownGame decisions

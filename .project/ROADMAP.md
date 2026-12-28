@@ -468,23 +468,40 @@ plans:
         ref: "5b45b497bad62fd18f574c59bb8c6e657179c46f"
         note: "Approved scope, full test and calibration evidence, verified builds and owner acceptance."
   - id: "towngame-plan-025"
+    title: "Implement P17 Milestone Cards"
+    state: "completed"
+    window: "Backlog"
+    priority: "medium"
+    due_date: null
+    completed_at: "2026-12-28T20:10:28Z"
+    details: "Owner approved free immediate building, technology and upgrade cards, tiered rarity, population milestones, rerolls, affinity and Progression Legacy; AP hidden and housing automatic. 71,666 verified checks, 60 calibration runs, 13 replay pins; signed Android and Windows builds. Owner confirmed Charter Year and Debug MATCH."
+    acceptance_criteria:
+      - "Owner approves the unified milestone card scope."
+      - "Card, save/replay, UI and balance verification pass."
+      - "Owner completes Charter Year and confirms Debug MATCH."
+    blocked_by: []
+    evidence:
+      - path: "docs/P17_MILESTONE_CARDS.md"
+        ref: "d8fced1ce78683270a5fbd9ec894f3cb5b6ad497"
+        note: "Approved scope, full checkout verification, builds and owner acceptance."
+  - id: "towngame-plan-026"
     title: "Review settlement specialization"
     state: "planned"
     window: "Backlog"
     priority: "medium"
     due_date: null
     completed_at: null
-    details: "Review settlement specialization after geography and approve a bounded scope before implementation. P17 scope is not yet approved."
+    details: "Review formal settlement specialization building on P17 card affinity; approve bounded scope before implementation."
     acceptance_criteria:
       - "Owner approves detailed next packet scope."
     blocked_by: []
     evidence:
       - path: "docs/DEVELOPMENT_ROADMAP.md"
-        ref: "5b45b497bad62fd18f574c59bb8c6e657179c46f"
-        note: "P16 accepted; specialization awaits scope approval."
+        ref: "d8fced1ce78683270a5fbd9ec894f3cb5b6ad497"
+        note: "P17 accepted; specialization awaits scope approval."
 milestones: []
 ---
 
 # TownGame roadmap
 
-The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented, verified and physically accepted, including the archive and report UI patch. P7 political stability is approved, implemented, verified and physically accepted. P8, P9 and P10 approved, implemented, verified and physically accepted. P11 Legacy progression and grouped Challenges menu are approved, implemented, verified and accepted on Windows; physical Android testing of P11 was not reported. M2 complete. UI polish accepted on Android; P12 balance is verified and accepted as a provisional baseline. M3 P13 Regional Market, P14 Production and Market upgrades, P15 Research and Knowledge and P16 Starting Geography are accepted. Settlement specialization awaits scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
+The front matter tracks the design work and owner review. [The living design](../docs/TOWNGAME_DESIGN.md) owns accepted rules; [the approved development roadmap](../docs/DEVELOPMENT_ROADMAP.md) owns the accepted milestone sequence. Systems 01–22 are mostly settled at principle level; System 23 is deferred. P1 transaction and P2 resources and households fixtures are accepted, including physical Android validation. P3 workforce and production and its provisional landscape UI are accepted by the owner. P4 projects and AP approved, implemented and locally verified; signed Android builds delivered. Physical P4 accepted by the owner. P5 playable sandbox and focused challenges implemented and verified locally; physical Android P5 accepted by the owner. M1 complete. P6 is approved, implemented, verified and physically accepted, including the archive and report UI patch. P7 political stability is approved, implemented, verified and physically accepted. P8, P9 and P10 approved, implemented, verified and physically accepted. P11 Legacy progression and grouped Challenges menu are approved, implemented, verified and accepted on Windows; physical Android testing of P11 was not reported. M2 complete. UI polish accepted on Android; P12 balance is verified and accepted as a provisional baseline. M3 P13 Regional Market, P14 Production and Market upgrades, P15 Research and Knowledge, P16 Starting Geography and P17 Milestone Cards are accepted. Formal settlement specialization awaits scope approval. Scroll-speed tuning deferred to UI polish. No milestone schedule or deadline is implied.
