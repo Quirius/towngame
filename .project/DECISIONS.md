@@ -317,6 +317,17 @@ decisions:
         ref: "e829dbf5d946f618753953a970705e6662f5c3a6"
         note: "Approved scope, full verification, calibrated balance, owner acceptance."
 
+  - id: "towngame-decision-030"
+    title: "P19 Ambitions"
+    context: "Owner approved Ambitions first to give each run a distinct direction."
+    state: "resolved"
+    resolution: "One optional irrevocable Ambition after region reveal, four goal families with three sequential tiers, sustained or cumulative completion secured for the run, same reward across regions with visible trade-offs. Repeatable +1/+2/+3 LP and next tier unlocked only in eligible Normal defeat; no practice or abandonment reward. Owner completed Ambition Trial and confirmed Debug MATCH."
+    decided_at: "2026-12-31T03:37:57Z"
+    evidence:
+      - path: "docs/P19_AMBITIONS.md"
+        ref: "82299e04a3bbba567b05063c1f49ee012c9cb596"
+        note: "Approved scope, full checks, calibrated goals, verified signed builds and owner acceptance."
+
 ---
 
 # TownGame decisions
