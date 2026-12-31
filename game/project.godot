@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame P17 Milestone Cards: the P16 economy and starting region without construction projects, research or action points; every building, upgrade and technology comes from milestone cards (one of three free cards per population milestone, with finite rerolls), in an endless Normal run scored by milestones and survived years; an overthrow earns Legacy Points in the fresh P17 profile (four P11 talents and three Progression talents). One Challenges menu (the P17 Charter Year, the P16 Timber Road challenge and every earlier challenge) and an Archive of earlier Normal settlements, P16 Normal included. The P1 to P16 scenes are retained."
+config/description="TownGame P18 Settlement Specialization: P17 milestone cards with four economic identities, recognition tiers and exclusive/hybrid cards. Automatic housing, geography and the monthly economy remain; the P1 to P17 scenes, challenges and records remain available in the Archive."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p17_main.tscn"
+run/main_scene="res://ui/p18_main.tscn"
 
 [display]
 

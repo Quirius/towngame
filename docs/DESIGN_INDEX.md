@@ -169,3 +169,5 @@ numbers in the design document.
 - Add a supersede-log row whenever a section explicitly overrides an earlier rule;
   keep the superseded text in the design document rather than deleting it.
 - Keep this file a locator. Design facts belong in the design document.
+
+- P18 approved Primary Specialization design revision: see [P18 packet](P18_SPECIALIZATION.md) and the living design heading **Accepted design revision - Primary settlement specialization (P18)**. Supplements Decision 012; P17 and earlier rules remain archived. P18.1 restart, guided route and performance corrections physically accepted; P18.2 improved fresh entry; Android diagnostics isolated long accumulated-history recovery. P18.3 practice-only verified history archive retains all bytes, bounds active decoding, and leaves Normal unchanged. Final 81,096 checks passed; owner confirmed Android reopen just over one second and approved publication on 2026-12-31. P18 accepted.

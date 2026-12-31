@@ -38,7 +38,7 @@ var _routes: Array = []
 
 func _run() -> void:
 	_suite = "test_p11_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p17_main.tscn", "player entry is P17; P11 retained")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p18_main.tscn", "player entry is P18; P11 retained")
 	_check(ResourceLoader.exists(P11_SCENE), "P11 scene retained and mounted directly")
 	for scene in [P10_SCENE, P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE, "res://ui/p4_main.tscn"]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)

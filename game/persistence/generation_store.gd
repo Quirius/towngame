@@ -143,7 +143,14 @@ func recover() -> RecoveryResultScript:
 	result.status = RecoveryResultScript.Status.LOADED
 	result.envelope = best[2]
 	result.path = _path(best[1])
+	_on_recovered(valid)
 	return result
+
+
+## Optional observer of the fully validated, conflict-free recovery set.
+## The base store keeps all generations exactly as before.
+func _on_recovered(_valid: Array) -> void:
+	pass
 
 
 ## Looks for a valid final file of generation. Returns

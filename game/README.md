@@ -1,6 +1,16 @@
 # TownGame playable settlement
 
-## P17 Milestone Cards (default entry, 0.17.0-p17)
+## P18 Settlement Specialization (staged default entry, 0.18.3-p18)
+
+[Owner-approved rules and provisional catalogue](../docs/P18_SPECIALIZATION.md). Four economic primary identities based on chosen cards alone, permanent recognition at 4, tiers 7/10, guaranteed next eligible exclusive option and six hybrids; no passive tier or score bonus. One unified 48-card pool, P17 housing and economics unchanged. Practice Guild Charter prepared through genuine resolver history; four milestone choices and approximately nine Seals on the verified route. P17 remains archived intact.
+
+**Status:** P18.3 verified, 81,096 final checks (65 suites, separate cold reopen and native layouts), all 14 replay pins and signed APK/Windows packages matched. Owner P18.1 Guild Charter and Debug MATCH passed. P18.2 fresh entry uses a strictly validated packaged checkpoint with authentic fallback (PC median 2.225 to 0.795 s); diagnostic Android resume took 10-11 s for 52-53 prior generations, restart 575 ms. P18.3 retains older verified Guild Charter checkpoints byte-for-byte in an archive and reduces active recovery to the latest groups and last two Seals (48 archived, four active in reproduced 52-file case, 7.726 to 0.567 s on PC). First open after updating can still be slow once; Normal unchanged. Owner confirmed P18.3 Android reopen just over one second after initial migration and approved publication on 2026-12-31. Guild Charter restart is visible in Overview and the offer modal. Guided route: Granary 124, Field boundaries 136, Farm 148, Shelterbelts 160; no rerolls. Use Prepare suggested practice plan before each manual Seal. PC benchmark month 60: refresh 735 to 55 ms, Seal 1165 to 749 ms.
+
+```
+.\scripts\verify_p18.ps1 -Native
+```
+
+## P17 Milestone Cards (archived, 0.17.0-p17)
 
 [Owner-approved rules, catalogue, Charter Year route and verification](../docs/P17_MILESTONE_CARDS.md). The [P17 player scene](ui/p17_main.tscn) uses a single three-card pop-up at the founding and each new peak population milestone; one free building, individual upgrade, permanent technology, reroll or fortune card, then choose before Seal. Automatic housing, geography, economic and governance decisions remain. Projects and research queues are removed; AP hidden. Three rarity tiers, region and choice affinity weighting, seven Legacy talents. P16 Normal and earlier scenes/records stay in the Archive; all earlier challenges in one menu. P17 saves under `user://towngame/p17/<normal|charter>`, records and profile; practice has no LP. Debug adds P17 replay.
 
@@ -655,7 +665,7 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The current Android preset is v0.17.0-p17 (code 30), output build/android/TownGame-P17-v0.17.0-debug.apk.
+presets. The staged Android preset is v0.18.3-p18 (code 35), output build/android/TownGame-P18-v0.18.3-debug.apk.
 
 ## P8 crises and gradual world pressure
 
