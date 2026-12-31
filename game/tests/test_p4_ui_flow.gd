@@ -93,7 +93,7 @@ func _check_player_text(ui, tag: String) -> void:
 # --- Tests ----------------------------------------------------------------------------
 
 func _test_project_settings() -> void:
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p19_main.tscn", "main scene is P19")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p20_main.tscn", "main scene is P20")
 	_check(ResourceLoader.exists("res://ui/p12_main.tscn"), "P12 scene retained and loadable")
 	_check(ResourceLoader.exists("res://ui/p11_main.tscn"), "P11 scene retained and loadable")
 	_check_eq(ProjectSettings.get_setting("application/config/name"), "TownGame", "app title unchanged")

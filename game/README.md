@@ -1,6 +1,22 @@
 # TownGame playable settlement
 
-## P19 Ambitions (0.19.0-p19 debug, packaged)
+## P20 Difficulty and Progressive Onboarding (0.20.0-p20 code 37, accepted)
+
+[Rules, architecture, evidence and the Stage C2 handoff](../docs/P20_DIFFICULTY.md). The Ambitions open, and then an irrevocable Normal or Hard choice before the region, as free permanent Legacy achievements. Saves, records and profile live under `user://towngame/p20`. The [P20 player scene](ui/p20_main.tscn) is `run/main_scene`, and P19 stays playable through the Archive.
+
+Debug adds the compact **P20 difficulty replay**: the Proving Ground route on Hard, run twice in memory. `--towngame-replay-diagnostic` prints it as the 16th line, after the 15 unchanged earlier lines.
+
+**Status:**
+- Stages A and B verified. Full calibration passed all 168 runs (84/84 exact P19 Normal pairs); no coefficient changes.
+- Both full and compact replay candidates reproduced across two processes and reviewed pins set in the verifiers. Compact Debug MATCH 791ad8ce.
+- 90,578 checks passed on staging and installed checkout each (77,125 suite, 1,555 cold, 11,898 native); all 16 replay pins and independent references matched. Signed landscape ARM64 APK and Windows package verified; owner confirmed Proving Ground completion and Debug MATCH 791ad8ce on 2026-12-31.
+
+```
+.\scripts\verify_p20.ps1
+.\scripts\verify_p20_full.ps1 -Native
+```
+
+## P19 Ambitions (archived, 0.19.0-p19)
 
 [Approved rules, exact calibrated targets, architecture and handoff](../docs/P19_AMBITIONS.md). One optional Ambition per run, chosen after the region reveal; saves, records and profile under `user://towngame/p19`. The [P19 player scene](ui/p19_main.tscn) is `run/main_scene`; P18 stays playable through the Archive. **Status:** Stage A and Stage B verified by Dot; Stage C calibration (84 initial and 36 revised runs), independent reference and replay pin, and four native P19 layouts verified. Full staged and installed regression passed (87,039 checks and 15 replay pins). Signed Android and Windows builds verified; owner completed Ambition Trial and confirmed Debug MATCH on 2026-12-31.
 
@@ -674,7 +690,7 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The staged Android preset is v0.18.3-p18 (code 35), output build/android/TownGame-P18-v0.18.3-debug.apk.
+presets. The staged Android preset is v0.20.0-p20 (code 37), output build/android/TownGame-P20-v0.20.0-debug.apk.
 
 ## P8 crises and gradual world pressure
 
