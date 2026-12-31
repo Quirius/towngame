@@ -328,6 +328,17 @@ decisions:
         ref: "82299e04a3bbba567b05063c1f49ee012c9cb596"
         note: "Approved scope, full checks, calibrated goals, verified signed builds and owner acceptance."
 
+  - id: "towngame-decision-031"
+    title: "P20 difficulty and progressive onboarding"
+    context: "Owner approved Normal and Hard with gradual achievement-based discovery."
+    state: "resolved"
+    resolution: "Fresh runs hide locked choices. Eligible Normal defeat earning at least 5 base LP unlocks Ambitions; completed Tier I Ambition at eligible scored defeat unlocks Hard. Legacy shows requirements; no purchase, practice or abandonment rewards. Difficulty is chosen irrevocably before region. Normal unchanged; Hard builds World Pressure 25% faster, raises negative political impacts by rounded 15%, multiplies final score by 1.5, with fixed Ambition bonus unaffected. Owner confirmed Proving Ground and Debug MATCH."
+    decided_at: "2026-12-31T15:03:10Z"
+    evidence:
+      - path: "docs/P20_DIFFICULTY.md"
+        ref: "d676037e9f934a62a5e7b2063cc7dc5d7ebaf6b5"
+        note: "Approved scope, full checks, calibrated difficulty, signed builds and owner acceptance."
+
 ---
 
 # TownGame decisions
