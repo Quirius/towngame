@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M3 underway - P17 Milestone Cards accepted"
+phase: "M3 underway - P18 Specialization accepted"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Review formal settlement specialization after the milestone card overhaul; obtain owner scope approval before implementation."
-updated_at: "2026-12-28T20:10:28Z"
+next_action: "Review the next bounded M3 economic development packet; obtain owner scope approval before implementation."
+updated_at: "2026-12-31T03:26:23Z"
 source:
   branch: "main"
-  commit: "d8fced1ce78683270a5fbd9ec894f3cb5b6ad497"
-  verified_at: "2026-12-28T20:10:28Z"
+  commit: "e829dbf5d946f618753953a970705e6662f5c3a6"
+  verified_at: "2026-12-31T03:26:23Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -44,11 +44,12 @@ summary:
     - "P15 Research and Knowledge implemented: Scholar Hall and persistent scholars, contextual Irrigation works, Improved granaries and Infirmary discoveries, shared AP and upfront/monthly Coin, pause/switch progress, and signed treasury arrears for ongoing costs only. 52,436 automated checks in staging and checkout, 3,231 native layout checks, 36 calibrated runs with 24 exact no-research pairs, all eleven replay pins; signed ARM64 v0.15.0 and Windows verified. Owner confirmed Research challenge and Debug MATCH a388c579 on 2026-12-27. P15 accepted."
     - "P16 Starting Geography implemented: fixed archetype and trait revealed before the first turn, bounded output, market capacity and availability, crisis severity, no regional score bonus. 59,488 automated and 4,605 native checks in staging and checkout, 108 calibrated runs with 36 exact neutral P15 pairs, twelve pinned replays; signed Android 0.16.0 and Windows verified. Owner confirmed Timber Road and Debug MATCH 429063c2 on 2026-12-28. P16 accepted."
     - "P17 Milestone Cards replaces construction and research queues with three-card population milestones, immediate free rewards, tiered rarity, affinity, rerolls and three Progression Legacy talents; automatic housing and archived prior runs retained. 64,249 suite checks, 1,091 cold save checks, 6,326 native layout checks, 60 calibration runs, 13 replay pins; signed Android v0.17.0 and Windows verified. Owner confirmed Charter Year and Debug MATCH 825aaa8b on 2026-12-28. P17 accepted."
+    - "P18 Primary specialization implemented: four identities from chosen-card affinities, permanent recognition at four matching cards, tiers 4/7/10, guaranteed and weighted choice rewards, hybrid cards. 81,096 checkout checks, 108 balance simulations, all 14 replay pins; signed Android v0.18.3 and Windows verified. Owner completed Guild Charter and confirmed Debug MATCH (P18.1); P18.3 Android reopening just over one second after migrating older verified checkpoints. P18 accepted."
   in_progress:
-    - "Review formal settlement specialization; no implementation until owner approval."
+    - "Review the next M3 economic development packet; no implementation until owner approval."
   blockers: []
   open_questions:
-    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market, P14 Production, P15 Research, P16 Starting Geography and P17 Milestone Cards accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
+    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market, P14 Production, P15 Research, P16 Starting Geography, P17 Milestone Cards and P18 Primary specialization accepted. Further balancing is provisional; M3 packets require separate scope approval. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -163,3 +164,6 @@ evidence:
   - path: "docs/P17_MILESTONE_CARDS.md"
     ref: "d8fced1ce78683270a5fbd9ec894f3cb5b6ad497"
     note: "Approved unified cards, complete checkout verification, calibrated balance, signed builds and owner acceptance."
+  - path: "docs/P18_SPECIALIZATION.md"
+    ref: "e829dbf5d946f618753953a970705e6662f5c3a6"
+    note: "Approved scope, full checkout verification, calibrated balance, signed builds, owner challenge and Android timing acceptance."

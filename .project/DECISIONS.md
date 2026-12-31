@@ -306,6 +306,17 @@ decisions:
         ref: "d8fced1ce78683270a5fbd9ec894f3cb5b6ad497"
         note: "Owner-approved scope, verified implementation, calibration and owner acceptance."
 
+  - id: "towngame-decision-029"
+    title: "P18 Primary settlement specialization"
+    context: "Owner approved specialization based on choices in the milestone-card loop."
+    state: "resolved"
+    resolution: "Four economic identities; chosen cards only; permanent recognition after four matching cards, tiers at 4/7/10, guaranteed next offer and weighted thereafter, small hybrid card pool and 18 conditional rewards through choices. Guided Guild Charter practice and restart. Owner completed challenge and Debug MATCH; P18.3 retains older verified practice checkpoints in an archive and improved Android reopening to just over one second. Normal unchanged."
+    decided_at: "2026-12-28T20:34:01Z"
+    evidence:
+      - path: "docs/P18_SPECIALIZATION.md"
+        ref: "e829dbf5d946f618753953a970705e6662f5c3a6"
+        note: "Approved scope, full verification, calibrated balance, owner acceptance."
+
 ---
 
 # TownGame decisions
