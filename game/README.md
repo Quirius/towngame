@@ -1,6 +1,15 @@
 # TownGame playable settlement
 
-## P18 Settlement Specialization (staged default entry, 0.18.3-p18)
+## P19 Ambitions (0.19.0-p19 debug, packaged)
+
+[Approved rules, exact calibrated targets, architecture and handoff](../docs/P19_AMBITIONS.md). One optional Ambition per run, chosen after the region reveal; saves, records and profile under `user://towngame/p19`. The [P19 player scene](ui/p19_main.tscn) is `run/main_scene`; P18 stays playable through the Archive. **Status:** Stage A and Stage B verified by Dot; Stage C calibration (84 initial and 36 revised runs), independent reference and replay pin, and four native P19 layouts verified. Full staged and installed regression passed (87,039 checks and 15 replay pins). Signed Android and Windows builds verified; owner completed Ambition Trial and confirmed Debug MATCH on 2026-12-31.
+
+```
+.\scripts\verify_p19.ps1 -StageC
+.\scripts\verify_p19.ps1 -CalibrateP19 -P19CalibrationRepeat -Only test_p19_ambitions
+```
+
+## P18 Settlement Specialization (archived, 0.18.3-p18)
 
 [Owner-approved rules and provisional catalogue](../docs/P18_SPECIALIZATION.md). Four economic primary identities based on chosen cards alone, permanent recognition at 4, tiers 7/10, guaranteed next eligible exclusive option and six hybrids; no passive tier or score bonus. One unified 48-card pool, P17 housing and economics unchanged. Practice Guild Charter prepared through genuine resolver history; four milestone choices and approximately nine Seals on the verified route. P17 remains archived intact.
 

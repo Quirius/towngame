@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame P18 Settlement Specialization: P17 milestone cards with four economic identities, recognition tiers and exclusive/hybrid cards. Automatic housing, geography and the monthly economy remain; the P1 to P17 scenes, challenges and records remain available in the Archive."
+config/description="TownGame P19 Ambitions: one optional three-tier run goal chosen after the region reveal, on TownGame P18 Settlement Specialization: P17 milestone cards with four economic identities, recognition tiers and exclusive/hybrid cards. Automatic housing, geography and the monthly economy remain; the P1 to P17 scenes, challenges and records remain available in the Archive."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p18_main.tscn"
+run/main_scene="res://ui/p19_main.tscn"
 
 [display]
 

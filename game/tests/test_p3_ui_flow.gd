@@ -43,7 +43,7 @@ func _run() -> void:
 
 func _test_project_settings() -> void:
 	# P10 is the default scene now; this suite mounts the retained P3 scene directly.
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p18_main.tscn", "main scene is P18")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p19_main.tscn", "main scene is P19")
 	_check(ResourceLoader.exists("res://ui/p12_main.tscn"), "P12 scene retained and loadable")
 	_check(ResourceLoader.exists("res://ui/p11_main.tscn"), "P11 scene retained and loadable")
 	_check(ResourceLoader.exists("res://ui/p3_main.tscn"), "P3 scene retained and loadable")

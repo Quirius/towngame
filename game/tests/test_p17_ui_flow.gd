@@ -27,7 +27,7 @@ const CHARTER_PREFER := ["cottages", "farm", "granary"]
 
 func _run() -> void:
 	_suite = "test_p17_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p18_main.tscn", "player entry is P18")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p19_main.tscn", "player entry is P19; P17 retained")
 	_check(ResourceLoader.exists(P17_SCENE), "P17 scene retained")
 	for scene in [P16_SCENE, P15_SCENE, P14_SCENE, P13_SCENE, P12_SCENE, P11_SCENE, P10_SCENE, P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
