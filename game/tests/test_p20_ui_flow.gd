@@ -49,7 +49,8 @@ const P20_ROUTE_CARDS := "logging_camp,farm,logging_camp,rubble_footings"
 
 func _run() -> void:
 	_suite = "test_p20_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), P20_SCENE, "player entry is P20")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p21_main.tscn", "player entry is P21; P20 retained and mounted directly")
+	_check(ResourceLoader.exists(P20_SCENE), "the P20 scene retained: " + P20_SCENE)
 	for scene in [P19_SCENE, P18_SCENE, P17_SCENE, P16_SCENE, P15_SCENE, P14_SCENE, P13_SCENE, P12_SCENE, P11_SCENE, P10_SCENE, P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	_entry_p20()

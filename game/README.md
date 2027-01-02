@@ -690,10 +690,13 @@ The committed preset targets Windows x86_64 and Android ARM64. Set local Godot
 editor Android SDK/JDK and debug signing configuration; do not commit signing key
 or passwords. build/ and .godot/ are ignored. To export using the editor or CLI,
 create build/windows and build/android then use the Windows Desktop and Android
-presets. The staged Android preset is v0.20.0-p20 (code 37), output build/android/TownGame-P20-v0.20.0-debug.apk.
+presets. The Android preset is v0.21.1-p21 (code 39), output build/android/TownGame-P21-v0.21.1-debug.apk.
 
 ## P8 crises and gradual world pressure
 
 P8 builds on P7. The default selector offers Normal and Compound crisis, with independent saves; Archive retains P7/P6/P5. Run `scripts/verify_p8.ps1` using PowerShell from the repository. See [the approved packet](../docs/P8_CRISES_ESCALATION.md) for formulas, test routes and scope. Physical Android acceptance remains a separate gate.
 
 Local verification: 40,597 automated checks, 807 native render checks, P8 replay MATCH dab0a490, Windows and signed ARM64 v0.8.0/v0.8.1 verified. Owner confirmed physical P8 acceptance and Debug MATCH on 2026-12-25.
+## P21 accepted Church packet
+
+P21 adds optional Church cards and the Holy Patronage practice scenario. The Church begins independent and Open Control is a rare, irreversible card. See [P21 Church](../docs/P21_CHURCH.md) for scope and verified evidence. Run `pwsh -NoProfile -File scripts/verify_p21_full.ps1 -Native` from the repository root. Owner completed Holy Patronage and confirmed both restored Debug matches (P21 5430e223 and P17 825aaa8b) on 2027-01-02. P21.1 is the accepted baseline: 93,807 staged checks, 17 packaged replay pins, 72 calibration runs and installed focused UI/cold-reopen checks, signed Android and Windows.

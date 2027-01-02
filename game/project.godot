@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="TownGame"
-config/description="TownGame P20 Difficulty and Progressive Onboarding: Ambitions, then an irrevocable Normal or Hard choice before the region, open as free permanent Legacy achievements (Hard: World Pressure x1.25 rounded down, rounded political extras, final score x1.5), on TownGame P19 Ambitions: one optional three-tier run goal chosen after the region reveal, on TownGame P18 Settlement Specialization: P17 milestone cards with four economic identities, recognition tiers and exclusive/hybrid cards. Automatic housing, geography and the monthly economy remain; the P1 to P19 scenes, challenges and records remain available in the Archive."
+config/description="TownGame P21 Church and Institutional Credibility: an optional Parish church milestone card from 80 residents (its own coin from household tithes, a voluntary Lord's subsidy, political charity in hardship, persistent credibility, support or opposition scaled by credibility) and the rare, irreversible Open Control card, on TownGame P20 Difficulty and Progressive Onboarding: Ambitions, then an irrevocable Normal or Hard choice before the region, open as free permanent Legacy achievements (Hard: World Pressure x1.25 rounded down, rounded political extras, final score x1.5), on TownGame P19 Ambitions: one optional three-tier run goal chosen after the region reveal, on TownGame P18 Settlement Specialization: P17 milestone cards with four economic identities, recognition tiers and exclusive/hybrid cards. Automatic housing, geography and the monthly economy remain; the P1 to P20 scenes, challenges and records remain available in the Archive."
 config/features=PackedStringArray("4.8", "GL Compatibility")
-run/main_scene="res://ui/p20_main.tscn"
+run/main_scene="res://ui/p21_main.tscn"
 
 [display]
 

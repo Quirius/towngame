@@ -42,7 +42,7 @@ const P19_PREFERRED := ["cottages", "farm", "granary", "market", "logging_camp"]
 
 func _run() -> void:
 	_suite = "test_p19_ui_flow"
-	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p20_main.tscn", "player entry is P20; P19 retained and mounted directly")
+	_check_eq(ProjectSettings.get_setting("application/run/main_scene"), "res://ui/p21_main.tscn", "player entry is P21; P19 retained and mounted directly")
 	for scene in [P18_SCENE, P17_SCENE, P16_SCENE, P15_SCENE, P14_SCENE, P13_SCENE, P12_SCENE, P11_SCENE, P10_SCENE, P9_SCENE, P8_SCENE, P7_SCENE, P6_SCENE, P5_SCENE]:
 		_check(ResourceLoader.exists(scene), "earlier scene retained: " + scene)
 	await _menus_p19()
