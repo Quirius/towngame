@@ -5,17 +5,17 @@ repository: "Quirius/towngame"
 status: "Review"
 description: "Early-stage roguelite medieval settlement strategy game governed in monthly turns."
 objective: "Detail and develop TownGame incrementally, retaining the settled base design and selecting only features needed for each milestone."
-phase: "M3 playable baseline - P20 difficulty and onboarding accepted"
+phase: "M4 advanced institutions - P21 Church accepted"
 progress:
   percent: null
   basis: "unknown"
   rationale: "The pushed design records system status but no scoped human assessment of overall project completion."
-next_action: "Review M3 exit and select the next bounded packet with the owner; consider M4 institutions only after scope approval."
-updated_at: "2026-12-31T22:23:42Z"
+next_action: "Review and select the next bounded M4 packet with the owner; consider optional credit or regional strategy."
+updated_at: "2027-01-02T06:38:13Z"
 source:
   branch: "main"
-  commit: "d676037e9f934a62a5e7b2063cc7dc5d7ebaf6b5"
-  verified_at: "2026-12-31T22:23:42Z"
+  commit: "555dc54e0702034df963a56e58885aff3c0c307e"
+  verified_at: "2027-01-02T06:38:13Z"
 summary:
   completed:
     - "Systems 01–22 mostly settled at design-principle level; reconciled October decisions and December resource and pilgrimage rules."
@@ -47,11 +47,12 @@ summary:
     - "P18 Primary specialization implemented: four identities from chosen-card affinities, permanent recognition at four matching cards, tiers 4/7/10, guaranteed and weighted choice rewards, hybrid cards. 81,096 checkout checks, 108 balance simulations, all 14 replay pins; signed Android v0.18.3 and Windows verified. Owner completed Guild Charter and confirmed Debug MATCH (P18.1); P18.3 Android reopening just over one second after migrating older verified checkpoints. P18 accepted."
     - "P19 Ambitions implemented: one optional locked run goal after region reveal, four goal families with three sequential tiers, persisted progress and fixed +1/+2/+3 LP bonuses at eligible Normal defeat; no practice or abandonment rewards. 87,039 checks on staged and installed checkout, 120 calibration runs and all 15 replay pins. Signed Android v0.19.0 and Windows verified; owner confirmed Ambition Trial and Debug MATCH 988cfb0b on 2026-12-31. P19 accepted."
     - "P20 Difficulty and Progressive Onboarding: permanent achievement gates open Ambitions after 5 base LP and Hard after a completed eligible Tier I Ambition; locked setup hidden. Normal identical; Hard world pressure floor(5p/4), rounded negative politics +15%, final score x1.5. 90,578 staged and installed checks each, 168 calibration runs and all 16 replay pins; signed Android v0.20.0 and Windows verified. Owner confirmed Proving Ground and Debug MATCH 791ad8ce on 2026-12-31. P20 accepted."
+    - "M3 closed by the owner on 2026-12-31. P21 Church and Institutional Credibility accepted on 2027-01-02: optional independent founding card, separate treasury, dynamic credibility/support, tithes, subsidy, limited political charity, Almshouse and Chapter house upgrades, rare irreversible Open Control card. 93,807 staged checks, 72 calibration runs, 17 packaged pins, signed Android v0.21.1 and Windows; installed focused UI/cold-reopen checks passed. Owner completed Holy Patronage and confirmed P21 and P17 Debug MATCH."
   in_progress:
-    - "Review M3 exit and next packet scope; no implementation until owner approval."
+    - "Review the next bounded M4 packet with the owner."
   blockers: []
   open_questions:
-    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market, P14 Production, P15 Research, P16 Starting Geography, P17 Milestone Cards, P18 Primary specialization, P19 Ambitions and P20 Difficulty and Progressive Onboarding accepted. Further balancing is provisional; next milestone and packet require owner review. Scroll-speed tuning deferred."
+    - "M1 and M2 accepted; UI, P12 balance baseline and P13 Regional Market, P14 Production, P15 Research, P16 Starting Geography, P17 Milestone Cards, P18 Primary specialization, P19 Ambitions and P20 Difficulty and Progressive Onboarding accepted. M3 closed; first M4 Church packet accepted. Further balancing is provisional; next packet requires owner review. Scroll-speed tuning deferred."
     - "Exact feature mechanics, formulas, catalogues and numerical balancing remain for selected development packets."
     - "System 23 is explicitly deferred until near completion."
 evidence:
@@ -175,3 +176,6 @@ evidence:
   - path: "docs/P20_DIFFICULTY.md"
     ref: "d676037e9f934a62a5e7b2063cc7dc5d7ebaf6b5"
     note: "Approved scope, full staged and installed verification, calibration, signed builds and owner acceptance."
+  - path: "docs/P21_CHURCH.md"
+    ref: "555dc54e0702034df963a56e58885aff3c0c307e"
+    note: "Approved scope, full staged and installed focused checks, calibration, signed builds and owner acceptance."

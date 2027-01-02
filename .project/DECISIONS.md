@@ -339,6 +339,18 @@ decisions:
         ref: "d676037e9f934a62a5e7b2063cc7dc5d7ebaf6b5"
         note: "Approved scope, full checks, calibrated difficulty, signed builds and owner acceptance."
 
+  - id: "towngame-decision-032"
+    title: "M3 closure and P21 Church and Institutional Credibility"
+    context: "Owner closed M3 and selected optional Church as first M4 institution; corrected Open Control to a rare irreversible card."
+    state: "resolved"
+    resolution: "Optional mid-game independent Church, dynamic support and persistent credibility, modest household tithes, optional Lord subsidy, separate treasury and bounded political hardship relief. Almshouse and Chapter house follow-up cards; Open Control is a rare Exceptional card only after founding and irreversible, not a policy toggle. No pilgrimage, covert control or Religious Center specialization yet. Owner completed Holy Patronage and confirmed P21 and restored P17 Debug MATCH."
+    decided_at: "2026-12-31T22:35:34Z"
+    evidence:
+      - path: "docs/P21_CHURCH.md"
+        ref: "555dc54e0702034df963a56e58885aff3c0c307e"
+        note: "Approved corrected scope, verified implementation, calibrated balance, signed builds and owner acceptance."
+
+
 ---
 
 # TownGame decisions
